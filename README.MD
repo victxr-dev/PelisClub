@@ -72,41 +72,57 @@ A continuación, encontrara el SQL de la base de datos.
 ### Clientes
 
 ```
+-- Creación de la tabla Clientes
+-- Esta tabla almacena la información de los usuarios que pueden alquilar películas.
 CREATE TABLE Clientes (
     idCliente INT PRIMARY KEY,
-    nombre VARCHAR(250),
+    nombre VARCHAR(250) NOT NULL,
     direccion VARCHAR(250),
     telefono VARCHAR(45),
     email VARCHAR(100),
-    estado VARCHAR(1)
-);
+    estado VARCHAR(1) NOT NULL DEFAULT 'A' -- 'A' = Activo, 'I' = Inactivo
+) ENGINE=InnoDB;
 ```
 
 ### Peliculas
 
 ```
+-- Creación de la tabla Peliculas
+-- Almacena la colección de películas del videoclub.
 CREATE TABLE Peliculas (
     codigoPelicula INT PRIMARY KEY,
-    titulo VARCHAR(300),
+    titulo VARCHAR(300) NOT NULL,
     anio INT,
     duracion INT,
     clasificacion VARCHAR(100),
     actores VARCHAR(500),
-    director VARCHAR(250)
-    /* ... (campos adicionales si los hubiera) ... */
-);
+    director VARCHAR(250),
+    ejemplares INT NOT NULL DEFAULT 1 -- Columna clave requerida por la lógica de préstamos
+) ENGINE=InnoDB;
+
 ```
 
 ### Prestamos
 
 ```
+-- Creación de la tabla Prestamos
+-- Registra los préstamos de películas a clientes.
 CREATE TABLE Prestamos (
-    idPrestamo INT PRIMARY KEY,
-    idCliente INT,
-    codigoPelicula INT,
-    fechaPrestamo DATETIME,
-    fechaDevolucion DATETIME,
-    estadoPrestamo VARCHAR(1)
-    /* ... (Definición de Foreign Keys) ... */
-);
+    idPrestamo INT PRIMARY KEY AUTO_INCREMENT, -- Usar AUTO_INCREMENT es común para IDs de transacción
+    idCliente INT NOT NULL,
+    codigoPelicula INT NOT NULL,
+    fechaPrestamo DATETIME NOT NULL,
+    fechaDevolucion DATETIME NULL, -- Nulo hasta que se devuelva
+    estadoPrestamo VARCHAR(1) NOT NULL DEFAULT 'A', -- 'A' = Activo, 'I' = Inactivo/Devuelto
+
+    -- Definición de las claves foráneas para mantener la integridad referencial
+    CONSTRAINT fk_prestamo_cliente
+        FOREIGN KEY (idCliente) 
+        REFERENCES Clientes(idCliente),
+    
+    CONSTRAINT fk_prestamo_pelicula
+        FOREIGN KEY (codigoPelicula) 
+        REFERENCES Peliculas(codigoPelicula)
+) ENGINE=InnoDB;
+
 ```
