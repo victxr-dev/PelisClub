@@ -16,8 +16,8 @@ import java.sql.SQLException;
 public class ConexionDB {
 
     // --- Configuración de la Conexión ---
-    // (Ajusta estos valores según configuración local)
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/videoclub?useSSL=false&serverTimezone=UTC";
+    // (Ajustar estos valores según configuración local)
+    private static final String DB_URL = "jdbc:mysql://localhost:3306/PeliClub?useSSL=false&serverTimezone=UTC";
     private static final String DB_USER = "root";
     private static final String DB_PASS = "claveuser1124";
     private static final String DB_DRIVER = "com.mysql.cj.jdbc.Driver";

@@ -3,7 +3,10 @@
  */
 package com.proyecto.PeliClub;
 
+import javax.swing.SwingUtilities;
+
 import com.proyecto.util.GlobalExceptionHandler;
+import com.proyecto.vista.Principal;
 
 public class App {
     public String getGreeting() {
@@ -11,7 +14,11 @@ public class App {
     }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
-        GlobalExceptionHandler.install();
+        SwingUtilities.invokeLater(() -> {
+            GlobalExceptionHandler.install();
+            Principal ventana = new Principal();
+            ventana.setLocationRelativeTo(null);
+            ventana.setVisible(true);
+        });
     }
 }
