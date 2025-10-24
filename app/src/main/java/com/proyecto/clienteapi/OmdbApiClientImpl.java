@@ -27,7 +27,8 @@ import org.json.JSONObject;
 public class OmdbApiClientImpl implements IOmdbApiClient {
 
     // --- Configuración ---
-    private static final String API_KEY = "4662543f"; //Se deberia cambiar esto de forma seguro, pero por el alcance del proyecto universitario se deja asi 
+    private static final String API_KEY = "4662543f"; // Se deberia cambiar esto de forma seguro, pero por el alcance
+                                                      // del proyecto universitario se deja asi
     private static final String BASE_URL = "http://www.omdbapi.com/";
     private final HttpClient httpClient;
 
@@ -40,8 +41,9 @@ public class OmdbApiClientImpl implements IOmdbApiClient {
 
     @Override
     public OmdbPeliculaDTO buscarPeliculaPorTitulo(String titulo) throws ValidacionDatosException, ApiClienteException {
-        
-        // 1. Validar la API Key (¡Importante!), no es ncesario en este caso pero se deja como buena práctica
+
+        // 1. Validar la API Key (¡Importante!), no es ncesario en este caso pero se
+        // deja como buena práctica
         if (API_KEY.equals("4662543f")) {
             throw new ApiClienteException("Error de configuración: La API Key de OMDb no ha sido configurada.");
         }
@@ -81,7 +83,7 @@ public class OmdbApiClientImpl implements IOmdbApiClient {
      * Método helper para parsear el string JSON a nuestro DTO.
      */
     private OmdbPeliculaDTO parsearRespuestaJson(String jsonBody) throws JSONException, ValidacionDatosException {
-        
+
         JSONObject json = new JSONObject(jsonBody);
 
         // 6. Verificar si OMDb encontró la película
@@ -93,7 +95,8 @@ public class OmdbApiClientImpl implements IOmdbApiClient {
 
         // 7. Mapear el JSON al DTO
         OmdbPeliculaDTO dto = new OmdbPeliculaDTO();
-        
+
+        dto.setRespuestaExitosa(json.getBoolean("Response"));
         dto.setTitulo(json.optString("Title", "N/A"));
         dto.setAnio(parsearAnio(json.optString("Year", "0")));
         dto.setClasificacion(json.optString("Rated", "N/A"));
@@ -104,7 +107,7 @@ public class OmdbApiClientImpl implements IOmdbApiClient {
         dto.setSinopsis(json.optString("Plot", "N/A"));
         dto.setUrlPoster(json.optString("Poster", "N/A"));
         dto.setImdbRating(json.optString("imdbRating", "N/A"));
-        
+
         return dto;
     }
 
@@ -122,7 +125,7 @@ public class OmdbApiClientImpl implements IOmdbApiClient {
             return 0;
         }
     }
-    
+
     /**
      * Helper para convertir "115 min" a 115.
      */
