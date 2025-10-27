@@ -3,8 +3,11 @@
  */
 package com.proyecto.PeliClub;
 
+import java.sql.SQLException;
+
 import javax.swing.SwingUtilities;
 
+import com.proyecto.util.ConexionDB;
 import com.proyecto.util.GlobalExceptionHandler;
 import com.proyecto.vista.Principal;
 
@@ -19,6 +22,13 @@ public class App {
             Principal ventana = new Principal();
             ventana.setLocationRelativeTo(null);
             ventana.setVisible(true);
+            try {
+                ConexionDB.getInstancia().getConnection();
+                System.out.println("Conexión a base de datos exitosa");
+
+            } catch (SQLException e) {
+                System.out.println(e.getMessage());
+            }
         });
     }
 }

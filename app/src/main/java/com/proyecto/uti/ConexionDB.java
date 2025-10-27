@@ -1,11 +1,15 @@
 package com.proyecto.util;
 
 import com.proyecto.excepciones.DataAccessException;
+
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Properties;
 
 /**
  * Clase que gestiona la conexión a la base de datos MySQL.
@@ -14,16 +18,32 @@ import java.sql.SQLException;
  * * @autor Joel Delcompare
  */
 public class ConexionDB {
+    private static final Properties properties = new Properties();
+    private static final String PROPERTIES_FILE = "config.properties";
 
-    // --- Configuración de la Conexión ---
-    // (Ajustar estos valores según configuración local)
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/PeliClub?useSSL=false&serverTimezone=UTC";
-    private static final String DB_USER = "root";
-    private static final String DB_PASS = "claveuser1124";
-    private static final String DB_DRIVER = "com.mysql.cj.jdbc.Driver";
+    // Carga las propiedades UNA SOLA VEZ al iniciar la clase
+    static {
+        try (InputStream input = ConexionDB.class.getClassLoader().getResourceAsStream(PROPERTIES_FILE)) {
+            if (input == null) {
+                // Si el archivo no se encuentra, es un error fatal.
+                throw new DataAccessException(
+                        "No se pudo encontrar el archivo " + PROPERTIES_FILE + " en el classpath.");
+            }
+            // Cargar el archivo de propiedades
+            properties.load(input);
+        } catch (IOException | DataAccessException e) {
+            // Si hay un error de I/O, es un error fatal.
+            ExceptionInInitializerError eie = new ExceptionInInitializerError(
+                    "Error fatal al cargar la configuración de la BD: " + e.getMessage());
+            // Adjuntamos la causa (la excepción original 'e') manualmente
+            eie.initCause(e);
+            throw eie;
+
+        }
+    }
 
     // --- Implementación del Singleton ---
-    
+
     // Instancia única (volatile para thread-safety)
     private static volatile ConexionDB instancia;
 
@@ -34,7 +54,7 @@ public class ConexionDB {
     private ConexionDB() {
         try {
             // Cargar el driver de MySQL
-            Class.forName(DB_DRIVER);
+            Class.forName(properties.getProperty("db.driver"));
         } catch (ClassNotFoundException e) {
             // Error fatal: el driver no está en el classpath.
             // Lanzamos una RuntimeException para detener la app.
@@ -44,6 +64,7 @@ public class ConexionDB {
 
     /**
      * Obtiene la instancia única de la clase (Patrón Singleton).
+     * 
      * @return La instancia de ConexionDB.
      */
     public static synchronized ConexionDB getInstancia() {
@@ -57,11 +78,13 @@ public class ConexionDB {
 
     /**
      * Establece y devuelve una nueva conexión con la base de datos.
+     * 
      * @return Un objeto Connection.
      * @throws SQLException Si ocurre un error al conectar.
      */
     public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+        return DriverManager.getConnection(properties.getProperty("db.url"), properties.getProperty("db.user"),
+                properties.getProperty("db.password"));
     }
 
     // --- Métodos de Cierre de Recursos ---
@@ -69,6 +92,7 @@ public class ConexionDB {
 
     /**
      * Cierra un Connection.
+     * 
      * @param conn La conexión a cerrar.
      */
     public static void close(Connection conn) {
@@ -84,6 +108,7 @@ public class ConexionDB {
 
     /**
      * Cierra un Connection y un PreparedStatement.
+     * 
      * @param conn La conexión a cerrar.
      * @param stmt El PreparedStatement a cerrar.
      */
@@ -100,9 +125,10 @@ public class ConexionDB {
 
     /**
      * Cierra un Connection, PreparedStatement y ResultSet.
+     * 
      * @param conn La conexión a cerrar.
      * @param stmt El PreparedStatement a cerrar.
-     * @param rs El ResultSet a cerrar.
+     * @param rs   El ResultSet a cerrar.
      */
     public static void close(Connection conn, PreparedStatement stmt, ResultSet rs) {
         try {
