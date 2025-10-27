@@ -3,6 +3,8 @@
  */
 package com.proyecto.PeliClub;
 
+import java.sql.SQLException;
+
 import javax.swing.SwingUtilities;
 
 import com.proyecto.dao.impl.ClienteDaoImpl;
@@ -11,6 +13,7 @@ import com.proyecto.dao.impl.PrestamoDaoImpl;
 import com.proyecto.modelo.Cliente;
 import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
+import com.proyecto.util.ConexionDB;
 import com.proyecto.util.GlobalExceptionHandler;
 import com.proyecto.vista.Principal;
 
@@ -23,177 +26,18 @@ public class App {
     }
 
     public static void main(String[] args) {
-        /*SwingUtilities.invokeLater(() -> {
+        SwingUtilities.invokeLater(() -> {
             GlobalExceptionHandler.install();
             Principal ventana = new Principal();
             ventana.setLocationRelativeTo(null);
             ventana.setVisible(true);
-        });*/
+            try {
+                ConexionDB.getInstancia().getConnection();
+                System.out.println("Conexión a base de datos exitosa");
 
-        //CLIENTE
-        //ClienteDaoImpl clienteImpl = new ClienteDaoImpl();
-        //Obtener todos los clientes
-        /*List<Cliente> clientes = clienteImpl.obtenerTodos();
-
-        System.out.println("Lista de clientes:");
-        for (Cliente c : clientes) {
-            System.out.println(c.getIdCliente() + " " + c.getNombre() + " " + c.getDireccion() + " " + c.getEmail() + " " +
-                    c.getEstado() + " " + c.getTelefono());
-        }*/
-
-        //Crear Cliente
-        /*Cliente cliente1 = new Cliente();
-        cliente1.setIdCliente(54);
-        cliente1.setNombre("Juana del arce");
-        cliente1.setDireccion("Calle Falsa 124");
-        cliente1.setTelefono("555-1235");
-        cliente1.setEmail("juan.perez@example.com");
-        cliente1.setEstado("A"); // Activo
-        clienteImpl.crear(cliente1);*/
-
-        //Obtener cliente por ID
-        /*Cliente cliente = clienteImpl.obtenerPorId(54);
-        System.out.println("OBTENCION DE CLIENTE POR ID");
-        System.out.println(cliente.getIdCliente());
-        System.out.println(cliente.getNombre());
-        System.out.println(cliente.getEmail());
-        System.out.println(cliente.getDireccion());
-        System.out.println(cliente.getTelefono());
-        System.out.println(cliente.getIdCliente());*/
-
-        //Actualizar cliente
-        /*Cliente cliente1 = new Cliente();
-        cliente1.setIdCliente(54);
-        cliente1.setNombre("Juana del arce");
-        cliente1.setDireccion("Santa Lucia Cotz");
-        cliente1.setTelefono("555-1235");
-        cliente1.setEmail("juan.perez@gmail.com");
-        cliente1.setEstado("A"); // Activo
-        clienteImpl.actualizar(cliente1);*/
-
-        //Eliminar cliente
-        /*clienteImpl.eliminar(53);*/
-
-        //PELICULAS
-
-        //PeliculaDaoImpl peliculaDaoImpl = new PeliculaDaoImpl();
-
-        //Buscar por titulo
-        /*List<Pelicula> peliculas = peliculaDaoImpl.buscarPorTitulo("C");
-        for (Pelicula p : peliculas) {
-            System.out.println(
-                    "Código: " + p.getCodigoPelicula() +
-                            " , Título: " + p.getTitulo() +
-                            " , Año: " + p.getAnio() +
-                            " , Duración: " + p.getDuracion() + " min" +
-                            " , Clasificación: " + p.getClasificacion() +
-                            " , Actores: " + p.getActores() +
-                            " , Director: " + p.getDirector() +
-                            " , Sinopsis: " + p.getSinopsis() +
-                            " , Género: " + p.getGenero() +
-                            " , Ejemplares: " + p.getEjemplares()
-            );
-        }*/
-
-        //Crear pelicula
-        /*Pelicula pelicula1 = new Pelicula();
-        pelicula1.setCodigoPelicula(52);
-        pelicula1.setTitulo("Towney Adventures");
-        pelicula1.setAnio(2023);
-        pelicula1.setDuracion(120);
-        pelicula1.setClasificacion("PG-13");
-        pelicula1.setActores("John Doe, Jane Smith");
-        pelicula1.setDirector("James Cameron");
-        pelicula1.setSinopsis("Una emocionante aventura de Towney y sus amigos en busca de un tesoro perdido.");
-        pelicula1.setGenero("Aventura");
-        pelicula1.setEjemplares(5);
-        peliculaDaoImpl.crear(pelicula1);*/
-
-        //Buscar pelicula por ID
-        /*Pelicula pelicula = peliculaDaoImpl.obtenerPorId(53);
-        if (pelicula != null) {
-            System.out.println("Código: " + pelicula.getCodigoPelicula());
-            System.out.println("Título: " + pelicula.getTitulo());
-            System.out.println("Año: " + pelicula.getAnio());
-            System.out.println("Duración: " + pelicula.getDuracion() + " min");
-            System.out.println("Clasificación: " + pelicula.getClasificacion());
-            System.out.println("Actores: " + pelicula.getActores());
-            System.out.println("Director: " + pelicula.getDirector());
-            System.out.println("Sinopsis: " + pelicula.getSinopsis());
-            System.out.println("Género: " + pelicula.getGenero());
-            System.out.println("Ejemplares: " + pelicula.getEjemplares());
-        } else {
-            System.out.println("No se encontró la película con ID 52.");
-        }*/
-
-        //Actualizar pelicula
-        /*Pelicula pelicula1 = new Pelicula();
-        pelicula1.setCodigoPelicula(100);
-        pelicula1.setTitulo("Towney Adventures");
-        pelicula1.setAnio(2023);
-        pelicula1.setDuracion(120);
-        pelicula1.setClasificacion("PG-13");
-        pelicula1.setActores("Will Smith");
-        pelicula1.setDirector("James Cameron");
-        pelicula1.setEjemplares(5);
-        peliculaDaoImpl.actualizar(pelicula1);*/
-
-        //Elimina pelicula
-        //peliculaDaoImpl.eliminar(52);
-
-        //Obtener Todas las peliculas
-        /*List<Pelicula> peliculas = peliculaDaoImpl.obtenerTodos();
-
-        for (Pelicula p : peliculas) {
-            System.out.println("Código: " + p.getCodigoPelicula());
-            System.out.println("Título: " + p.getTitulo());
-            System.out.println("Año: " + p.getAnio());
-            System.out.println("Duración: " + p.getDuracion() + " min");
-            System.out.println("Clasificación: " + p.getClasificacion());
-            System.out.println("Actores: " + p.getActores());
-            System.out.println("Director: " + p.getDirector());
-            System.out.println("Ejemplares: " + p.getEjemplares());
-        }*/
-
-        //PRESTAMO
-
-        //crear prestamo
-        PrestamoDaoImpl prestamoDaoImpl = new PrestamoDaoImpl();
-        /*Prestamo prestamo1 = new Prestamo();
-        prestamo1.setIdPrestamo(66);
-        prestamo1.setIdCliente(10);
-        prestamo1.setCodigoPelicula(20);
-        prestamo1.setFechaPrestamo(LocalDateTime.of(2025, 11, 20, 14, 30));
-        prestamo1.setFechaDevolucion(null);
-        prestamo1.setEstadoPrestamo("A");
-        prestamoDaoImpl.crear(prestamo1);*/
-
-        //actualizar prestamo
-        /*Prestamo prestamo1 = new Prestamo();
-        prestamo1.setIdPrestamo(65);
-        prestamo1.setIdCliente(10);
-        prestamo1.setCodigoPelicula(20);
-        prestamo1.setFechaPrestamo(LocalDateTime.of(2025, 11, 20, 14, 30));
-        prestamo1.setFechaDevolucion(LocalDateTime.of(2025, 12, 20, 14, 30));
-        prestamo1.setEstadoPrestamo("A");
-        prestamoDaoImpl.actualizar(prestamo1);*/
-
-        //eliminar prestamo
-        //prestamoDaoImpl.eliminar(65);
-
-        //obtener todos los prestamos
-        /*List<Prestamo> prestamos = prestamoDaoImpl.obtenerTodos();
-
-        for (Prestamo p : prestamos) {
-            System.out.println("ID Prestamo: " + p.getIdPrestamo());
-            System.out.println("ID Cliente: " + p.getIdCliente());
-            System.out.println("Código Película: " + p.getCodigoPelicula());
-            System.out.println("Fecha Prestamo: " + p.getFechaPrestamo());
-            System.out.println("Fecha Devolución: " + p.getFechaDevolucion());
-            System.out.println("Estado Prestamo: " + p.getEstadoPrestamo());
-        }*/
-
-        //devolucion de ejemplares
-        //prestamoDaoImpl.devolucionEjemplar(64);
+            } catch (SQLException e) {
+                System.out.println(e.getMessage());
+            }
+        });
     }
 }

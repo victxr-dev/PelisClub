@@ -1,7 +1,7 @@
 package com.proyecto.clienteapi.dto;
 
 /**
- * DTO  que representa la respuesta JSON de OMDb.
+ * DTO que representa la respuesta JSON de OMDb.
  * * @autor Joel Delcompare
  */
 public class OmdbPeliculaDTO {
@@ -9,16 +9,17 @@ public class OmdbPeliculaDTO {
     private String titulo;
     private int anio;
     private String clasificacion;
-    private int duracion; 
-    private String genero; 
+    private int duracion;
+    private String genero;
     private String director;
-    private String actores; 
-    private String sinopsis; 
-    private String urlPoster; 
+    private String actores;
+    private String sinopsis;
+    private String urlPoster;
     private String imdbRating;
+    private boolean respuestaExitosa;
 
     // Getters y Setters
-    
+
     public String getTitulo() {
         return titulo;
     }
@@ -97,5 +98,13 @@ public class OmdbPeliculaDTO {
 
     public void setImdbRating(String imdbRating) {
         this.imdbRating = imdbRating;
+    }
+
+    public boolean esRespuestaExitosa() {
+        return respuestaExitosa;
+    }
+
+    public void setRespuestaExitosa(boolean respuestaExitosa) {
+        this.respuestaExitosa = respuestaExitosa;
     }
 }
