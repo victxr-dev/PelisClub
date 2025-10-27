@@ -20,6 +20,15 @@ public class Prestamo {
     public Prestamo() {
     }
 
+    public Prestamo(int idPrestamo, int idCliente, int codigoPelicula, LocalDateTime fechaPrestamo, LocalDateTime fechaDevolucion, String estadoPrestamo) {
+        this.idPrestamo = idPrestamo;
+        this.idCliente = idCliente;
+        this.codigoPelicula = codigoPelicula;
+        this.fechaPrestamo = fechaPrestamo;
+        this.fechaDevolucion = fechaDevolucion;
+        this.estadoPrestamo = estadoPrestamo;
+    }
+
     // Getters y Setters
 
     public int getIdPrestamo() {

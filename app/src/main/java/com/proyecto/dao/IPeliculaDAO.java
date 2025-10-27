@@ -1,6 +1,9 @@
 package com.proyecto.dao;
 
+import com.proyecto.excepciones.DataAccessException;
+import com.proyecto.excepciones.EntidadNoEncontradaException;
 import com.proyecto.modelo.Pelicula;
+import java.util.List;
 
 /**
  * Contrato específico para el acceso a datos de Peliculas.
@@ -11,4 +14,5 @@ import com.proyecto.modelo.Pelicula;
  */
 public interface IPeliculaDAO extends IDAO<Pelicula, Integer> {
     // Por ahora no necesitamos métodos adicionales a los del CRUD genérico.
+    List<Pelicula> buscarPorTitulo(String titulo) throws  EntidadNoEncontradaException,DataAccessException;
 }

@@ -7,9 +7,18 @@ import java.sql.SQLException;
 
 import javax.swing.SwingUtilities;
 
+import com.proyecto.dao.impl.ClienteDaoImpl;
+import com.proyecto.dao.impl.PeliculaDaoImpl;
+import com.proyecto.dao.impl.PrestamoDaoImpl;
+import com.proyecto.modelo.Cliente;
+import com.proyecto.modelo.Pelicula;
+import com.proyecto.modelo.Prestamo;
 import com.proyecto.util.ConexionDB;
 import com.proyecto.util.GlobalExceptionHandler;
 import com.proyecto.vista.Principal;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 public class App {
     public String getGreeting() {
