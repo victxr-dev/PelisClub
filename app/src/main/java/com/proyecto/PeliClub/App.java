@@ -30,6 +30,18 @@ public class App {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
+            /* */
+            String sql = "Select  * from clientes";
+            try (Connection conn = ConexionDB.getInstancia().getConnection();
+                    PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                pstmt.execute();
+                System.out.println("CONEXION EXITOSA");
+                
+            }catch (SQLException e) {
+                // Manejo de error específico de MySQL para duplicados (aunque ya validamos)
+                System.out.println(e.getMessage());
+             }
+             /* */
             GlobalExceptionHandler.install();
             IClienteDAO clienteDAO = new ClienteDaoImpl();
             VistaGestionClientes panelClientes = new VistaGestionClientes();
