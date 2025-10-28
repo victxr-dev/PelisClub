@@ -8,6 +8,11 @@ import javax.swing.SwingUtilities;
 import com.proyecto.util.GlobalExceptionHandler;
 import com.proyecto.vista.Principal;
 
+import com.proyecto.util.ConexionDB;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
 public class App {
     public String getGreeting() {
         return "Hello World!";
@@ -15,10 +20,22 @@ public class App {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
+            /* */
+            String sql = "Select  * from clientes";
+            try (Connection conn = ConexionDB.getInstancia().getConnection();
+                    PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                pstmt.execute();
+                System.out.println("CONEXION EXITOSA");
+                
+            }catch (SQLException e) {
+                // Manejo de error específico de MySQL para duplicados (aunque ya validamos)
+                System.out.println(e.getMessage());
+             }
+             /* */
             GlobalExceptionHandler.install();
             Principal ventana = new Principal();
             ventana.setLocationRelativeTo(null);
-            ventana.setVisible(true);
+            ventana.setVisible(true);            
         });
     }
 }

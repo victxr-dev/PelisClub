@@ -19,7 +19,7 @@ public class ConexionDB {
     // (Ajustar estos valores según configuración local)
     private static final String DB_URL = "jdbc:mysql://localhost:3306/PeliClub?useSSL=false&serverTimezone=UTC";
     private static final String DB_USER = "root";
-    private static final String DB_PASS = "claveuser1124";
+    private static final String DB_PASS = "root";
     private static final String DB_DRIVER = "com.mysql.cj.jdbc.Driver";
 
     // --- Implementación del Singleton ---
