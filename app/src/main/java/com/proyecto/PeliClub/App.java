@@ -7,6 +7,8 @@ import java.sql.SQLException;
 
 import javax.swing.SwingUtilities;
 
+import com.proyecto.controlador.ClienteControlador;
+import com.proyecto.dao.IClienteDAO;
 import com.proyecto.dao.impl.ClienteDaoImpl;
 import com.proyecto.dao.impl.PeliculaDaoImpl;
 import com.proyecto.dao.impl.PrestamoDaoImpl;
@@ -15,7 +17,8 @@ import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
 import com.proyecto.util.ConexionDB;
 import com.proyecto.util.GlobalExceptionHandler;
-import com.proyecto.vista.Principal;
+import com.proyecto.vista.FramePrincipal;
+import com.proyecto.vista.VistaGestionClientes;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -28,7 +31,12 @@ public class App {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             GlobalExceptionHandler.install();
-            Principal ventana = new Principal();
+            IClienteDAO clienteDAO = new ClienteDaoImpl();
+            VistaGestionClientes panelClientes = new VistaGestionClientes();
+            new ClienteControlador(clienteDAO, panelClientes);
+
+            FramePrincipal ventana = new FramePrincipal();
+            ventana.agregarPanel("Gestion de Clientes", panelClientes);
             ventana.setLocationRelativeTo(null);
             ventana.setVisible(true);
             try {
