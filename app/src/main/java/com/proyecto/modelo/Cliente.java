@@ -1,5 +1,7 @@
 package com.proyecto.modelo;
 
+import java.util.UUID;
+
 /**
  * POJO que representa la entidad Cliente.
  * Corresponde a la tabla 'Clientes' de la base de datos.
