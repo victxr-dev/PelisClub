@@ -157,5 +157,9 @@ public class PeliculaControlador {
         }
         // Errores inesperados (RuntimeException) son capturados por GlobalExceptionHandler
     }
+
+    public void limpiarFormulario(){
+        this.view.limpiarFormulario();
+    }
 }
 
