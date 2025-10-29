@@ -7,5 +7,5 @@ build
 # Ignore packages of Intellij Idea
 .idea/
 
-# app/bin
-# app/build
+app/bin
+app/build
