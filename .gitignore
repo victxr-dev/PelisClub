@@ -6,3 +6,6 @@ build
 
 # Ignore packages of Intellij Idea
 .idea/
+
+# app/bin
+# app/build
