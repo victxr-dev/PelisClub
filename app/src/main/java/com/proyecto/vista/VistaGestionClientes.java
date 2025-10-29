@@ -11,6 +11,7 @@ import java.util.List;
 /**
  * Implementación del JPanel para la pestaña "Gestión de Clientes".
  * Esta clase implementa IClienteView y contiene todos los componentes de Swing.
+ * *@author Joel Delcompare
  */
 public class VistaGestionClientes extends JPanel implements IClienteView {
 
@@ -115,8 +116,20 @@ public class VistaGestionClientes extends JPanel implements IClienteView {
 
         // Fila 5: Botones del Formulario
         JPanel panelBotonesForm = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        btnGuardar = new JButton("Guardar Cliente");
-        btnLimpiar = new JButton("Limpiar Formulario");
+        btnGuardar = new JButton("Guardar");
+        btnGuardar.setBackground(new java.awt.Color(51, 153, 255));
+        btnGuardar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
+        btnGuardar.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/save_20X20.png"))); // NOI18N
+
+        btnLimpiar = new JButton("Limpiar");
+        btnLimpiar.setBackground(new java.awt.Color(255, 51, 255));
+        btnLimpiar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
+
         panelBotonesForm.add(btnGuardar);
         panelBotonesForm.add(btnLimpiar);
         gbc.gridx = 0;
@@ -137,7 +150,20 @@ public class VistaGestionClientes extends JPanel implements IClienteView {
         panelBusqueda.add(new JLabel("Buscar por ID o Nombre:"));
         txtBuscar = new JTextField(25);
         btnBuscar = new JButton("Buscar");
+
+        btnBuscar.setBackground(new java.awt.Color(0, 153, 255));
+        btnBuscar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
+        btnBuscar.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/search_15x15.png"))); // NOI18N
+
         btnListarTodos = new JButton("Listar Todos");
+        btnListarTodos.setBackground(new java.awt.Color(0, 204, 0));
+        btnListarTodos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnListarTodos.setForeground(new java.awt.Color(255, 255, 255));
+        btnListarTodos.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/list_20x20.png"))); // NOI18N
+
         panelBusqueda.add(txtBuscar);
         panelBusqueda.add(btnBuscar);
         panelBusqueda.add(btnListarTodos);
@@ -177,7 +203,11 @@ public class VistaGestionClientes extends JPanel implements IClienteView {
 
         // Botones del Formulario
         btnGuardar.addActionListener(e -> {
-            controlador.agregarEntidad();
+            if (this.txtIdCliente.isEnabled()) {
+                controlador.agregarEntidad();
+            } else {
+                controlador.actualizarEntidad();
+            }
         });
 
         btnLimpiar.addActionListener(e -> this.limpiarFormulario());
@@ -190,9 +220,8 @@ public class VistaGestionClientes extends JPanel implements IClienteView {
         btnEditar.addActionListener(e -> {
             int filaSeleccionada = tablaClientes.getSelectedRow();
             if (filaSeleccionada != -1) {
-                // Obtenemos el ID de la fila seleccionada (columna 0)
-                String idCliente = (String) tableModel.getValueAt(filaSeleccionada, 0);
-                controlador.cargarEntidadParaEdicion(idCliente);
+                Integer idCliente = (Integer) tableModel.getValueAt(filaSeleccionada, 0);
+                controlador.cargarEntidadParaEdicion(idCliente.toString());
             } else {
                 mostrarError("Por favor, seleccione un cliente de la tabla para editar.");
             }
@@ -201,7 +230,7 @@ public class VistaGestionClientes extends JPanel implements IClienteView {
         btnEliminar.addActionListener(e -> {
             int filaSeleccionada = tablaClientes.getSelectedRow();
             if (filaSeleccionada != -1) {
-                String idCliente = (String) tableModel.getValueAt(filaSeleccionada, 0);
+                Integer idCliente = (Integer) tableModel.getValueAt(filaSeleccionada, 0);
                 // Pedimos confirmación
                 int respuesta = JOptionPane.showConfirmDialog(
                         this,

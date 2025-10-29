@@ -23,7 +23,6 @@ public class ClienteControlador implements IController {
 
     private final IClienteDAO dao;
     private final IClienteView vista;
-    private boolean modoEdicion;
 
     /**
      * Constructor para Inyección de Dependencias.
@@ -150,6 +149,9 @@ public class ClienteControlador implements IController {
             throw new ValidacionDatosException("El formato del email no es válido.");
         }
 
+        if (Integer.MAX_VALUE < Long.parseLong(id)) {
+            throw new ValidacionDatosException("El numero maximo para ID es de: " + Integer.MAX_VALUE);
+        }
         // ... (agregar más validaciones para teléfono, etc.)
 
         // 3. Convertir datos
@@ -200,7 +202,6 @@ public class ClienteControlador implements IController {
             int id = Integer.parseInt(idCliente);
             Cliente cliente = dao.obtenerPorId(id);
             vista.mostrarClienteEnFormulario(cliente);
-            this.modoEdicion = true; // Poner el controlador en modo edición
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {
             vista.mostrarError(e.getMessage());
         } catch (DataAccessException e) {
@@ -210,11 +211,4 @@ public class ClienteControlador implements IController {
         }
     }
 
-    /**
-     * Resetea el formulario y el estado de edición.
-     */
-    private void resetearModo() {
-        this.modoEdicion = false;
-        vista.limpiarFormulario();
-    }
 }

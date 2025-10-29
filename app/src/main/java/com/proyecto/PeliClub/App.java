@@ -18,6 +18,8 @@ import com.proyecto.modelo.Prestamo;
 import com.proyecto.util.ConexionDB;
 import com.proyecto.util.GlobalExceptionHandler;
 import com.proyecto.vista.FramePrincipal;
+import com.proyecto.vista.GestionPelicula;
+import com.proyecto.vista.RegistrarPrestamo;
 import com.proyecto.vista.VistaGestionClientes;
 
 import java.time.LocalDateTime;
@@ -30,25 +32,19 @@ public class App {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            /* */
-            String sql = "Select  * from clientes";
-            try (Connection conn = ConexionDB.getInstancia().getConnection();
-                    PreparedStatement pstmt = conn.prepareStatement(sql)) {
-                pstmt.execute();
-                System.out.println("CONEXION EXITOSA");
-                
-            }catch (SQLException e) {
-                // Manejo de error específico de MySQL para duplicados (aunque ya validamos)
-                System.out.println(e.getMessage());
-             }
-             /* */
             GlobalExceptionHandler.install();
             IClienteDAO clienteDAO = new ClienteDaoImpl();
             VistaGestionClientes panelClientes = new VistaGestionClientes();
             new ClienteControlador(clienteDAO, panelClientes);
 
+
+            GestionPelicula panelPeliculas = new GestionPelicula();
+            RegistrarPrestamo panlePrestamos = new RegistrarPrestamo();
+
             FramePrincipal ventana = new FramePrincipal();
             ventana.agregarPanel("Gestion de Clientes", panelClientes);
+            ventana.agregarPanel("Gestion de Películas", panelPeliculas);
+            ventana.agregarPanel("Gestion de Prestamos", panlePrestamos);
             ventana.setLocationRelativeTo(null);
             ventana.setVisible(true);
             try {
