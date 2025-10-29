@@ -1,0 +1,273 @@
+package com.proyecto.dao.impl;
+
+
+import com.proyecto.dao.IPrestamoDAO;
+import com.proyecto.excepciones.*;
+
+
+import com.proyecto.modelo.Prestamo;
+import com.proyecto.util.ConexionDB;
+
+import java.sql.*;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PrestamoDaoImpl implements IPrestamoDAO {
+
+    private static final String SQL_SELECT = "SELECT idPrestamo,idCliente,codigoPelicula,fechaPrestamo,fechaDevolucion,estadoPrestamo FROM Prestamos";
+    private static final String SQL_SELECT_BY_ID = SQL_SELECT + " WHERE idPrestamo = ?";
+    private static final String SQL_INSERT = "INSERT INTO Prestamos (idPrestamo,idCliente,codigoPelicula,fechaPrestamo,fechaDevolucion,estadoPrestamo) VALUES (?, ?, ?, ?, ?, ?)";
+    private static final String SQL_UPDATE = "UPDATE Prestamos SET idCliente = ?, codigoPelicula = ?,fechaPrestamo = ?, fechaDevolucion = ?, estadoPrestamo = ? WHERE idPrestamo = ?";
+    private static final String SQL_DELETE = "DELETE FROM Prestamos WHERE idPrestamo = ?";
+    private static final String SQL_CHECK_EXISTS_PRESTAMO_CODIGO_CLIENTE = "SELECT 1 FROM Prestamos WHERE idPrestamo = ?";
+    private static final String SQL_CHECK_STOCK_BY_EJEMPLARES = "SELECT CASE " +
+            "WHEN COUNT(prest.codigoPelicula) >= peli.ejemplares THEN TRUE " +
+            "ELSE FALSE " +
+            "END AS estadoAgotado " +
+            "FROM Peliculas peli LEFT JOIN Prestamos prest ON prest.codigoPelicula = peli.codigoPelicula AND prest.estadoPrestamo = 'A' WHERE peli.codigoPelicula = ?";
+
+    private static final String SQL_UPDATE_DEVOLUCION = "UPDATE Prestamos SET fechaDevolucion = ?,estadoPrestamo = ? WHERE idPrestamo = ?";
+    private static final String SQL_CHECK_EXISTS_CLIENTE_PELICULA_PRESTAMO = "SELECT 1 FROM Prestamos WHERE idCliente = ? AND codigoPelicula = ?  AND fechaDevolucion IS NULL";
+
+
+    private Prestamo mapResultSetToPrestamo(ResultSet rs) throws SQLException {
+        int idPrestamo = rs.getInt("idPrestamo");
+        int idCliente = rs.getInt("idCliente");
+        int codigoPelicula = rs.getInt("codigoPelicula");
+        LocalDateTime fechaPrestamo = rs.getTimestamp("fechaPrestamo").toLocalDateTime();
+        String estadoPrestamo = rs.getString("estadoPrestamo");
+        Timestamp tsDevolucion = rs.getTimestamp("fechaDevolucion");
+        if(tsDevolucion != null) {
+            LocalDateTime fechaDevolucion = tsDevolucion.toLocalDateTime();
+           return new Prestamo(idPrestamo,idCliente,codigoPelicula,fechaPrestamo,fechaDevolucion,estadoPrestamo);
+        }
+        return new Prestamo(idPrestamo,idCliente,codigoPelicula,fechaPrestamo,null,estadoPrestamo);
+    }
+
+
+    private Connection getConexion(){
+        try{
+            return ConexionDB.getInstancia().getConnection();
+        }
+        catch (SQLException e){
+            throw  new DataAccessException("Error al tener la conexion con la base de datos ",e);
+        }
+
+    }
+
+    @Override
+    public void crear(Prestamo prestamo) throws EntidadDuplicadaException, StockInsuficienteException, DataAccessException, ValidacionDatosException {
+        String sql = SQL_INSERT;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+
+        if(!stockInsuficienteEjemplaresPeliculas(prestamo.getCodigoPelicula())){
+            throw new StockInsuficienteException("Ejemplares de pelicula insuficiente");
+        }
+       if(existePrestamo(prestamo.getIdCliente(),prestamo.getCodigoPelicula())){
+           throw new EntidadDuplicadaException("Se ha hecho un prestamo al ID cliente " + prestamo.getIdCliente()  + " y peliculad con ID " + prestamo.getCodigoPelicula());
+       }
+       if(existePrestamoPorId(prestamo.getIdPrestamo())){
+           throw new EntidadDuplicadaException("El ID prestamo ha sido creado anteriormente");
+       }
+
+        try{
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1,prestamo.getIdPrestamo());
+            pstmt.setInt(2,prestamo.getIdCliente());
+            pstmt.setInt(3,prestamo.getCodigoPelicula());
+            if (prestamo.getFechaPrestamo() == null) throw new ValidacionDatosException("La fecha es requerida");
+            pstmt.setTimestamp(4,Timestamp.valueOf(prestamo.getFechaPrestamo()));
+            if(prestamo.getFechaDevolucion() != null) pstmt.setTimestamp(5,Timestamp.valueOf(prestamo.getFechaDevolucion()));
+            else pstmt.setNull(5,java.sql.Types.TIMESTAMP);
+            pstmt.setString(6,prestamo.getEstadoPrestamo());
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new DataAccessException("Error al crear un prestamo");
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+    }
+
+
+
+    @Override
+    public Prestamo obtenerPorId(Integer id) throws EntidadNoEncontradaException,DataAccessException {
+        String sql = SQL_SELECT_BY_ID;
+        try{
+            Connection conn = getConexion();
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            try(ResultSet rs = pstmt.executeQuery()){
+                return mapResultSetToPrestamo(rs);
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Error al buscar prestamo por ID",e);
+        }
+    }
+
+    private boolean existePrestamoPorId(Integer idPrestamo) throws DataAccessException{
+        String sql = SQL_CHECK_EXISTS_PRESTAMO_CODIGO_CLIENTE;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try{
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1,idPrestamo);
+            try(ResultSet rs = pstmt.executeQuery()){
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Error de prestamo existente por ID " + idPrestamo);
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+    }
+
+    @Override
+    public void actualizar(Prestamo prestamo) throws EntidadNoEncontradaException,DataAccessException {
+        String sql = SQL_UPDATE;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try{
+
+            if (!existePrestamoPorId(prestamo.getIdPrestamo())){
+                throw new EntidadNoEncontradaException("No existe el prestamo con ID " + prestamo.getIdPrestamo());
+            }
+
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1,prestamo.getIdCliente());
+            pstmt.setInt(2,prestamo.getCodigoPelicula());
+            if (prestamo.getFechaPrestamo() == null) throw new ValidacionDatosException("La fecha es requerida");
+            pstmt.setTimestamp(3,Timestamp.valueOf(prestamo.getFechaPrestamo()));
+            if(prestamo.getFechaDevolucion() != null) pstmt.setTimestamp(4,Timestamp.valueOf(prestamo.getFechaDevolucion()));
+            else pstmt.setNull(4,java.sql.Types.TIMESTAMP);
+            pstmt.setString(5,prestamo.getEstadoPrestamo());
+            pstmt.setInt(6,prestamo.getIdPrestamo());
+            pstmt.executeUpdate();
+        }
+        catch (SQLException e){
+            throw  new DataAccessException("Error al actualizar Prestamo",e);
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+    }
+
+    @Override
+    public void eliminar(Integer idPrestamo) throws EntidadNoEncontradaException,DataAccessException {
+        String sql = SQL_DELETE;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try{
+
+            if (!existePrestamoPorId(idPrestamo)){
+                throw new EntidadNoEncontradaException("No existe el prestamo con ID " + idPrestamo);
+            }
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1,idPrestamo);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new DataAccessException("Error al elimianr prestamo",e);
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+    }
+
+    @Override
+    public List<Prestamo> obtenerTodos() throws DataAccessException {
+        List<Prestamo> prestamos = new ArrayList<>();
+        String sql = SQL_SELECT;
+        Connection conn = null;
+        try{
+            conn = getConexion();
+            Statement st = conn.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            while(rs.next()){
+                prestamos.add(mapResultSetToPrestamo(rs));
+            }
+        }
+        catch (SQLException e){
+            throw new DataAccessException("Error al obtener la lista de prestamos de la base de datos",e);
+        }
+        finally {
+            ConexionDB.close(conn);
+        }
+        return prestamos;
+    }
+
+
+    private boolean existePrestamo(int idCliente, int codigPelicula) throws  DataAccessException{
+        String sql = SQL_CHECK_EXISTS_CLIENTE_PELICULA_PRESTAMO;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try{
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1,idCliente);
+            pstmt.setInt(2,codigPelicula);
+            try (ResultSet rs = pstmt.executeQuery()){
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Error de verificacion de prestamo existente");
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+    }
+
+    private boolean stockInsuficienteEjemplaresPeliculas(int codigoPelicula) throws DataAccessException{
+        String sql = SQL_CHECK_STOCK_BY_EJEMPLARES;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try{
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1,codigoPelicula);
+            try(ResultSet rs = pstmt.executeQuery()){
+                return rs.next();
+            }
+        }
+        catch (SQLException e){
+            throw new DataAccessException("Error al obtener el stock de ejemplares",e);
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+    }
+
+    @Override
+    public void devolucionEjemplar(int idPrestamo) throws DataAccessException{
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+
+        if(!existePrestamoPorId(idPrestamo)){
+            throw new DataAccessException("No existe el prestamo con ID "  + idPrestamo);
+        }
+        String sql = SQL_UPDATE_DEVOLUCION;
+        try{
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            LocalDateTime fechaActual = LocalDateTime.now();
+            pstmt.setTimestamp(1,Timestamp.valueOf(fechaActual));
+            char estadoPrestamo = 'I';
+            pstmt.setString(2,String.valueOf(estadoPrestamo));
+            pstmt.setInt(3,idPrestamo);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new DataAccessException("Error al devolver un ejemplar",e);
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+    }
+}

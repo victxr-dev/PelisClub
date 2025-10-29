@@ -11,4 +11,5 @@ import com.proyecto.modelo.Prestamo;
  */
 public interface IPrestamoDAO extends IDAO<Prestamo, Integer> {
     // Por ahora no necesitamos métodos adicionales a los del CRUD genérico.
+    void devolucionEjemplar(int codigoPrestamo);
 }

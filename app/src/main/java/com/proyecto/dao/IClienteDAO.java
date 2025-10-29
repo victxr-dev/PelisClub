@@ -1,5 +1,7 @@
 package com.proyecto.dao;
 
+import com.proyecto.excepciones.DataAccessException;
+import com.proyecto.excepciones.EntidadNoEncontradaException;
 import com.proyecto.modelo.Cliente;
 
 /**

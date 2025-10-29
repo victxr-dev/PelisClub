@@ -22,6 +22,17 @@ public class Pelicula {
     public Pelicula() {
     }
 
+    public Pelicula(int codigoPelicula, String titulo, int anio, int duracion, String clasificacion, String actores, String director, int ejemplares) {
+        this.codigoPelicula = codigoPelicula;
+        this.titulo = titulo;
+        this.anio = anio;
+        this.duracion = duracion;
+        this.clasificacion = clasificacion;
+        this.actores = actores;
+        this.director = director;
+        this.ejemplares = ejemplares;
+    }
+
     // Getters y Setters
     
     public int getCodigoPelicula() {
