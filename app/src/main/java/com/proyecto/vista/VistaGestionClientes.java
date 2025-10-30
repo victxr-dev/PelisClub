@@ -155,7 +155,7 @@ public class VistaGestionClientes extends JPanel implements IClienteView {
         btnBuscar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar.setIcon(new javax.swing.ImageIcon(
-                getClass().getResource("/com/proyecto/vista/resources/icons/search_15x15.png"))); // NOI18N
+                getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
 
         btnListarTodos = new JButton("Listar Todos");
         btnListarTodos.setBackground(new java.awt.Color(0, 204, 0));

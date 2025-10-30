@@ -25,12 +25,26 @@ import com.proyecto.vista.VistaGestionClientes;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/* COLOCADO POR THONY*/
+import com.formdev.flatlaf.FlatDarkLaf;
+import javax.swing.UIManager;
+
+
 public class App {
     public String getGreeting() {
         return "Hello World!";
     }
 
     public static void main(String[] args) {
+        
+        // COLOCADO POR THONY
+        try {
+           UIManager.setLookAndFeel("com.formdev.flatlaf.FlatDarculaLaf");
+        } catch (Exception e) {
+            System.err.println("No se pudo aplicar FlatLaf Dark");
+        }
+        //
+        
         SwingUtilities.invokeLater(() -> {
             GlobalExceptionHandler.install();
             IClienteDAO clienteDAO = new ClienteDaoImpl();
