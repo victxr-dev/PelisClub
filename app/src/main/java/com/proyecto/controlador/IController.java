@@ -1,5 +1,7 @@
 package com.proyecto.controlador;
 
+import java.util.List;
+
 public interface IController {
     void iniciar();
 
@@ -15,4 +17,5 @@ public interface IController {
     void buscarEtidad(String id);
 
     void cargarEntidadParaEdicion(String id);
+
 }

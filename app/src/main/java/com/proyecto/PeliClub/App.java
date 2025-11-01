@@ -7,8 +7,15 @@ import java.sql.SQLException;
 
 import javax.swing.SwingUtilities;
 
+import com.proyecto.clienteapi.IOmdbApiClient;
+import com.proyecto.clienteapi.OmdbApiClientImpl;
+import com.proyecto.clienteapi.dto.OmdbPeliculaDTO;
 import com.proyecto.controlador.ClienteControlador;
+import com.proyecto.controlador.PeliculaControlador;
+import com.proyecto.controlador.PrestamoControlador;
 import com.proyecto.dao.IClienteDAO;
+import com.proyecto.dao.IPeliculaDAO;
+import com.proyecto.dao.IPrestamoDAO;
 import com.proyecto.dao.impl.ClienteDaoImpl;
 import com.proyecto.dao.impl.PeliculaDaoImpl;
 import com.proyecto.dao.impl.PrestamoDaoImpl;
@@ -36,7 +43,7 @@ public class App {
     }
 
     public static void main(String[] args) {
-        
+
         // COLOCADO POR THONY
         try {
            UIManager.setLookAndFeel("com.formdev.flatlaf.FlatDarculaLaf");
@@ -44,21 +51,32 @@ public class App {
             System.err.println("No se pudo aplicar FlatLaf Dark");
         }
         //
-        
+
         SwingUtilities.invokeLater(() -> {
             GlobalExceptionHandler.install();
             IClienteDAO clienteDAO = new ClienteDaoImpl();
             VistaGestionClientes panelClientes = new VistaGestionClientes();
             new ClienteControlador(clienteDAO, panelClientes);
 
-
+            //Implementacion de peliculas
+            IPeliculaDAO peliculaDAO = new PeliculaDaoImpl();
+            OmdbApiClientImpl omdbApiClient = new OmdbApiClientImpl();
             GestionPelicula panelPeliculas = new GestionPelicula();
-            RegistrarPrestamo panlePrestamos = new RegistrarPrestamo();
+            new PeliculaControlador(peliculaDAO,omdbApiClient,panelPeliculas);
+
+
+            //GestionPelicula panelPeliculas = new GestionPelicula();
+            //RegistrarPrestamo panlePrestamos = new RegistrarPrestamo();
+
+            //Implementacion de prestamo
+            IPrestamoDAO prestamoDAO = new PrestamoDaoImpl();
+            RegistrarPrestamo registrarPrestamos = new RegistrarPrestamo();
+            new PrestamoControlador(prestamoDAO,registrarPrestamos);
 
             FramePrincipal ventana = new FramePrincipal();
             ventana.agregarPanel("Gestion de Clientes", panelClientes);
-            ventana.agregarPanel("Gestion de Películas", panelPeliculas);
-            ventana.agregarPanel("Gestion de Prestamos", panlePrestamos);
+            ventana.agregarPanel("Gestion de Películas",panelPeliculas);
+            ventana.agregarPanel("Gestion de Prestamos", registrarPrestamos);
             ventana.setLocationRelativeTo(null);
             ventana.setVisible(true);
             try {

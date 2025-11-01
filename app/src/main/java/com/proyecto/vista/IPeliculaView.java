@@ -49,4 +49,22 @@ public interface IPeliculaView {
      * @param peliculas La lista de películas a mostrar.
      */
     void refrescarTabla(List<Pelicula> peliculas);
+
+    void mostrarDatosDBPersonal(List<Pelicula> pelicula);
+
+    void mostrarDatosDBPersonalFormulario(Pelicula pelicula);
+
+    int obtenerCodigoPeliculaSeleccionado();
+
+    String getCodigoPelicula();
+    String getTitulo();
+    String getAnio();
+    String getDuracion();
+    String getClasificacion();
+    String getActores();
+    String getDirector();
+    String getEjemplares();
+
+
+
 }

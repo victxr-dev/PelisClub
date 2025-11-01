@@ -4,15 +4,48 @@
  */
 package com.proyecto.vista;
 
+import com.proyecto.controlador.ClienteControlador;
+import com.proyecto.controlador.PeliculaControlador;
+import com.proyecto.controlador.PrestamoControlador;
+import com.proyecto.modelo.Cliente;
+import com.proyecto.modelo.Pelicula;
+import com.proyecto.modelo.Prestamo;
+import com.proyecto.util.DocumentListenerAdapter;
 
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.plaf.basic.BasicComboBoxEditor;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.text.JTextComponent;
+import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.List;
 
-public class RegistrarPrestamo extends javax.swing.JPanel {
+/**
+ *
+ * @author dracornino
+ */
+public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoView {
+
+    private PrestamoControlador prestamoControlador;
 
     /**
      * Creates new form GestionDePrestamos
      */
     public RegistrarPrestamo() {
         initComponents();
+        initListeners();
+    }
+
+    private void addTableModel(){
+        String[] columnas = {  "ID", "CLIENTE", "CODIGO PELICULA", "FECHA DE PRESTAMO", "FECHA DE DEVOLUCIÓN", "ESTADO" };
+        tablaPrestamos.setModel(new DefaultTableModel(columnas,0){
+            @Override
+            public boolean isCellEditable(int row, int col){ return false; }
+        });
     }
 
     /**
@@ -58,13 +91,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(lblSeleccionCliente, gridBagConstraints);
 
-        cmbCliente.setEditable(true);
-        cmbCliente.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        cmbCliente.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmbClienteActionPerformed(evt);
-            }
-        });
+        cmbCliente.setModel(new javax.swing.DefaultComboBoxModel<Cliente>());
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -83,8 +110,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(lblSeleccionPelicula, gridBagConstraints);
 
-        cmbPelicula.setEditable(true);
-        cmbPelicula.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbPelicula.setModel(new javax.swing.DefaultComboBoxModel<Pelicula>());
         cmbPelicula.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbPeliculaActionPerformed(evt);
@@ -284,11 +310,14 @@ public class RegistrarPrestamo extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscarPrestamo;
+    private javax.swing.JTextField txtIdPrestamo;
+    private javax.swing.JLabel lblIdPrestamo;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnRegistrarDevolucion;
     private javax.swing.JButton btnRegistrarPrestamo;
-    private javax.swing.JComboBox<String> cmbCliente;
-    private javax.swing.JComboBox<String> cmbPelicula;
+    private javax.swing.JComboBox<Cliente> cmbCliente;
+    private javax.swing.JComboBox<Pelicula> cmbPelicula;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblEjemplares;
     private javax.swing.JLabel lblSeleccionCliente;
@@ -300,8 +329,173 @@ public class RegistrarPrestamo extends javax.swing.JPanel {
     private javax.swing.JTable tablaPrestamos;
     private javax.swing.JTextField txtBuscarPrestamo;
     private javax.swing.JLabel txtEjemplares;
+    private int idCliente;
+    private int codigoPelicula;
+    private int idPrestamo;
+
+    private void configurarCombodEditableCliente(){
+        cmbCliente.setEditable(true);
+        cmbCliente.setRenderer(new DefaultListCellRenderer(){
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                JLabel label = (JLabel) super.getListCellRendererComponent(list,value,index,isSelected,cellHasFocus);
+                if(value instanceof Cliente cliente){
+                    label.setText(cliente.getNombre());
+                }
+                else if(value == null){
+                    label.setText("");
+                }
+                return label;
+            }
+        });
+
+        cmbCliente.setEditor(new BasicComboBoxEditor(){
+            @Override
+            public void setItem(Object anObject) {
+                if (anObject instanceof  Cliente cliente){
+                    super.setItem(cliente.getNombre());
+                }
+                else{
+                    super.setItem(anObject != null ? anObject.toString() : "");
+                }
+            }
+        });
+    }
+    private void configurarCombodEditablePelicula(){
+        cmbPelicula.setEditable(true);
+        cmbPelicula.setRenderer(new DefaultListCellRenderer(){
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if(value instanceof Pelicula pelicula){
+                    label.setText(pelicula.getTitulo());
+                }
+                else if(value == null){
+                    label.setText("");
+                }
+                return label;
+            }
+        });
+
+        cmbPelicula.setEditor(new BasicComboBoxEditor(){
+            @Override
+            public void setItem(Object anObject) {
+                if(anObject instanceof  Pelicula pelicula){
+                    super.setItem(pelicula.getTitulo());
+                }
+                else {
+                    super.setItem(anObject != null? anObject.toString(): "");
+                }
+            }
+        });
+
+    }
+
+
+    public void initListeners(){
+        configurarCombodEditableCliente();
+        configurarCombodEditablePelicula();
+        cmbCliente.addActionListener(e -> {
+            Object seleccionado = cmbCliente.getSelectedItem();
+            if(seleccionado instanceof Cliente cliente){
+                System.out.println("Cliente seleccionado " + cliente.getNombre() +  "---" + cliente.getEmail());
+            }
+        });
+        cmbPelicula.addActionListener(e -> {
+            Object seleccionado = cmbPelicula.getSelectedItem();
+            if(seleccionado instanceof Pelicula pelicula){
+                String ejemplares = String.valueOf(pelicula.getEjemplares());
+                txtEjemplares.setText(ejemplares);
+            }
+        });
+        cmbCliente.addActionListener( e  ->  {
+
+        } );
+    }
+
+    @Override
+    public void mostrarError(String mensaje) {
+
+    }
+
+    @Override
+    public void mostrarExito(String mensaje) {
+
+    }
+
+    @Override
+    public void limpiarFormulario() {
+
+    }
+
+    @Override
+    public void mostrarPrestamos(List<Prestamo> Prestamos) {
+
+    }
+
+    @Override
+    public void mostrarDatosDBPersonalFormulario(Prestamo pelicula) {
+
+    }
+
+    @Override
+    public void refrescarTabla(List<Prestamo> prestamos) {
+
+    }
+
+
+    @Override
+    public void setControlador(PrestamoControlador prestamoControlador) {
+        this.prestamoControlador = prestamoControlador;
+
+        // Cargamos los clientes iniciales al asignar el controlador
+        this.prestamoControlador.iniciar();
+    }
+
+    @Override
+    public JComboBox<Cliente> getComboboxCliente() {
+        return this.cmbCliente;
+    }
+
+    @Override
+    public JComboBox<Pelicula> getComboboxPelicula() {
+        return this.cmbPelicula;
+    }
+
+
+    @Override
+    public int obtenerIdPrestamoSeleccionado() {
+        return this.idPrestamo;
+    }
+
+    @Override
+    public String getIdPrestamo() {
+        return "";
+    }
+
+    @Override
+    public String getIdCliente() {
+        return "";
+    }
+
+    @Override
+    public String getCodigoPelicula() {
+        return "";
+    }
+
+    @Override
+    public String getFechaPrestamo() {
+        return "";
+    }
+
+    @Override
+    public String getFechaDevolucion() {
+        return "";
+    }
+
+    @Override
+    public String getEstadoPrestamo() {
+        return "";
+    }
     // End of variables declaration//GEN-END:variables
-
-
-
 }
