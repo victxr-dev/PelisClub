@@ -189,6 +189,8 @@ public class PrestamoControlador implements IController{
         try {
             // 1. Obtener ID seleccionado
             int idPrestamo = view.obtenerIdPrestamoSeleccionado();
+            System.out.println("PROBANDO LA DEVOLUCION");
+            System.out.println(String.valueOf(idPrestamo));
             if (idPrestamo == -1) {
                 view.mostrarError("Por favor, seleccione una Prestamo de la tabla para devolver.");
             }

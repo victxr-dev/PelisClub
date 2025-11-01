@@ -472,14 +472,14 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         });
         btnBuscarPrestamo.addActionListener(e -> prestamoControlador.buscarEtidad(txtBuscarPrestamo.getText()));
         DefaultTableModel model = (DefaultTableModel) tablaPrestamos.getModel();
-        model.addTableModelListener(new TableModelListener() {
-            @Override
-            public void tableChanged(TableModelEvent e) {
-               if(e.getType() == TableModelEvent.UPDATE){
-                    int fila = e.getFirstRow();
-                    Object valor = model.getValueAt(fila,0);
+        tablaPrestamos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tablaPrestamos.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                int filaSeleccionada = tablaPrestamos.getSelectedRow();
+                if (filaSeleccionada != -1) {
+                    Object valor = model.getValueAt(filaSeleccionada, 0);
                     idPrestamo = Integer.parseInt(valor.toString());
-               }
+                }
             }
         });
         btnRegistrarDevolucion.addActionListener(e -> prestamoControlador.actualizarEntidad());
@@ -523,6 +523,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
                         prestamo.getIdPrestamo(),
                         prestamo.getCliente(),
                         prestamo.getCodigoPelicula(),
+                        prestamo.getTitulo(),
                         prestamo.getFechaPrestamo().toLocalDate(),
                         prestamo.getFechaDevolucion() == null? "" : prestamo.getFechaDevolucion().toLocalDate(),
                         prestamo.getEstadoPrestamo().equals("A") ? "Activo" : "Inactivo"
