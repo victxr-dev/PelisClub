@@ -110,8 +110,10 @@ public class PrestamoControlador implements IController{
             List<PrestamoClientePelicula> pcp = prestamoDAO.obtenerPrestamoClientePelicula();
             view.mostrarPrestamos(pcp);
         } catch (DataAccessException e) {
+            System.out.println(e.getMessage());
             view.mostrarError("Error de base de datos al cargar clientes: " + e.getMessage());
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             view.mostrarError("Error inesperado al cargar clientes: " + e.getMessage());
         }
     }
@@ -257,10 +259,13 @@ public class PrestamoControlador implements IController{
             Prestamo Prestamo = prestamoDAO.obtenerPorId(id);
             view.mostrarDatosDBPersonalFormulario(Prestamo);
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {
+            System.out.println(e.getMessage());
             view.mostrarError(e.getMessage());
         } catch (DataAccessException e) {
+            System.out.println(e.getMessage());
             view.mostrarError("Error de base de datos al cargar cliente: " + e.getMessage());
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             view.mostrarError("Error inesperado al cargar cliente: " + e.getMessage());
         }
     }

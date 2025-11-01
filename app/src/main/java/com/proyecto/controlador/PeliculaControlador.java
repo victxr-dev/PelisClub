@@ -17,12 +17,11 @@ import java.util.List;
  * el Modelo (IPeliculaDAO) y el Cliente API (IOmdbApiClient).
  * * @author Joel Delcompare
  */
-public class PeliculaControlador implements  IController{
+public class PeliculaControlador implements IController {
 
     private final IPeliculaDAO peliculaDAO;
     private final IOmdbApiClient apiClient;
     private final IPeliculaView view;
-
 
     /**
      * Constructor para Inyección de Dependencias.
@@ -39,9 +38,9 @@ public class PeliculaControlador implements  IController{
      * Carga la lista inicial de películas en la tabla de la vista.
      */
     public void iniciar() {
-        //view.limpiarFormulario();
+        // view.limpiarFormulario();
         cargarEntidades();
-        //cargarPeliculas();
+        // cargarPeliculas();
     }
 
     @Override
@@ -50,8 +49,10 @@ public class PeliculaControlador implements  IController{
             List<Pelicula> peliculas = peliculaDAO.obtenerTodos();
             view.mostrarDatosDBPersonal(peliculas);
         } catch (DataAccessException e) {
+            System.out.println(e.getMessage());
             view.mostrarError("Error de base de datos al cargar clientes: " + e.getMessage());
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             view.mostrarError("Error inesperado al cargar clientes: " + e.getMessage());
         }
     }
@@ -81,66 +82,65 @@ public class PeliculaControlador implements  IController{
         }
         codigoPelicula = Integer.parseInt(codigoPeliculaRaw);
 
-        //3.Validar titulo de pelicula
+        // 3.Validar titulo de pelicula
 
         if (titulo == null || titulo.trim().isEmpty()) {
             throw new ValidacionDatosException("El titulo no puede estar vacío.");
         }
 
-        if(titulo.length() > HelpeLength.MOVIE_TITLE_LENGTH){
+        if (titulo.length() > HelpeLength.MOVIE_TITLE_LENGTH) {
             throw new ValidacionDatosException("El titulo excede del tamaño permitido");
         }
-        //4.Validar anio
-        if(anioRaw == null || anioRaw.trim().isEmpty()){
+        // 4.Validar anio
+        if (anioRaw == null || anioRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El anio no puede estar vacio");
         }
-        if(anioRaw.length() != 4){
+        if (anioRaw.length() != 4) {
             throw new ValidacionDatosException("El anio debe ser completo");
         }
         anio = Integer.parseInt(anioRaw);
 
-        //5.Validar duracion
-        if(duracionRaw == null || duracionRaw.trim().isEmpty()){
+        // 5.Validar duracion
+        if (duracionRaw == null || duracionRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("La duracion no puede estar vacia");
         }
         duracion = Integer.parseInt(duracionRaw);
 
-        //6.Validar clasificacion
-        if(clasificacion == null || clasificacion.trim().isEmpty()){
+        // 6.Validar clasificacion
+        if (clasificacion == null || clasificacion.trim().isEmpty()) {
             throw new ValidacionDatosException("La clasificacion no puede estar vacia");
         }
-        if(clasificacion.length() > HelpeLength.MOVIE_CLASIFICATION){
+        if (clasificacion.length() > HelpeLength.MOVIE_CLASIFICATION) {
             throw new ValidacionDatosException("La duracion excede del tamaño permitido");
         }
 
-        if(actores == null || actores.trim().isEmpty()){
+        if (actores == null || actores.trim().isEmpty()) {
             throw new ValidacionDatosException("Los actores no puede estar vacio");
         }
-        if(actores.length() > HelpeLength.MOVIE_ACTORES_LENGTH){
+        if (actores.length() > HelpeLength.MOVIE_ACTORES_LENGTH) {
             throw new ValidacionDatosException("Los actores excede del tamaño permitido");
         }
-        //7.Validar
-        if(director == null || director.trim().isEmpty()){
+        // 7.Validar
+        if (director == null || director.trim().isEmpty()) {
             throw new ValidacionDatosException("El director no puede estar vacio");
         }
-        if (director.length() > HelpeLength.MOVIE_DIRECTOR_LENGTH){
+        if (director.length() > HelpeLength.MOVIE_DIRECTOR_LENGTH) {
             throw new ValidacionDatosException("El director excede del tamaño permitido");
         }
-        //8.Validar ejemplares
+        // 8.Validar ejemplares
 
-        if(ejemplaresRaw == null || ejemplaresRaw.trim().isEmpty()){
+        if (ejemplaresRaw == null || ejemplaresRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("Los ejemplares excede del tamaño permitido");
         }
         ejemplares = Integer.parseInt(ejemplaresRaw);
 
-        //7. Crear el objeto modelo
-        Pelicula p = new Pelicula(codigoPelicula,titulo,anio,duracion,clasificacion,actores,director,ejemplares);
+        // 7. Crear el objeto modelo
+        Pelicula p = new Pelicula(codigoPelicula, titulo, anio, duracion, clasificacion, actores, director, ejemplares);
         if (esActualizacion) {
             p.setCodigoPelicula(view.obtenerCodigoPeliculaSeleccionado());
         }
         return p;
     }
-
 
     @Override
     public void agregarEntidad() {
@@ -200,8 +200,7 @@ public class PeliculaControlador implements  IController{
             view.mostrarExito("¡Pelicula eliminada!");
             view.limpiarFormulario();
             cargarEntidades();
-        }
-        catch (DataAccessException e) {
+        } catch (DataAccessException e) {
             e.printStackTrace();
             view.mostrarError("Error al eliminar la pelicula: " + e.getMessage());
         }
@@ -216,7 +215,7 @@ public class PeliculaControlador implements  IController{
             }
             List<Pelicula> peliculas = peliculaDAO.buscarPorTitulo(titulo);
             System.out.println("PELICULAS LIST");
-            for (Pelicula p: peliculas){
+            for (Pelicula p : peliculas) {
                 System.out.println(p.getTitulo() + " " + p.getDirector());
             }
             // Muestra solo ese cliente en la tabla
@@ -243,8 +242,10 @@ public class PeliculaControlador implements  IController{
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {
             view.mostrarError(e.getMessage());
         } catch (DataAccessException e) {
+            System.out.println(e.getMessage());
             view.mostrarError("Error de base de datos al cargar cliente: " + e.getMessage());
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             view.mostrarError("Error inesperado al cargar cliente: " + e.getMessage());
         }
     }
@@ -266,6 +267,7 @@ public class PeliculaControlador implements  IController{
     /**
      * Llama al cliente API para buscar una película por título.
      * Muestra el resultado en la vista.
+     * 
      * @param titulo Título a buscar en OMDb.
      */
     public void buscarPeliculaApi(String titulo) {
@@ -287,14 +289,15 @@ public class PeliculaControlador implements  IController{
             // Errores esperados (API, validación)
             view.mostrarError(e.getMessage());
         }
-        // Errores inesperados (RuntimeException) son capturados por GlobalExceptionHandler
+        // Errores inesperados (RuntimeException) son capturados por
+        // GlobalExceptionHandler
     }
 
     /**
      * Valida y guarda una película (nueva o actualizada) en la base de datos.
      */
     public void guardarPelicula(String codigo, String titulo, String anio, String duracion,
-                                String clasificacion, String director, String actores,int ejemplares) {
+            String clasificacion, String director, String actores, int ejemplares) {
 
         try {
             // 1. Validar datos de entrada
@@ -320,7 +323,8 @@ public class PeliculaControlador implements  IController{
             try {
                 // OMDb devuelve "115 min". Limpiamos eso.
                 String duracionLimpia = duracion.replaceAll("[^0-9]", "");
-                if(duracionLimpia.isEmpty()) duracionLimpia = "0"; // Default
+                if (duracionLimpia.isEmpty())
+                    duracionLimpia = "0"; // Default
                 duracionInt = Integer.parseInt(duracionLimpia);
             } catch (NumberFormatException e) {
                 throw new ValidacionDatosException("La 'Duración' debe ser un número entero.");
@@ -361,11 +365,11 @@ public class PeliculaControlador implements  IController{
             // Errores de negocio controlados
             view.mostrarError(e.getMessage());
         }
-        // Errores inesperados (RuntimeException) son capturados por GlobalExceptionHandler
+        // Errores inesperados (RuntimeException) son capturados por
+        // GlobalExceptionHandler
     }
 
-    public void limpiarFormulario(){
+    public void limpiarFormulario() {
         this.view.limpiarFormulario();
     }
 }
-
