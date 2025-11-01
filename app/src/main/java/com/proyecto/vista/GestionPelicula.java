@@ -140,6 +140,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelFormulario.add(lblCódigo, gridBagConstraints);
+
+        txtCodigoPelicula.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -157,6 +159,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelFormulario.add(lbltitulo, gridBagConstraints);
+
+        txtTituloPelicula.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 0;
@@ -173,6 +177,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelFormulario.add(lblAño, gridBagConstraints);
+
+        txtAñoPelicula.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -190,6 +196,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelFormulario.add(lblDuración, gridBagConstraints);
+
+        txtDuracionPelicula.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 1;
@@ -206,6 +214,9 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelFormulario.add(lblClasificación, gridBagConstraints);
+
+        txtClasificacionPelicula.setFocusCycleRoot(true);
+        txtClasificacionPelicula.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -223,6 +234,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelFormulario.add(lblActores, gridBagConstraints);
+
+        txtActoresPelicula.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 2;
@@ -239,6 +252,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelFormulario.add(lblDirector, gridBagConstraints);
+
+        txtDirectorPelicula.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -256,6 +271,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelFormulario.add(lblEjemplares, gridBagConstraints);
+
+        txtEjemplaresPelicula.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 3;
@@ -268,6 +285,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
 
         panelBusqueda.setBorder(javax.swing.BorderFactory.createTitledBorder("Buscar Titulo En OBM"));
         panelBusqueda.setLayout(new java.awt.GridBagLayout());
+
+        txtBuscar4.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -277,10 +296,12 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         panelBusqueda.add(txtBuscar4, gridBagConstraints);
 
         btnBuscar4.setBackground(new java.awt.Color(0, 153, 255));
-        btnBuscar4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnBuscar4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnBuscar4.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_15x15.png"))); // NOI18N
-        btnBuscar4.setText("Buscar");
+        btnBuscar4.setText("BUSCAR");
+        btnBuscar4.setMargin(new java.awt.Insets(10, 14, 10, 14));
+        btnBuscar4.setPreferredSize(new java.awt.Dimension(181, 38));
         btnBuscar4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscar4ActionPerformed(evt);
@@ -300,11 +321,12 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         panelCentro.setLayout(new java.awt.BorderLayout());
 
         panelBusquedaPeliculas.setLayout(new java.awt.GridBagLayout());
+
+        txtBuscarColeccion4.setMargin(new java.awt.Insets(10, 6, 10, 6));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelBusquedaPeliculas.add(txtBuscarColeccion4, gridBagConstraints);
@@ -314,6 +336,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         btnBuscarColeccion4.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscarColeccion4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_15x15.png"))); // NOI18N
         btnBuscarColeccion4.setText("BUSCAR EN COLECCIÓN");
+        btnBuscarColeccion4.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -360,13 +383,14 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         btnEliminar4.setBackground(new java.awt.Color(255, 51, 51));
         btnEliminar4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnEliminar4.setForeground(new java.awt.Color(255, 255, 255));
-        btnEliminar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/clean_15x15.png"))); // NOI18N
+        btnEliminar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/delete_20x20.png"))); // NOI18N
         btnEliminar4.setText("ELIMINAR");
         btnEliminar4.setBorder(null);
 
         btnLimpiar4.setBackground(new java.awt.Color(255, 51, 255));
         btnLimpiar4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnLimpiar4.setForeground(new java.awt.Color(255, 255, 255));
+        btnLimpiar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
         btnLimpiar4.setText("LIMPIAR");
         btnLimpiar4.setBorder(null);
         btnLimpiar4.setMargin(new java.awt.Insets(2, 6, 2, 6));

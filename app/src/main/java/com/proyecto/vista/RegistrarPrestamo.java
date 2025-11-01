@@ -152,6 +152,10 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnRegistrarPrestamo.setToolTipText("");
         btnRegistrarPrestamo.setBorder(null);
         btnRegistrarPrestamo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnRegistrarPrestamo.setMargin(new java.awt.Insets(10, 14, 10, 14));
+        btnRegistrarPrestamo.setMaximumSize(null);
+        btnRegistrarPrestamo.setMinimumSize(new java.awt.Dimension(162, 38));
+        btnRegistrarPrestamo.setPreferredSize(new java.awt.Dimension(200, 38));
         btnRegistrarPrestamo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRegistrarPrestamoActionPerformed(evt);
@@ -160,7 +164,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
-        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
         panelSeleccion.add(btnRegistrarPrestamo, gridBagConstraints);
 
@@ -172,6 +176,10 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnLimpiar.setToolTipText("");
         btnLimpiar.setBorder(null);
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnLimpiar.setMargin(new java.awt.Insets(10, 14, 10, 14));
+        btnLimpiar.setMaximumSize(new java.awt.Dimension(162, 38));
+        btnLimpiar.setMinimumSize(new java.awt.Dimension(162, 38));
+        btnLimpiar.setPreferredSize(new java.awt.Dimension(162, 38));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
@@ -195,10 +203,13 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnRegistrarDevolucion.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnRegistrarDevolucion.setForeground(new java.awt.Color(255, 255, 255));
         btnRegistrarDevolucion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/update_20x20.png"))); // NOI18N
-        btnRegistrarDevolucion.setText("REGISTRAR DEVOLUCION");
+        btnRegistrarDevolucion.setText("REGISTRAR ");
         btnRegistrarDevolucion.setToolTipText("");
         btnRegistrarDevolucion.setBorder(null);
         btnRegistrarDevolucion.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnRegistrarDevolucion.setMargin(new java.awt.Insets(10, 14, 10, 14));
+        btnRegistrarDevolucion.setMaximumSize(new java.awt.Dimension(162, 38));
+        btnRegistrarDevolucion.setPreferredSize(new java.awt.Dimension(162, 38));
         btnRegistrarDevolucion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRegistrarDevolucionActionPerformed(evt);
@@ -211,6 +222,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelBusquedaPrestamo.add(btnRegistrarDevolucion, gridBagConstraints);
 
+        txtBuscarPrestamo.setMargin(new java.awt.Insets(10, 14, 10, 14));
         txtBuscarPrestamo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtBuscarPrestamoActionPerformed(evt);
@@ -220,7 +232,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weightx = 0.5;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelBusquedaPrestamo.add(txtBuscarPrestamo, gridBagConstraints);
 
@@ -229,6 +241,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnBuscarPrestamo.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscarPrestamo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_15x15.png"))); // NOI18N
         btnBuscarPrestamo.setText("BUSCAR PRESTAMO");
+        btnBuscarPrestamo.setMargin(new java.awt.Insets(10, 14, 10, 14));
         btnBuscarPrestamo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscarPrestamoActionPerformed(evt);
@@ -289,6 +302,10 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     private void cmbPeliculaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPeliculaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbPeliculaActionPerformed
+
+    private void cmbClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbClienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbClienteActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
