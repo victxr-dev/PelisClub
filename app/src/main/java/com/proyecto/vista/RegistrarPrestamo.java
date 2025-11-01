@@ -83,11 +83,12 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
 
         setLayout(new java.awt.BorderLayout());
 
-        panelSeleccion.setBorder(javax.swing.BorderFactory.createTitledBorder("REGISTRAR PRESTAMOS Y DEVOLUCIONES"));
+        panelSeleccion.setBorder(javax.swing.BorderFactory.createTitledBorder("Registrar prestamos y devoluciones"));
         panelSeleccion.setLayout(new java.awt.GridBagLayout());
 
         lblSeleccionCliente.setBackground(new java.awt.Color(255, 0, 102));
-        lblSeleccionCliente.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblSeleccionCliente.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblSeleccionCliente.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lblSeleccionCliente.setText("Selecciona un Cliente:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -97,6 +98,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         panelSeleccion.add(lblSeleccionCliente, gridBagConstraints);
 
         cmbCliente.setEditable(true);
+        cmbCliente.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         cmbCliente.setModel(new javax.swing.DefaultComboBoxModel<Cliente>());
         cmbCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -112,8 +114,13 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         panelSeleccion.add(cmbCliente, gridBagConstraints);
 
         lblSeleccionPelicula.setBackground(new java.awt.Color(255, 0, 102));
-        lblSeleccionPelicula.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblSeleccionPelicula.setText("Selecciona una Película:");
+        lblSeleccionPelicula.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblSeleccionPelicula.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblSeleccionPelicula.setText("Selecciona Película:");
+        lblSeleccionPelicula.setMaximumSize(new java.awt.Dimension(186, 25));
+        lblSeleccionPelicula.setMinimumSize(new java.awt.Dimension(186, 25));
+        lblSeleccionPelicula.setPreferredSize(new java.awt.Dimension(186, 25));
+        lblSeleccionPelicula.setRequestFocusEnabled(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -122,6 +129,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         panelSeleccion.add(lblSeleccionPelicula, gridBagConstraints);
 
         cmbPelicula.setEditable(true);
+        cmbPelicula.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         cmbPelicula.setModel(new javax.swing.DefaultComboBoxModel<Pelicula>());
         cmbPelicula.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -137,8 +145,9 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         panelSeleccion.add(cmbPelicula, gridBagConstraints);
 
         lblEjemplares.setBackground(new java.awt.Color(255, 0, 102));
-        lblEjemplares.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblEjemplares.setText("EJEMPLARES DISPONIBLES:");
+        lblEjemplares.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblEjemplares.setText("Ejemplares Disponibles:");
+        lblEjemplares.setToolTipText("");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -148,7 +157,6 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         txtEjemplares.setBackground(new java.awt.Color(255, 0, 102));
         txtEjemplares.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         txtEjemplares.setForeground(new java.awt.Color(0, 153, 255));
-        txtEjemplares.setText("7");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -177,7 +185,8 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(btnRegistrarPrestamo, gridBagConstraints);
 
         btnLimpiar.setBackground(new java.awt.Color(255, 51, 51));
@@ -191,7 +200,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnLimpiar.setMargin(new java.awt.Insets(10, 14, 10, 14));
         btnLimpiar.setMaximumSize(new java.awt.Dimension(162, 38));
         btnLimpiar.setMinimumSize(new java.awt.Dimension(162, 38));
-        btnLimpiar.setPreferredSize(new java.awt.Dimension(162, 38));
+        btnLimpiar.setPreferredSize(new java.awt.Dimension(200, 38));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
@@ -201,10 +210,12 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(btnLimpiar, gridBagConstraints);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel1.setText("ID Prestamo:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -212,21 +223,24 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(jLabel1, gridBagConstraints);
+
+        jTextField1.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(jTextField1, gridBagConstraints);
 
         add(panelSeleccion, java.awt.BorderLayout.NORTH);
 
         panelTabla.setLayout(new java.awt.BorderLayout());
 
-        panelBusquedaPrestamo.setBorder(javax.swing.BorderFactory.createTitledBorder("PRESTAMOS Y DEVOLUCIONES"));
+        panelBusquedaPrestamo.setBorder(javax.swing.BorderFactory.createTitledBorder("Prestamos y devoluciones"));
         panelBusquedaPrestamo.setLayout(new java.awt.GridBagLayout());
 
         btnRegistrarDevolucion.setBackground(new java.awt.Color(0, 204, 0));
-        btnRegistrarDevolucion.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnRegistrarDevolucion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnRegistrarDevolucion.setForeground(new java.awt.Color(255, 255, 255));
         btnRegistrarDevolucion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/update_20x20.png"))); // NOI18N
         btnRegistrarDevolucion.setText("REGISTRAR ");
@@ -245,6 +259,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 0.1;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelBusquedaPrestamo.add(btnRegistrarDevolucion, gridBagConstraints);
 
@@ -263,7 +278,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         panelBusquedaPrestamo.add(txtBuscarPrestamo, gridBagConstraints);
 
         btnBuscarPrestamo.setBackground(new java.awt.Color(0, 153, 255));
-        btnBuscarPrestamo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBuscarPrestamo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBuscarPrestamo.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscarPrestamo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscarPrestamo.setText("BUSCAR PRESTAMO");
@@ -277,6 +292,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 0.1;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelBusquedaPrestamo.add(btnBuscarPrestamo, gridBagConstraints);
 

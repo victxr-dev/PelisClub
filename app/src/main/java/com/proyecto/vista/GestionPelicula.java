@@ -56,10 +56,9 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
     private javax.swing.JTextField txtDuracionPelicula;
     private javax.swing.JTextField txtEjemplaresPelicula;
     private javax.swing.JTextField txtTituloPelicula;
-    private int codigoPelicula;
-
     // End of variables declaration//GEN-END:variables
-
+    private int codigoPelicula;
+    
     private PeliculaControlador peliculaControlador;
 
     /**
@@ -286,7 +285,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         panelBusqueda.setBorder(javax.swing.BorderFactory.createTitledBorder("Buscar Titulo En OBM"));
         panelBusqueda.setLayout(new java.awt.GridBagLayout());
 
-        txtBuscar4.setMargin(new java.awt.Insets(10, 14, 10, 14));
+        txtBuscar4.setMargin(new java.awt.Insets(10, 6, 10, 6));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -296,12 +295,12 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         panelBusqueda.add(txtBuscar4, gridBagConstraints);
 
         btnBuscar4.setBackground(new java.awt.Color(0, 153, 255));
-        btnBuscar4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBuscar4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBuscar4.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscar4.setText("BUSCAR");
         btnBuscar4.setMargin(new java.awt.Insets(10, 14, 10, 14));
-        btnBuscar4.setPreferredSize(new java.awt.Dimension(181, 38));
+        btnBuscar4.setPreferredSize(new java.awt.Dimension(259, 47));
         btnBuscar4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscar4ActionPerformed(evt);
@@ -314,6 +313,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         panelBusqueda.add(btnBuscar4, gridBagConstraints);
 
         panelNorte.add(panelBusqueda, java.awt.BorderLayout.CENTER);
+        panelBusqueda.getAccessibleContext().setAccessibleDescription("");
 
         add(panelNorte, java.awt.BorderLayout.NORTH);
 
@@ -332,7 +332,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         panelBusquedaPeliculas.add(txtBuscarColeccion4, gridBagConstraints);
 
         btnBuscarColeccion4.setBackground(new java.awt.Color(0, 153, 255));
-        btnBuscarColeccion4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBuscarColeccion4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBuscarColeccion4.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscarColeccion4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscarColeccion4.setText("BUSCAR EN COLECCIÓN");
@@ -366,7 +366,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         panelSur.setLayout(new java.awt.GridBagLayout());
 
         btnGuardar4.setBackground(new java.awt.Color(51, 153, 255));
-        btnGuardar4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnGuardar4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnGuardar4.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/save_20X20.png"))); // NOI18N
         btnGuardar4.setText("GUARDAR");
@@ -374,7 +374,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         btnGuardar4.setMargin(new java.awt.Insets(2, 6, 2, 6));
 
         btnActualizar4.setBackground(new java.awt.Color(0, 204, 0));
-        btnActualizar4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnActualizar4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnActualizar4.setForeground(new java.awt.Color(255, 255, 255));
         btnActualizar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/update_20x20.png"))); // NOI18N
         btnActualizar4.setText("ACTUALIZAR");
