@@ -285,17 +285,15 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         penelLsPrestamos.setBorder(javax.swing.BorderFactory.createTitledBorder("Selecciona columna para registrar devoloucion"));
         penelLsPrestamos.setLayout(new java.awt.BorderLayout());
 
-        tablaPrestamos.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
-            },
-            new String [] {
-                "ID", "CLIENTE", "CODIGO PELICULA", "FECHA DE PRESTAMO", "FECHA DE DEVOLUCIÓN", "ESTADO"
+        tablaPrestamos.setModel(new DefaultTableModel(
+            new String[] { "Id", "Cliente", "Código película", "Título Película","Fecha Prestamo", "Fecha Devolución", "Estado" },
+            0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false; // Hace la tabla no editable
             }
-        ));
+        });
         jScrollPane2.setViewportView(tablaPrestamos);
 
         penelLsPrestamos.add(jScrollPane2, java.awt.BorderLayout.CENTER);

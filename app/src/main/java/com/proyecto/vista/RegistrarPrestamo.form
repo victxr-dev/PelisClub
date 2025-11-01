@@ -157,7 +157,7 @@
               <Border info="null"/>
             </Property>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-              <Color id="Cursor Por defecto"/>
+              <Color id="Default Cursor"/>
             </Property>
             <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
               <Insets value="[10, 14, 10, 14]"/>
@@ -201,7 +201,7 @@
               <Border info="null"/>
             </Property>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-              <Color id="Cursor Por defecto"/>
+              <Color id="Default Cursor"/>
             </Property>
             <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
               <Insets value="[10, 14, 10, 14]"/>
@@ -292,7 +292,7 @@
                   <Border info="null"/>
                 </Property>
                 <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                  <Color id="Cursor Por defecto"/>
+                  <Color id="Default Cursor"/>
                 </Property>
                 <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
                   <Insets value="[10, 14, 10, 14]"/>
@@ -385,15 +385,8 @@
               <SubComponents>
                 <Component class="javax.swing.JTable" name="tablaPrestamos">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="6" rowCount="4">
-                        <Column editable="true" title="ID" type="java.lang.Object"/>
-                        <Column editable="true" title="CLIENTE" type="java.lang.Object"/>
-                        <Column editable="true" title="CODIGO PELICULA" type="java.lang.Object"/>
-                        <Column editable="true" title="FECHA DE PRESTAMO" type="java.lang.Object"/>
-                        <Column editable="true" title="FECHA DE DEVOLUCI&#xd3;N" type="java.lang.Object"/>
-                        <Column editable="true" title="ESTADO" type="java.lang.Object"/>
-                      </Table>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                      <Connection code="new DefaultTableModel(&#xa;            new String[] { &quot;Id&quot;, &quot;Cliente&quot;, &quot;C&#xf3;digo pel&#xed;cula&quot;, &quot;T&#xed;tulo Pel&#xed;cula&quot;,&quot;Fecha Prestamo&quot;, &quot;Fecha Devoluci&#xf3;n&quot;, &quot;Estado&quot; },&#xa;            0&#xa;        ) {&#xa;            @Override&#xa;            public boolean isCellEditable(int row, int column) {&#xa;                return false; // Hace la tabla no editable&#xa;            }&#xa;        }" type="code"/>
                     </Property>
                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                       <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
