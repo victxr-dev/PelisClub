@@ -13,8 +13,6 @@ import com.proyecto.util.DocumentListenerAdapter;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
-import javax.swing.event.TableModelEvent;
-import javax.swing.event.TableModelListener;
 import javax.swing.plaf.basic.BasicComboBoxEditor;
 import javax.swing.table.DefaultTableModel;
 
@@ -358,6 +356,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     private String idPrestamoCadena;
     private boolean bandClienteSelecccionado;
     private boolean bandPeliculaSeleccionado;
+    private String estadPrestamoValidacion;
 
     private void configurarCombodEditableCliente() {
         cmbCliente.setEditable(true);
@@ -478,11 +477,29 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
                 int filaSeleccionada = tablaPrestamos.getSelectedRow();
                 if (filaSeleccionada != -1) {
                     Object valor = model.getValueAt(filaSeleccionada, 0);
+                    Object estado = model.getValueAt(filaSeleccionada,6);
+                    estadPrestamoValidacion = estado.toString();
                     idPrestamo = Integer.parseInt(valor.toString());
                 }
             }
         });
-        btnRegistrarDevolucion.addActionListener(e -> prestamoControlador.actualizarEntidad());
+        btnRegistrarDevolucion.addActionListener(e -> {
+            if(!estadPrestamoValidacion.equals("Inactivo")){
+                int respuesta = JOptionPane.showConfirmDialog(
+                        this,
+                        "¿Está seguro hacer la devolucion ?",
+                        "Confirmar devolucion",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.WARNING_MESSAGE);
+
+                if (respuesta == JOptionPane.YES_OPTION) {
+                    prestamoControlador.actualizarEntidad();
+                }
+            }
+            else{
+                JOptionPane.showMessageDialog(null,"El prestamo ha sido devuelto!");
+            }
+        });
     }
 
     @Override

@@ -177,7 +177,7 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
             pstmt.executeUpdate();
         }
         catch (SQLIntegrityConstraintViolationException se){
-            throw new DataAccessException("No puede eliminar, hasta entregar pelicula faltante",se);
+            throw new DataAccessException("No puede eliminar.Hasta entregar pelicula faltante.",se);
         }catch (SQLException e) {
             throw new DataAccessException("Error al eliminar la pelicula con ID " + codigoPelicula,e);
         }

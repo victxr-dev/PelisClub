@@ -461,7 +461,18 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
             }
         });
         btnActualizar4.addActionListener(e -> peliculaControlador.actualizarEntidad());
-        btnEliminar4.addActionListener( e -> peliculaControlador.eliminarEntidad());
+        btnEliminar4.addActionListener( e -> {
+            int respuesta = JOptionPane.showConfirmDialog(
+                    this,
+                    "¿Está seguro eliminar la pelicula " + txtTituloPelicula.getText() + " ?",
+                    "Confirmar eliminacion",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE);
+
+            if (respuesta == JOptionPane.YES_OPTION) {
+                peliculaControlador.eliminarEntidad();
+            }
+        });
         btnLimpiar4.addActionListener(e -> peliculaControlador.limpiarFormulario());
         btnBuscarColeccion4.addActionListener( e -> peliculaControlador.buscarEtidad(txtBuscarColeccion4.getText()));
     }
