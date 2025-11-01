@@ -294,7 +294,7 @@
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/com/proyecto/vista/resources/icons/search_15x15.png"/>
+                  <Image iconType="3" name="/com/proyecto/vista/resources/icons/search_20x20.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="BUSCAR"/>
                 <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
@@ -366,7 +366,7 @@
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/com/proyecto/vista/resources/icons/search_15x15.png"/>
+                  <Image iconType="3" name="/com/proyecto/vista/resources/icons/search_20x20.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="BUSCAR EN COLECCI&#xd3;N"/>
                 <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">

@@ -235,7 +235,7 @@ public class GestionPelicula extends javax.swing.JPanel {
         btnBuscar4.setBackground(new java.awt.Color(0, 153, 255));
         btnBuscar4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnBuscar4.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_15x15.png"))); // NOI18N
+        btnBuscar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscar4.setText("BUSCAR");
         btnBuscar4.setMargin(new java.awt.Insets(10, 14, 10, 14));
         btnBuscar4.setPreferredSize(new java.awt.Dimension(181, 38));
@@ -271,7 +271,7 @@ public class GestionPelicula extends javax.swing.JPanel {
         btnBuscarColeccion4.setBackground(new java.awt.Color(0, 153, 255));
         btnBuscarColeccion4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnBuscarColeccion4.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscarColeccion4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_15x15.png"))); // NOI18N
+        btnBuscarColeccion4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscarColeccion4.setText("BUSCAR EN COLECCIÓN");
         btnBuscarColeccion4.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
