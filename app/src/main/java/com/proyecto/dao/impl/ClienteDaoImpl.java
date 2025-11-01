@@ -7,6 +7,7 @@ import com.proyecto.excepciones.DataAccessException;
 import com.proyecto.excepciones.EntidadDuplicadaException;
 import com.proyecto.excepciones.EntidadNoEncontradaException;
 import com.proyecto.modelo.Cliente;
+import com.proyecto.modelo.Pelicula;
 import com.proyecto.util.ConexionDB;
 
 import java.sql.Connection;
@@ -33,6 +34,8 @@ public class ClienteDaoImpl implements IClienteDAO {
     private static final String SQL_DELETE = "DELETE FROM Clientes WHERE idCliente = ?";
     private static final String SQL_CHECK_EXISTS = "SELECT 1 FROM Clientes WHERE idCliente = ?";
     private static final String SQL_SELECT_BY_NAME_TELEPHONE = "SELECT 1 FROM Clientes WHERE idCliente = ? OR telefono = ?";
+    private static final String SQL_SELECT_STATUS_ACTIVE = SQL_SELECT + " WHERE estado = 'A' ";
+    private static final String SQL_SELECT_BY_NAME_SUGGESTION = SQL_SELECT + "  WHERE nombre LIKE  ? LIMIT 10";
     /**
      * Obtiene una conexión a la base de datos desde el Singleton ConexionDB.
      *
@@ -237,5 +240,54 @@ public class ClienteDaoImpl implements IClienteDAO {
             ConexionDB.close(conn,pstmt);
         }
     }
+
+    @Override
+    public List<Cliente> obtenerClientesActivos() {
+        List<Cliente> clientes = new ArrayList<>();
+        String sql = SQL_SELECT_STATUS_ACTIVE;
+        Connection conn = null;
+
+        try{
+                conn = getConexion();
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql);
+            while (rs.next()) {
+                clientes.add(mapResultSetToCliente(rs));
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Error al obtener la lista de clientes de la base de datos", e);
+        }
+        finally {
+            ConexionDB.close(conn);
+        }
+        return clientes;
+    }
+
+    @Override
+    public List<Cliente> buscarSugerenciaPorNombre(String nombre) throws DataAccessException {
+        List<Cliente> clientes = new ArrayList<>();
+        String sql = SQL_SELECT_BY_NAME_SUGGESTION;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try{
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1,"%" + nombre + "%");
+            try(ResultSet rs = pstmt.executeQuery();){
+                while(rs.next()){
+                    clientes.add(mapResultSetToCliente(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Error al buscar el nombre " +  nombre  +" del cliente",e);
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+        return clientes;
+    }
+
+
+
 }
 

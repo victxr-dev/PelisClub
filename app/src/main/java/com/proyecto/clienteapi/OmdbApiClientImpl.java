@@ -44,7 +44,8 @@ public class OmdbApiClientImpl implements IOmdbApiClient {
 
         // 1. Validar la API Key (¡Importante!), no es ncesario en este caso pero se
         // deja como buena práctica
-        if (API_KEY.equals("4662543f")) {
+
+        if (!API_KEY.equals("4662543f")) {
             throw new ApiClienteException("Error de configuración: La API Key de OMDb no ha sido configurada.");
         }
 

@@ -15,4 +15,5 @@ import java.util.List;
 public interface IPeliculaDAO extends IDAO<Pelicula, Integer> {
     // Por ahora no necesitamos métodos adicionales a los del CRUD genérico.
     List<Pelicula> buscarPorTitulo(String titulo) throws  EntidadNoEncontradaException,DataAccessException;
+    List<Pelicula> buscarSugerenciaPorTitulo(String titulo) throws DataAccessException;
 }

@@ -4,17 +4,80 @@
  */
 package com.proyecto.vista;
 
+import com.proyecto.clienteapi.dto.OmdbPeliculaDTO;
+import com.proyecto.controlador.PeliculaControlador;
+import com.proyecto.modelo.Pelicula;
+import com.proyecto.util.DocumentListenerAdapter;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.table.DefaultTableModel;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.List;
+
 /**
  *
  * @author dracornino
  */
-public class GestionPelicula extends javax.swing.JPanel {
+public class GestionPelicula extends JPanel implements IPeliculaView {
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnActualizar4;
+    private javax.swing.JButton btnBuscar4;
+    private javax.swing.JButton btnBuscarColeccion4;
+    private javax.swing.JButton btnEliminar4;
+    private javax.swing.JButton btnGuardar4;
+    private javax.swing.JButton btnLimpiar4;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane11;
+    private javax.swing.JLabel lblActores;
+    private javax.swing.JLabel lblAño;
+    private javax.swing.JLabel lblClasificación;
+    private javax.swing.JLabel lblCódigo;
+    private javax.swing.JLabel lblDirector;
+    private javax.swing.JLabel lblDuración;
+    private javax.swing.JLabel lblEjemplares;
+    private javax.swing.JLabel lbltitulo;
+    private javax.swing.JPanel panelBusqueda;
+    private javax.swing.JPanel panelBusquedaPeliculas;
+    private javax.swing.JPanel panelCentro;
+    private javax.swing.JPanel panelFormulario;
+    private javax.swing.JPanel panelNorte;
+    private javax.swing.JPanel panelSur;
+    private javax.swing.JTable tablaPeliculas4;
+    private javax.swing.JTextField txtActoresPelicula;
+    private javax.swing.JTextField txtAñoPelicula;
+    private javax.swing.JTextField txtBuscar4;
+    private javax.swing.JTextField txtBuscarColeccion4;
+    private javax.swing.JTextField txtClasificacionPelicula;
+    private javax.swing.JTextField txtCodigoPelicula;
+    private javax.swing.JTextField txtDirectorPelicula;
+    private javax.swing.JTextField txtDuracionPelicula;
+    private javax.swing.JTextField txtEjemplaresPelicula;
+    private javax.swing.JTextField txtTituloPelicula;
+    private int codigoPelicula;
+
+    // End of variables declaration//GEN-END:variables
+
+    private PeliculaControlador peliculaControlador;
 
     /**
      * Creates new form GestionDePeliculas
      */
+
     public GestionPelicula() {
         initComponents();
+        addTableModel();
+        initListeners();
+    }
+
+    private void addTableModel(){
+        String[] columnas = { "Código", "Título", "Año", "Duración", "Clasificación", "Actores", "Director", "Ejemplares" };
+        tablaPeliculas4.setModel(new DefaultTableModel(columnas,0){
+            @Override
+            public boolean isCellEditable(int row, int col){ return false; }
+        });
     }
 
     /**
@@ -348,40 +411,171 @@ public class GestionPelicula extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnBuscar4ActionPerformed
 
+    public void initListeners(){
+        btnBuscar4.addActionListener(e -> peliculaControlador.buscarPeliculaApi(txtBuscar4.getText()));
+        btnGuardar4.addActionListener(e -> peliculaControlador.agregarEntidad());
+        tablaPeliculas4.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                super.mouseClicked(e);
+                int fila = tablaPeliculas4.rowAtPoint(e.getPoint());
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnActualizar4;
-    private javax.swing.JButton btnBuscar4;
-    private javax.swing.JButton btnBuscarColeccion4;
-    private javax.swing.JButton btnEliminar4;
-    private javax.swing.JButton btnGuardar4;
-    private javax.swing.JButton btnLimpiar4;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane11;
-    private javax.swing.JLabel lblActores;
-    private javax.swing.JLabel lblAño;
-    private javax.swing.JLabel lblClasificación;
-    private javax.swing.JLabel lblCódigo;
-    private javax.swing.JLabel lblDirector;
-    private javax.swing.JLabel lblDuración;
-    private javax.swing.JLabel lblEjemplares;
-    private javax.swing.JLabel lbltitulo;
-    private javax.swing.JPanel panelBusqueda;
-    private javax.swing.JPanel panelBusquedaPeliculas;
-    private javax.swing.JPanel panelCentro;
-    private javax.swing.JPanel panelFormulario;
-    private javax.swing.JPanel panelNorte;
-    private javax.swing.JPanel panelSur;
-    private javax.swing.JTable tablaPeliculas4;
-    private javax.swing.JTextField txtActoresPelicula;
-    private javax.swing.JTextField txtAñoPelicula;
-    private javax.swing.JTextField txtBuscar4;
-    private javax.swing.JTextField txtBuscarColeccion4;
-    private javax.swing.JTextField txtClasificacionPelicula;
-    private javax.swing.JTextField txtCodigoPelicula;
-    private javax.swing.JTextField txtDirectorPelicula;
-    private javax.swing.JTextField txtDuracionPelicula;
-    private javax.swing.JTextField txtEjemplaresPelicula;
-    private javax.swing.JTextField txtTituloPelicula;
-    // End of variables declaration//GEN-END:variables
+                if (fila >= 0) {
+                    Object valor = tablaPeliculas4.getValueAt(fila,0);
+                    String celda = valor != null ? valor.toString() : "";
+                    codigoPelicula = Integer.parseInt(celda);
+                    txtCodigoPelicula.setEnabled(false);
+                    peliculaControlador.cargarEntidadParaEdicion(celda);
+                }
+            }
+        });
+        txtBuscarColeccion4.getDocument().addDocumentListener(new DocumentListenerAdapter() {
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                super.removeUpdate(e);
+                peliculaControlador.cargarEntidades();
+            }
+        });
+        btnActualizar4.addActionListener(e -> peliculaControlador.actualizarEntidad());
+        btnEliminar4.addActionListener( e -> peliculaControlador.eliminarEntidad());
+        btnLimpiar4.addActionListener(e -> peliculaControlador.limpiarFormulario());
+        btnBuscarColeccion4.addActionListener( e -> peliculaControlador.buscarEtidad(txtBuscarColeccion4.getText()));
+    }
+
+
+    @Override
+    public void setControlador(PeliculaControlador controlador) {
+        this.peliculaControlador = controlador;
+
+        // Cargamos los clientes iniciales al asignar el controlador
+        this.peliculaControlador.iniciar();
+    }
+
+    @Override
+    public void mostrarError(String mensaje) {
+        SwingUtilities.invokeLater(() -> {
+            JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
+        });
+    }
+
+    @Override
+    public void mostrarExito(String mensaje) {
+        SwingUtilities.invokeLater(() -> {
+            JOptionPane.showMessageDialog(this, mensaje, "Información", JOptionPane.INFORMATION_MESSAGE);
+        });
+    }
+
+    @Override
+    public void limpiarFormulario() {
+        SwingUtilities.invokeLater(() -> {
+            txtCodigoPelicula.setText("");
+            txtActoresPelicula.setText("");
+            txtAñoPelicula.setText("");
+            txtTituloPelicula.setText("");
+            txtDuracionPelicula.setText("");
+            txtClasificacionPelicula.setText("");
+            txtDirectorPelicula.setText("");
+            txtEjemplaresPelicula.setText("");
+            txtBuscarColeccion4.setText("");
+        });
+    }
+
+    @Override
+    public void mostrarDatosApiEnFormulario(OmdbPeliculaDTO dto) {
+        SwingUtilities.invokeLater(() -> {
+            txtAñoPelicula.setText(String.valueOf(dto.getAnio()));
+            txtTituloPelicula.setText(dto.getTitulo());
+            txtDuracionPelicula.setText(String.valueOf(dto.getDuracion()));
+            txtActoresPelicula.setText(dto.getActores());
+            txtClasificacionPelicula.setText(dto.getClasificacion());
+            txtDirectorPelicula.setText(dto.getDirector());
+        });
+    }
+
+    @Override
+    public void refrescarTabla(List<Pelicula> peliculas) {
+
+    }
+
+    @Override
+    public void mostrarDatosDBPersonal(List<Pelicula> peliculas) {
+        SwingUtilities.invokeLater(() -> {
+            DefaultTableModel tableModel = (DefaultTableModel) tablaPeliculas4.getModel();
+            // Limpiar tabla actual
+            tableModel.setRowCount(0);
+
+            // Llenar tabla con nuevos datos
+            for (Pelicula pelicula : peliculas) {
+                tableModel.addRow(new Object[] {
+                        pelicula.getCodigoPelicula(),
+                        pelicula.getTitulo(),
+                        pelicula.getAnio(),
+                        pelicula.getDuracion(),
+                        pelicula.getClasificacion(),
+                        pelicula.getActores(),
+                        pelicula.getDirector(),
+                        pelicula.getEjemplares()
+                });
+            }
+        });
+    }
+
+    @Override
+    public void mostrarDatosDBPersonalFormulario(Pelicula pelicula) {
+        SwingUtilities.invokeLater(() -> {
+            txtCodigoPelicula.setText(String.valueOf(pelicula.getCodigoPelicula()));
+            txtAñoPelicula.setText(String.valueOf(pelicula.getAnio()));
+            txtClasificacionPelicula.setText(pelicula.getClasificacion());
+            txtTituloPelicula.setText(pelicula.getTitulo());
+            txtDuracionPelicula.setText(String.valueOf(pelicula.getDuracion()));
+            txtActoresPelicula.setText(pelicula.getActores());
+            txtDirectorPelicula.setText(pelicula.getDirector());
+            txtEjemplaresPelicula.setText(String.valueOf(pelicula.getEjemplares()));
+        });
+    }
+
+    @Override
+    public int obtenerCodigoPeliculaSeleccionado() {
+        return this.codigoPelicula;
+    }
+
+    @Override
+    public String getCodigoPelicula() {
+        return txtCodigoPelicula.getText();
+    }
+
+    @Override
+    public String getTitulo() {
+        return txtTituloPelicula.getText();
+    }
+
+    @Override
+    public String getAnio() {
+        return txtAñoPelicula.getText();
+    }
+
+    @Override
+    public String getDuracion() {
+        return txtDuracionPelicula.getText();
+    }
+
+    @Override
+    public String getClasificacion() {
+        return txtClasificacionPelicula.getText();
+    }
+
+    @Override
+    public String getActores() {
+        return txtActoresPelicula.getText();
+    }
+
+    @Override
+    public String getDirector() {
+        return txtDirectorPelicula.getText();
+    }
+
+    @Override
+    public String getEjemplares() {
+        return txtEjemplaresPelicula.getText();
+    }
 }
