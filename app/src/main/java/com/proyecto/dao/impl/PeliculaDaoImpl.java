@@ -5,6 +5,7 @@ import com.proyecto.dao.IPeliculaDAO;
 import com.proyecto.excepciones.DataAccessException;
 import com.proyecto.excepciones.EntidadDuplicadaException;
 import com.proyecto.excepciones.EntidadNoEncontradaException;
+import com.proyecto.excepciones.ValidacionDatosException;
 import com.proyecto.modelo.Pelicula;
 import com.proyecto.util.ConexionDB;
 
@@ -23,6 +24,8 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
     private static final String SQL_CHECK_EXISTS = "SELECT 1 FROM Peliculas WHERE codigoPelicula = ?";
     private static final String SQL_CHECK_EXISTS_CODE_MOVIE_TITLE = "SELECT 1 FROM Peliculas WHERE titulo = ? AND director = ?";
     private static final String SQL_SELECT_BY_TITLE = SQL_SELECT + " WHERE titulo LIKE  ?";
+    private static final String SQL_SELECT_BY_TITLE_SUGGESTION = SQL_SELECT + "  WHERE titulo LIKE  ? LIMIT 10";
+
 
     private Connection getConexion(){
         try{
@@ -157,23 +160,28 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
     }
 
     @Override
-    public void eliminar(Integer codigPelicula) throws EntidadNoEncontradaException,DataAccessException {
+    public void eliminar(Integer codigoPelicula) throws EntidadNoEncontradaException,DataAccessException {
+        System.out.println("CODIGO PELICULA DAO " + codigoPelicula);
         String sql = SQL_DELETE;
         Connection conn = null;
         PreparedStatement pstmt = null;
         try{
 
-            if(!existePorCodigoPelicula(codigPelicula)){
-                throw  new EntidadNoEncontradaException("Pelicula no encontrada con ID " + codigPelicula);
+            if(!existePorCodigoPelicula(codigoPelicula)){
+                throw  new EntidadNoEncontradaException("Pelicula no encontrada con ID " + codigoPelicula);
             }
 
             conn = getConexion();
             pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1,codigPelicula);
+            pstmt.setInt(1,codigoPelicula);
             pstmt.executeUpdate();
-        } catch (SQLException e) {
-            throw new DataAccessException("Error al eliminar la pelicula con ID " + codigPelicula,e);
         }
+        catch (SQLIntegrityConstraintViolationException se){
+            throw new DataAccessException("No puede eliminar, hasta entregar pelicula faltante",se);
+        }catch (SQLException e) {
+            throw new DataAccessException("Error al eliminar la pelicula con ID " + codigoPelicula,e);
+        }
+
         finally {
             ConexionDB.close(conn,pstmt);
         }
@@ -237,5 +245,29 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
         finally {
             ConexionDB.close(conn,pstmt);
         }
+    }
+
+    @Override
+    public List<Pelicula> buscarSugerenciaPorTitulo(String titulo) throws EntidadNoEncontradaException, DataAccessException {
+        List<Pelicula> peliculas = new ArrayList<>();
+        String sql = SQL_SELECT_BY_TITLE_SUGGESTION;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try{
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1,"%" + titulo + "%");
+            try(ResultSet rs = pstmt.executeQuery();){
+                while(rs.next()){
+                    peliculas.add(mapResultSetToPelicula(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Error al buscar el titulo " +  titulo  +" de la pelicula ",e);
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+        return peliculas;
     }
 }
