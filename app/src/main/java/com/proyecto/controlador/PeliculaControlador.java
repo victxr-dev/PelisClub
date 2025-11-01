@@ -48,7 +48,6 @@ public class PeliculaControlador implements IController {
         try {
             List<Pelicula> peliculas = peliculaDAO.obtenerTodos();
             view.mostrarDatosDBPersonal(peliculas);
-
         } catch (DataAccessException e) {
             System.out.println(e.getMessage());
             view.mostrarError("Error de base de datos al cargar clientes: " + e.getMessage());

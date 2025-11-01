@@ -4,24 +4,20 @@
  */
 package com.proyecto.vista;
 
-import com.proyecto.controlador.ClienteControlador;
-import com.proyecto.controlador.PeliculaControlador;
 import com.proyecto.controlador.PrestamoControlador;
 import com.proyecto.modelo.Cliente;
 import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
+import com.proyecto.modelo.PrestamoClientePelicula;
 import com.proyecto.util.DocumentListenerAdapter;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.plaf.basic.BasicComboBoxEditor;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.text.JTextComponent;
+
 import java.awt.*;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+
 import java.util.List;
 import javax.swing.DefaultComboBoxModel;
 
@@ -46,7 +42,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         tablaPrestamos.setModel(new DefaultTableModel(columnas, 0) {
             @Override
             public boolean isCellEditable(int row, int col) {
-                return false;
+                return col != 1 && col !=4;
             }
         });
     }
@@ -301,17 +297,15 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         penelLsPrestamos.setBorder(javax.swing.BorderFactory.createTitledBorder("Selecciona columna para registrar devoloucion"));
         penelLsPrestamos.setLayout(new java.awt.BorderLayout());
 
-        tablaPrestamos.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
-            },
-            new String [] {
-                "ID", "CLIENTE", "CODIGO PELICULA", "FECHA DE PRESTAMO", "FECHA DE DEVOLUCIÓN", "ESTADO"
+        tablaPrestamos.setModel(new DefaultTableModel(
+            new String[] { "Id", "Cliente", "Código película", "Título Película","Fecha Prestamo", "Fecha Devolución", "Estado" },
+            0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false; // Hace la tabla no editable
             }
-        ));
+        });
         jScrollPane2.setViewportView(tablaPrestamos);
 
         penelLsPrestamos.add(jScrollPane2, java.awt.BorderLayout.CENTER);
@@ -372,12 +366,13 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     private javax.swing.JLabel txtEjemplares;
     // End of variables declaration//GEN-END:variables
 
-    private int idCliente;
-    private int codigoPelicula;
+    private String idClienteCadena;
+    private String codigoPeliculaCadena;
     private int idPrestamo;
-
-    
-
+    private String idPrestamoCadena;
+    private boolean bandClienteSelecccionado;
+    private boolean bandPeliculaSeleccionado;
+    private String estadPrestamoValidacion;
 
     private void configurarCombodEditableCliente() {
         cmbCliente.setEditable(true);
@@ -451,28 +446,123 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
             }
         });
         cmbCliente.addActionListener(e -> {
+            bandClienteSelecccionado = true;
+            Object seleccionado = cmbCliente.getSelectedItem();
+            if(seleccionado instanceof Cliente cliente){
+                idClienteCadena = String.valueOf(cliente.getIdCliente());
+            }
+            if(bandClienteSelecccionado && bandPeliculaSeleccionado){
+                String result = this.idClienteCadena + this.codigoPeliculaCadena;
+                jTextField1.setText(result);
+                if(result != null){
+                    idPrestamo = Integer.parseInt(result);
+                    idPrestamoCadena = result;
+                }
+            }
+        });
+        cmbPelicula.addActionListener(e -> {
+            bandPeliculaSeleccionado  = true;
+            Object seleccionado = cmbPelicula.getSelectedItem();
+            if(seleccionado instanceof Pelicula pelicula){
+                codigoPeliculaCadena = String.valueOf(pelicula.getCodigoPelicula());
+            }
+            if(bandClienteSelecccionado && bandPeliculaSeleccionado){
+                String result = this.idClienteCadena + this.codigoPeliculaCadena;
+                jTextField1.setText(result);
+                if(result != null){
+                    idPrestamo = Integer.parseInt(result);
+                    idPrestamoCadena = result;
+                }
+            }
+        });
 
+        btnRegistrarPrestamo.addActionListener(e -> prestamoControlador.agregarEntidad());
+        btnLimpiar.addActionListener(e -> prestamoControlador.limpiarFormulario());
+        txtBuscarPrestamo.getDocument().addDocumentListener(new DocumentListenerAdapter() {
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                super.removeUpdate(e);
+                prestamoControlador.cargarEntidades();
+            }
+        });
+        btnBuscarPrestamo.addActionListener(e -> prestamoControlador.buscarEtidad(txtBuscarPrestamo.getText()));
+        DefaultTableModel model = (DefaultTableModel) tablaPrestamos.getModel();
+        tablaPrestamos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tablaPrestamos.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                int filaSeleccionada = tablaPrestamos.getSelectedRow();
+                if (filaSeleccionada != -1) {
+                    Object valor = model.getValueAt(filaSeleccionada, 0);
+                    Object estado = model.getValueAt(filaSeleccionada,6);
+                    estadPrestamoValidacion = estado.toString();
+                    idPrestamo = Integer.parseInt(valor.toString());
+                }
+            }
+        });
+        btnRegistrarDevolucion.addActionListener(e -> {
+            if(!estadPrestamoValidacion.equals("Inactivo")){
+                int respuesta = JOptionPane.showConfirmDialog(
+                        this,
+                        "¿Está seguro hacer la devolucion ?",
+                        "Confirmar devolucion",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.WARNING_MESSAGE);
+
+                if (respuesta == JOptionPane.YES_OPTION) {
+                    prestamoControlador.actualizarEntidad();
+                }
+            }
+            else{
+                JOptionPane.showMessageDialog(null,"El prestamo ha sido devuelto!");
+            }
         });
     }
 
     @Override
     public void mostrarError(String mensaje) {
-
+        SwingUtilities.invokeLater(() -> {
+            JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
+        });
     }
 
     @Override
     public void mostrarExito(String mensaje) {
-
+        SwingUtilities.invokeLater(() -> {
+            JOptionPane.showMessageDialog(this, mensaje, "Información", JOptionPane.INFORMATION_MESSAGE);
+        });
     }
 
     @Override
     public void limpiarFormulario() {
-
+        SwingUtilities.invokeLater(() -> {
+            cmbCliente.setModel(new DefaultComboBoxModel<>());
+            cmbCliente.getEditor().setItem("");
+            cmbPelicula.setModel(new DefaultComboBoxModel<>());
+            cmbPelicula.getEditor().setItem("");
+            jTextField1.setText("");
+        });
     }
 
     @Override
-    public void mostrarPrestamos(List<Prestamo> Prestamos) {
+    public void mostrarPrestamos(List<PrestamoClientePelicula> pcps) {
+        SwingUtilities.invokeLater(() -> {
+            DefaultTableModel tableModel = (DefaultTableModel) tablaPrestamos.getModel();
+            // Limpiar tabla actual
+            tableModel.setRowCount(0);
 
+            // Llenar tabla con nuevos datos
+            for (PrestamoClientePelicula prestamo : pcps) {
+                tableModel.addRow(new Object[] {
+                        prestamo.getIdPrestamo(),
+                        prestamo.getCliente(),
+                        prestamo.getCodigoPelicula(),
+                        prestamo.getTitulo(),
+                        prestamo.getFechaPrestamo().toLocalDate(),
+                        prestamo.getFechaDevolucion() == null? "" : prestamo.getFechaDevolucion().toLocalDate(),
+                        prestamo.getEstadoPrestamo().equals("A") ? "Activo" : "Inactivo"
+                });
+            }
+        });
     }
 
     @Override
@@ -493,6 +583,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         this.prestamoControlador.iniciar();
     }
 
+
     @Override
     public JComboBox<Cliente> getComboboxCliente() {
         return this.cmbCliente;
@@ -510,17 +601,17 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
 
     @Override
     public String getIdPrestamo() {
-        return "";
+        return this.idPrestamoCadena;
     }
 
     @Override
     public String getIdCliente() {
-        return "";
+        return this.idClienteCadena;
     }
 
     @Override
     public String getCodigoPelicula() {
-        return "";
+        return this.codigoPeliculaCadena;
     }
 
     @Override

@@ -5,7 +5,9 @@ import com.proyecto.dao.IPrestamoDAO;
 import com.proyecto.excepciones.*;
 
 
+import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
+import com.proyecto.modelo.PrestamoClientePelicula;
 import com.proyecto.util.ConexionDB;
 
 import java.sql.*;
@@ -30,7 +32,10 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
 
     private static final String SQL_UPDATE_DEVOLUCION = "UPDATE Prestamos SET fechaDevolucion = ?,estadoPrestamo = ? WHERE idPrestamo = ?";
     private static final String SQL_CHECK_EXISTS_CLIENTE_PELICULA_PRESTAMO = "SELECT 1 FROM Prestamos WHERE idCliente = ? AND codigoPelicula = ?  AND fechaDevolucion IS NULL";
-
+    private static final String SQL_SELECT_CLIENT_MOVIE_LOANS_JOIN = "SELECT p.idPrestamo,c.nombre as cliente,m.codigoPelicula,m.titulo as titulo,p.fechaPrestamo,p.fechaDevolucion,p.estadoPrestamo FROM Prestamos p" +
+            " INNER JOIN Clientes c ON p.idCliente = c.idCliente INNER JOIN Peliculas m ON p.codigoPelicula = m.codigoPelicula";
+    private static final String SQL_SELECT_BY_CLIENT_JOIN = "SELECT p.idPrestamo,c.nombre as cliente,m.codigoPelicula,m.titulo as titulo,p.fechaPrestamo,p.fechaDevolucion,p.estadoPrestamo FROM Prestamos p" +
+            " INNER JOIN Clientes c ON p.idCliente = c.idCliente INNER JOIN Peliculas m ON p.codigoPelicula = m.codigoPelicula WHERE c.nombre LIKE ?";
 
     private Prestamo mapResultSetToPrestamo(ResultSet rs) throws SQLException {
         int idPrestamo = rs.getInt("idPrestamo");
@@ -44,6 +49,21 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
            return new Prestamo(idPrestamo,idCliente,codigoPelicula,fechaPrestamo,fechaDevolucion,estadoPrestamo);
         }
         return new Prestamo(idPrestamo,idCliente,codigoPelicula,fechaPrestamo,null,estadoPrestamo);
+    }
+
+    private PrestamoClientePelicula mapResultSetToPcp(ResultSet rs) throws SQLException {
+        int idPrestamo = rs.getInt("idPrestamo");
+        String cliente = rs.getString("cliente");
+        int codigoPelicula = rs.getInt("codigoPelicula");
+        String titulo = rs.getString("titulo");
+        LocalDateTime fechaPrestamo = rs.getTimestamp("fechaPrestamo").toLocalDateTime();
+        String estadoPrestamo = rs.getString("estadoPrestamo");
+        Timestamp tsDevolucion = rs.getTimestamp("fechaDevolucion");
+        if(tsDevolucion != null) {
+            LocalDateTime fechaDevolucion = tsDevolucion.toLocalDateTime();
+            return new PrestamoClientePelicula(idPrestamo,cliente,codigoPelicula,titulo,fechaPrestamo,fechaDevolucion,estadoPrestamo);
+        }
+        return new PrestamoClientePelicula(idPrestamo,cliente,codigoPelicula,titulo,fechaPrestamo,null,estadoPrestamo);
     }
 
 
@@ -269,5 +289,52 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
         finally {
             ConexionDB.close(conn,pstmt);
         }
+    }
+
+    @Override
+    public List<PrestamoClientePelicula> obtenerPrestamoClientePelicula() {
+        List<PrestamoClientePelicula> pcp = new ArrayList<>();
+        String sql = SQL_SELECT_CLIENT_MOVIE_LOANS_JOIN;
+        Connection conn = null;
+        try{
+            conn = getConexion();
+            Statement st = conn.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            while(rs.next()){
+                pcp.add(mapResultSetToPcp(rs));
+            }
+        }
+        catch (SQLException e){
+            e.printStackTrace();
+            throw new DataAccessException("Error al obtener la lista de prestamos de la base de datos",e);
+        }
+        finally {
+            ConexionDB.close(conn);
+        }
+        return pcp;
+    }
+
+    @Override
+    public List<PrestamoClientePelicula> buscarPorCliente(String nombre) {
+        List<PrestamoClientePelicula> pcp = new ArrayList<>();
+        String sql = SQL_SELECT_BY_CLIENT_JOIN;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try{
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1,"%" + nombre + "%");
+            try(ResultSet rs = pstmt.executeQuery();){
+                while(rs.next()){
+                    pcp.add(mapResultSetToPcp(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Error al buscar el nombre " +  nombre,e);
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
+        }
+        return pcp;
     }
 }

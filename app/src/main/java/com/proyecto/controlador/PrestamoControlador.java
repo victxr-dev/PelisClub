@@ -9,6 +9,7 @@ import com.proyecto.modelo.Cliente;
 import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
 
+import com.proyecto.modelo.PrestamoClientePelicula;
 import com.proyecto.vista.IPrestamoView;
 
 import javax.swing.*;
@@ -37,11 +38,12 @@ public class PrestamoControlador implements IController{
     public PrestamoControlador(IPrestamoDAO prestamoDAO, IPrestamoView view) {
         this.prestamoDAO = prestamoDAO;
         this.view = view;
+        view.setControlador(this);
         clienteDao = new ClienteDaoImpl();
         peliculaDao = new PeliculaDaoImpl();
         configurarEventosComboboxCliente();
         configurarEventosComboboxPelicula();
-        view.setControlador(this);
+
     }
 
     private void configurarEventosComboboxCliente(){
@@ -105,9 +107,8 @@ public class PrestamoControlador implements IController{
     @Override
     public void cargarEntidades() {
         try {
-            List<Prestamo> prestamos = prestamoDAO.obtenerTodos();
-            view.mostrarPrestamos(prestamos);
-
+            List<PrestamoClientePelicula> pcp = prestamoDAO.obtenerPrestamoClientePelicula();
+            view.mostrarPrestamos(pcp);
         } catch (DataAccessException e) {
             System.out.println(e.getMessage());
             view.mostrarError("Error de base de datos al cargar clientes: " + e.getMessage());
@@ -122,9 +123,6 @@ public class PrestamoControlador implements IController{
         String idPrestamoRaw = view.getIdPrestamo();
         String idClienteRaw = view.getIdCliente();
         String codigoPeliculaRaw = view.getCodigoPelicula();
-        String fechaPrestamoRaw = view.getFechaPrestamo();
-        String fechaDevolucionRaw = view.getFechaDevolucion();
-        String estadoPrestamoRaw = view.getEstadoPrestamo();
 
         int idPrestamo;
         int codigoPelicula;
@@ -159,35 +157,10 @@ public class PrestamoControlador implements IController{
         }
         codigoPelicula = Integer.parseInt(codigoPeliculaRaw);
 
-        //5.Validar titulo de Prestamo
+        //5.Validar fecha de Prestamo
 
-        if (fechaPrestamoRaw == null || fechaPrestamoRaw.trim().isEmpty()) {
-            throw new ValidacionDatosException("El la fecha no puede estar vacío.");
-        }
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        LocalDate fechaPrestamoFormat = LocalDate.parse(fechaPrestamoRaw,formatter);
-        int anioActual = LocalDate.now().getYear();
-
-        // Validar año
-        if (fechaPrestamoFormat.getYear() > anioActual) {
-            throw new ValidacionDatosException("La fecha no puede ser de un año futuro");
-        }
-
-        if (fechaPrestamoFormat.getYear() < anioActual) {
-            throw new ValidacionDatosException("La fecha no puede ser de un año anterior");
-        }
-
-        //validar que no sea una fecha posterior al día actual
-        if (fechaPrestamoFormat.isAfter(LocalDate.now())) {
-            throw new ValidacionDatosException("La fecha no puede ser posterior a la actual");
-        }
-
-        fechaPestamo = fechaPrestamoFormat.atStartOfDay();
-        
-        if(estadoPrestamoRaw == null || estadoPrestamoRaw.trim().isEmpty()){
-            estadoPrestamo = estadoPrestamoRaw.equals("Activo") ? "A" : "I";
-        }
+        fechaPestamo = LocalDateTime.now();
+        estadoPrestamo = "A";
 
         //7. Crear el objeto modelo
         Prestamo p = new Prestamo(idPrestamo,idCliente,codigoPelicula,fechaPestamo,null,estadoPrestamo);
@@ -214,27 +187,24 @@ public class PrestamoControlador implements IController{
     @Override
     public void actualizarEntidad() {
         try {
-            // 1. Obtener Codigo seleccionado
+            // 1. Obtener ID seleccionado
             int idPrestamo = view.obtenerIdPrestamoSeleccionado();
-
+            System.out.println("PROBANDO LA DEVOLUCION");
+            System.out.println(String.valueOf(idPrestamo));
             if (idPrestamo == -1) {
-                view.mostrarError("Por favor, seleccione una Prestamo de la tabla para actualizar.");
-                return;
+                view.mostrarError("Por favor, seleccione una Prestamo de la tabla para devolver.");
             }
+            // 2. Enviar al DAO
+            prestamoDAO.devolucionEjemplar(idPrestamo);
 
-            // 2. Obtener y validar datos de la vista
-            Prestamo PrestamoEditado = obtenerYValidarDatosDeLaVista(true);
-
-            // 3. Enviar al DAO
-            prestamoDAO.actualizar(PrestamoEditado);
-
-            // 5. Mostrar éxito y refrescar
-            view.mostrarExito("¡Prestamo actualizado exitosamente!");
+            // 4. Mostrar éxito y refrescar
+            view.mostrarExito("¡Prestamo devuelto exitosamente!");
             view.limpiarFormulario();
             cargarEntidades();
-
-        } catch (ValidacionDatosException | DataAccessException e) {
-            view.mostrarError(e.getMessage());
+        }
+        catch (DataAccessException e) {
+            e.printStackTrace();
+            view.mostrarError("Error al devolver Prestamo: " + e.getMessage());
         }
     }
 
@@ -248,7 +218,7 @@ public class PrestamoControlador implements IController{
                 view.mostrarError("Por favor, seleccione una Prestamo de la tabla para eliminar.");
             }
             // 2. Enviar al DAO
-            prestamoDAO.eliminar(idPrestamo);
+            prestamoDAO.devolucionEjemplar(idPrestamo);
 
             // 4. Mostrar éxito y refrescar
             view.mostrarExito("¡Prestamo eliminada!");
@@ -262,23 +232,23 @@ public class PrestamoControlador implements IController{
     }
 
     @Override
-    public void buscarEtidad(String titulo) {
-        /*try {
-            if (titulo == null || titulo.trim().isEmpty()) {
+    public void buscarEtidad(String nombre) {
+
+        System.out.println("SI FUNCIONA");
+        try {
+            if (nombre == null || nombre.trim().isEmpty()) {
                 throw new ValidacionDatosException("El campo de búsqueda de Campo no puede estar vacío.");
             }
-            List<Prestamo> prestamos = prestamoDAO.buscarPorTitulo(titulo);
-
+            List<PrestamoClientePelicula> pcp = prestamoDAO.buscarPorCliente(nombre);
             // Muestra solo ese cliente en la tabla
-            view.mostrarPrestamos(prestamos);
+            view.mostrarPrestamos(pcp);
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {
             view.mostrarError(e.getMessage());
         } catch (DataAccessException e) {
             view.mostrarError("Error de base de datos al buscar: " + e.getMessage());
         } catch (Exception e) {
             view.mostrarError("Error inesperado al buscar: " + e.getMessage());
-        }*/
-
+        }
     }
 
     @Override
