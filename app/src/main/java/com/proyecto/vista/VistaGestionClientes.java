@@ -207,7 +207,7 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
 
         btnBuscar.setBackground(new java.awt.Color(0, 153, 255));
         btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20 .png"))); // NOI18N
+        btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscar.setText("Buscar");
         panelBusqueda.add(btnBuscar);
 
