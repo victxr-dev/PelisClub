@@ -421,7 +421,7 @@
                 <Component class="javax.swing.JTable" name="tablaPrestamos">
                   <Properties>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-                      <Connection code="new DefaultTableModel(&#xa;            new String[] { &quot;Id&quot;, &quot;Cliente&quot;, &quot;C&#xf3;digo pel&#xed;cula&quot;, &quot;T&#xed;tulo Pel&#xed;cula&quot;,&quot;Fecha Prestamo&quot;, &quot;Fecha Devoluci&#xf3;n&quot;, &quot;Estado&quot; },&#xa;            0&#xa;        ) {&#xa;            @Override&#xa;            public boolean isCellEditable(int row, int column) {&#xa;                return false; // Hace la tabla no editable&#xa;            }&#xa;        }" type="code"/>
+                      <Connection code="new DefaultTableModel(&#xa;            new String[] { &quot;C&#xf3;digo Prestamo&quot;, &quot;Cliente&quot;, &quot;C&#xf3;digo pel&#xed;cula&quot;, &quot;T&#xed;tulo Pel&#xed;cula&quot;,&quot;Fecha Prestamo&quot;, &quot;Fecha Devoluci&#xf3;n&quot;, &quot;Estado&quot; },&#xa;            0&#xa;        ) {&#xa;            @Override&#xa;            public boolean isCellEditable(int row, int column) {&#xa;                return false; // Hace la tabla no editable&#xa;            }&#xa;        }" type="code"/>
                     </Property>
                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                       <TableHeader reorderingAllowed="true" resizingAllowed="true"/>

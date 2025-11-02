@@ -299,7 +299,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         penelLsPrestamos.setLayout(new java.awt.BorderLayout());
 
         tablaPrestamos.setModel(new DefaultTableModel(
-            new String[] { "Id", "Cliente", "Código película", "Título Película","Fecha Prestamo", "Fecha Devolución", "Estado" },
+            new String[] { "Código Prestamo", "Cliente", "Código película", "Título Película","Fecha Prestamo", "Fecha Devolución", "Estado" },
             0
         ) {
             @Override
