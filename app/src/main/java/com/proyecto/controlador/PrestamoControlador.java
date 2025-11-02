@@ -20,9 +20,9 @@ import java.awt.event.KeyEvent;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public class PrestamoControlador implements IController{
+public class PrestamoControlador implements IController {
 
-    private final  IPrestamoDAO prestamoDAO;
+    private final IPrestamoDAO prestamoDAO;
     private final IPrestamoView view;
     private final ClienteDaoImpl clienteDao;
     private final PeliculaDaoImpl peliculaDao;
@@ -42,22 +42,24 @@ public class PrestamoControlador implements IController{
 
     }
 
-    private void configurarEventosComboboxCliente(){
+    private void configurarEventosComboboxCliente() {
         JComboBox<Cliente> combo = view.getComboboxCliente();
         JTextComponent editor = (JTextComponent) combo.getEditor().getEditorComponent();
         editor.addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
                 String texto = editor.getText();
-                actualizarSugerenciasClientes(combo,texto);
+                actualizarSugerenciasClientes(combo, texto);
             }
         });
     }
-    private void actualizarSugerenciasClientes(JComboBox<Cliente> combo,String texto){
+
+    private void actualizarSugerenciasClientes(JComboBox<Cliente> combo, String texto) {
         DefaultComboBoxModel<Cliente> model = new DefaultComboBoxModel<>();
-        if(texto.length() >= 1){
+        if (texto.length() >= 1) {
             List<Cliente> clientesSugerencia = clienteDao.buscarSugerenciaPorNombre(texto);
-            for (Cliente c: clientesSugerencia){
+            for (Cliente c : clientesSugerencia) {
+                c.setNombre(c.getIdCliente() + "-" + c.getNombre());
                 model.addElement(c);
             }
         }
@@ -67,22 +69,24 @@ public class PrestamoControlador implements IController{
         SwingUtilities.invokeLater(combo::showPopup);
     }
 
-    private void configurarEventosComboboxPelicula(){
+    private void configurarEventosComboboxPelicula() {
         JComboBox<Pelicula> combo = view.getComboboxPelicula();
         JTextComponent editor = (JTextComponent) combo.getEditor().getEditorComponent();
         editor.addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
                 String texto = editor.getText();
-                actualizarSugerenciasPeliculas(combo,texto);
+                actualizarSugerenciasPeliculas(combo, texto);
             }
         });
     }
-    private void actualizarSugerenciasPeliculas(JComboBox<Pelicula> combo,String texto){
+
+    private void actualizarSugerenciasPeliculas(JComboBox<Pelicula> combo, String texto) {
         DefaultComboBoxModel<Pelicula> model = new DefaultComboBoxModel<>();
-        if(texto.length() >= 1){
+        if (texto.length() >= 1) {
             List<Pelicula> peliculasSugerencia = peliculaDao.buscarSugerenciaPorTitulo(texto);
-            for (Pelicula c: peliculasSugerencia){
+            for (Pelicula c : peliculasSugerencia) {
+                c.setTitulo(c.getCodigoPelicula() + "-" + c.getTitulo());
                 model.addElement(c);
             }
         }
@@ -92,6 +96,7 @@ public class PrestamoControlador implements IController{
         SwingUtilities.invokeLater(combo::showPopup);
 
     }
+
     /**
      * Método de inicialización.
      * Carga la lista inicial de películas en la tabla de la vista.
@@ -153,19 +158,18 @@ public class PrestamoControlador implements IController{
         }
         codigoPelicula = Integer.parseInt(codigoPeliculaRaw);
 
-        //5.Validar fecha de Prestamo
+        // 5.Validar fecha de Prestamo
 
         fechaPestamo = LocalDateTime.now();
         estadoPrestamo = "A";
 
-        //7. Crear el objeto modelo
-        Prestamo p = new Prestamo(idPrestamo,idCliente,codigoPelicula,fechaPestamo,null,estadoPrestamo);
+        // 7. Crear el objeto modelo
+        Prestamo p = new Prestamo(idPrestamo, idCliente, codigoPelicula, fechaPestamo, null, estadoPrestamo);
         if (esActualizacion) {
             p.setIdPrestamo(view.obtenerIdPrestamoSeleccionado());
         }
         return p;
     }
-
 
     @Override
     public void agregarEntidad() {
@@ -200,8 +204,7 @@ public class PrestamoControlador implements IController{
             view.mostrarExito("¡Prestamo devuelto exitosamente!");
             view.limpiarFormulario();
             cargarEntidades();
-        }
-        catch (DataAccessException e) {
+        } catch (DataAccessException e) {
             e.printStackTrace();
             view.mostrarError("Error al devolver Prestamo: " + e.getMessage());
         }
@@ -218,14 +221,13 @@ public class PrestamoControlador implements IController{
                 view.mostrarError("Por favor, seleccione una Prestamo de la tabla para eliminar.");
             }
             // 2. Enviar al DAO
-            prestamoDAO.devolucionEjemplar(idPrestamo,codigoPelicula);
+            prestamoDAO.devolucionEjemplar(idPrestamo, codigoPelicula);
 
             // 4. Mostrar éxito y refrescar
             view.mostrarExito("¡Prestamo eliminada!");
             view.limpiarFormulario();
             cargarEntidades();
-        }
-        catch (DataAccessException e) {
+        } catch (DataAccessException e) {
             e.printStackTrace();
             view.mostrarError("Error al eliminar la Prestamo: " + e.getMessage());
         }
@@ -286,8 +288,7 @@ public class PrestamoControlador implements IController{
         }
     }
 
-
-    public void limpiarFormulario(){
+    public void limpiarFormulario() {
         this.view.limpiarFormulario();
     }
 }
