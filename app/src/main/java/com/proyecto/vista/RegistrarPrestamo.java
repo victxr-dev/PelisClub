@@ -454,12 +454,6 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         configurarCombodEditableCliente();
         configurarCombodEditablePelicula();
         btnRegistrarDevolucion.setVisible(false);
-        cmbCliente.addActionListener(e -> {
-            Object seleccionado = cmbCliente.getSelectedItem();
-            if (seleccionado instanceof Cliente cliente) {
-                System.out.println("Cliente seleccionado " + cliente.getNombre() + "---" + cliente.getEmail());
-            }
-        });
         cmbPelicula.addActionListener(e -> {
             Object seleccionado = cmbPelicula.getSelectedItem();
             if (seleccionado instanceof Pelicula pelicula) {
@@ -643,7 +637,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     }
 
     @Override
-    public  void onTabSelected(){
+    public void onTabSelected() {
         this.prestamoControlador.iniciar();
     }
 

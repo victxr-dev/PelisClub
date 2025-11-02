@@ -154,7 +154,6 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
 
     @Override
     public void eliminar(Integer codigoPelicula) throws EntidadNoEncontradaException, DataAccessException {
-        System.out.println("CODIGO PELICULA DAO " + codigoPelicula);
         String sql = SQL_DELETE;
         Connection conn = null;
         PreparedStatement pstmt = null;

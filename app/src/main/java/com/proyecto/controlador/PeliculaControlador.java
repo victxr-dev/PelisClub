@@ -174,8 +174,6 @@ public class PeliculaControlador implements IController {
         try {
             // 1. Obtener Codigo seleccionado
             int codigPelicula = view.obtenerCodigoPeliculaSeleccionado();
-            System.out.println("CODIGO PELICULA");
-            System.out.println(codigPelicula);
             if (codigPelicula == -1) {
                 view.mostrarError("Por favor, seleccione una pelicula de la tabla para actualizar.");
                 return;
@@ -183,8 +181,6 @@ public class PeliculaControlador implements IController {
 
             // 2. Obtener y validar datos de la vista
             Pelicula peliculaEditado = obtenerYValidarDatosDeLaVista(true);
-            System.out.println("ACTUALIZAR CONTROLADOR PELICULA");
-            System.out.println(peliculaEditado.getTitulo());
             // 3. Enviar al DAO
             peliculaDAO.actualizar(peliculaEditado);
 
@@ -203,7 +199,6 @@ public class PeliculaControlador implements IController {
         try {
             // 1. Obtener ID seleccionado
             int codigoPelicula = view.obtenerCodigoPeliculaSeleccionado();
-            System.out.println("CODIGO PELICULA PARA ELIMINAR " + codigoPelicula);
             if (codigoPelicula == -1) {
                 view.mostrarError("Por favor, seleccione una pelicula de la tabla para eliminar.");
             }
@@ -222,16 +217,11 @@ public class PeliculaControlador implements IController {
 
     @Override
     public void buscarEtidad(String titulo) {
-        System.out.println("SI FUNCIONA");
         try {
             if (titulo == null || titulo.trim().isEmpty()) {
                 throw new ValidacionDatosException("El campo de búsqueda de Campo no puede estar vacío.");
             }
             List<Pelicula> peliculas = peliculaDAO.buscarPorTitulo(titulo);
-            System.out.println("PELICULAS LIST");
-            for (Pelicula p : peliculas) {
-                System.out.println(p.getTitulo() + " " + p.getDirector());
-            }
             // Muestra solo ese cliente en la tabla
             view.mostrarDatosDBPersonal(peliculas);
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {

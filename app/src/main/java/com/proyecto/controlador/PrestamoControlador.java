@@ -225,7 +225,6 @@ public class PrestamoControlador implements IController {
             // 1. Obtener ID seleccionado
             int idPrestamo = view.obtenerIdPrestamoSeleccionado();
             int codigoPelicula = Integer.parseInt(view.getCodigoPelicula());
-            System.out.println("CODIGO Prestamo PARA ELIMINAR " + idPrestamo);
             if (idPrestamo == -1) {
                 view.mostrarError("Por favor, seleccione una Prestamo de la tabla para eliminar.");
             }
@@ -245,7 +244,6 @@ public class PrestamoControlador implements IController {
     @Override
     public void buscarEtidad(String nombre) {
 
-        System.out.println("SI FUNCIONA");
         try {
             if (nombre == null || nombre.trim().isEmpty()) {
                 throw new ValidacionDatosException("El campo de búsqueda de Campo no puede estar vacío.");

@@ -295,8 +295,6 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
 
     @Override
     public void devolucionEjemplar(int idPrestamo, int codigoPelicula) throws DataAccessException {
-        System.out.println("PRESTAMO IMPLEMENTACION");
-        System.out.println("Código película: " + codigoPelicula);
 
         if (!existePrestamoPorId(idPrestamo)) {
             throw new DataAccessException("No existe el préstamo con ID " + idPrestamo);
