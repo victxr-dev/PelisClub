@@ -248,7 +248,7 @@ public class PrestamoControlador implements IController {
             if (nombre == null || nombre.trim().isEmpty()) {
                 throw new ValidacionDatosException("El campo de búsqueda de Campo no puede estar vacío.");
             }
-            List<PrestamoClientePelicula> pcp = prestamoDAO.buscarPorCliente(nombre);
+            List<PrestamoClientePelicula> pcp = prestamoDAO.buscarPorClienteOporId(nombre);
             // Muestra solo ese cliente en la tabla
             view.mostrarPrestamos(pcp);
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {

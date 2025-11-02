@@ -7,6 +7,7 @@ import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
 import com.proyecto.modelo.PrestamoClientePelicula;
 import com.proyecto.util.ConexionDB;
+import com.proyecto.util.HelperInt;
 
 import java.sql.*;
 
@@ -44,6 +45,10 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
     private static final String SQL_SELECT_BY_CLIENT_JOIN = "SELECT p.idPrestamo,c.nombre as cliente,m.codigoPelicula,m.titulo as titulo,p.fechaPrestamo,p.fechaDevolucion,p.estadoPrestamo FROM Prestamos p"
             +
             " INNER JOIN Clientes c ON p.idCliente = c.idCliente INNER JOIN Peliculas m ON p.codigoPelicula = m.codigoPelicula WHERE c.nombre LIKE ?";
+
+    private static final String SQL_SELECT_BY_ID_JOIN = "SELECT p.idPrestamo,c.nombre as cliente,m.codigoPelicula,m.titulo as titulo,p.fechaPrestamo,p.fechaDevolucion,p.estadoPrestamo FROM Prestamos p"
+            +
+            " INNER JOIN Clientes c ON p.idCliente = c.idCliente INNER JOIN Peliculas m ON p.codigoPelicula = m.codigoPelicula WHERE p.idPrestamo = ?";
 
     private static final String SQL_DISCOUNT_EJEMPLARES = "UPDATE Peliculas SET ejemplares = ejemplares-1  WHERE codigoPelicula = ?";
 
@@ -346,22 +351,28 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
     }
 
     @Override
-    public List<PrestamoClientePelicula> buscarPorCliente(String nombre) {
+    public List<PrestamoClientePelicula> buscarPorClienteOporId(String busqueda) {
         List<PrestamoClientePelicula> pcp = new ArrayList<>();
         String sql = SQL_SELECT_BY_CLIENT_JOIN;
         Connection conn = null;
         PreparedStatement pstmt = null;
         try {
             conn = getConexion();
-            pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, "%" + nombre + "%");
+            if (HelperInt.tryParseInt(busqueda)) {
+                pstmt = conn.prepareStatement(SQL_SELECT_BY_ID_JOIN);
+                pstmt.setInt(1, Integer.parseInt(busqueda));
+
+            } else {
+                pstmt = conn.prepareStatement(sql);
+                pstmt.setString(1, "%" + busqueda + "%");
+            }
             try (ResultSet rs = pstmt.executeQuery();) {
                 while (rs.next()) {
                     pcp.add(mapResultSetToPcp(rs));
                 }
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Error al buscar el nombre " + nombre, e);
+            throw new DataAccessException("Error al buscar el nombre " + busqueda, e);
         } finally {
             ConexionDB.close(conn, pstmt);
         }
