@@ -462,9 +462,6 @@ public class GestionPelicula extends JPanel implements IPeliculaView, ITabPanel 
     @Override
     public void setControlador(PeliculaControlador controlador) {
         this.peliculaControlador = controlador;
-
-        // Cargamos los clientes iniciales al asignar el controlador
-        // this.peliculaControlador.iniciar();
     }
 
     @Override

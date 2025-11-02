@@ -474,9 +474,6 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
     @Override
     public void setControlador(ClienteControlador controlador) {
         this.controlador = controlador;
-
-        // Cargamos los clientes iniciales al asignar el controlador
-        // this.controlador.iniciar();
     }
 
     @Override

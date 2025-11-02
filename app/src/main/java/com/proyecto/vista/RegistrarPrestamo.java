@@ -586,9 +586,6 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     @Override
     public void setControlador(PrestamoControlador prestamoControlador) {
         this.prestamoControlador = prestamoControlador;
-
-        // Cargamos los clientes iniciales al asignar el controlador
-        // this.prestamoControlador.iniciar();
     }
 
     @Override
