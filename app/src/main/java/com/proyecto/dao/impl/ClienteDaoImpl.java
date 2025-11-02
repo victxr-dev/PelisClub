@@ -4,6 +4,7 @@ import com.proyecto.dao.IClienteDAO;
 import com.proyecto.excepciones.DataAccessException;
 import com.proyecto.excepciones.EntidadDuplicadaException;
 import com.proyecto.excepciones.EntidadNoEncontradaException;
+import com.proyecto.excepciones.IntegridadDatosException;
 import com.proyecto.modelo.Cliente;
 import com.proyecto.modelo.Pelicula;
 import com.proyecto.util.ConexionDB;
@@ -37,6 +38,11 @@ public class ClienteDaoImpl implements IClienteDAO {
     private static final String SQL_SELECT_BY_NAME_TELEPHONE = "SELECT 1 FROM Clientes WHERE idCliente = ? OR telefono = ?";
     private static final String SQL_SELECT_STATUS_ACTIVE = SQL_SELECT + " WHERE estado = 'A' ";
     private static final String SQL_SELECT_BY_NAME_SUGGESTION = SQL_SELECT + "  WHERE nombre LIKE  ? LIMIT 10";
+
+    // Constante para el código de error de FK de MySQL
+    private static final int MYSQL_FK_VIOLATION_CODE = 1451;
+    // Constante para el código de error de PK duplicada de MySQL
+    private static final int MYSQL_PK_DUPLICATE_CODE = 1062;
 
     /**
      * Obtiene una conexión a la base de datos desde el Singleton ConexionDB.
@@ -154,8 +160,7 @@ public class ClienteDaoImpl implements IClienteDAO {
     }
 
     @Override
-    public void eliminar(Integer idCliente) throws EntidadNoEncontradaException {
-        // TODO: capturar la excepcion SQLExcepion y relanzarla como DataAccessException
+    public void eliminar(Integer idCliente) throws EntidadNoEncontradaException, IntegridadDatosException {
         String sql = SQL_DELETE;
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -169,7 +174,13 @@ public class ClienteDaoImpl implements IClienteDAO {
             pstmt.setInt(1, idCliente);
             pstmt.executeUpdate();
         } catch (SQLException e) {
-            throw new DataAccessException("Error al eliminar el cliente");
+            if (e.getErrorCode() == MYSQL_FK_VIOLATION_CODE) {
+                throw new IntegridadDatosException(
+                        "No se puede eliminar el cliente con ID " + idCliente + ". tiene registro de prestamos.");
+            } else {
+                throw new DataAccessException("Error de base de datos al intentar eliminar cliente: " + e.getMessage(),
+                        e);
+            }
         } finally {
             ConexionDB.close(conn, pstmt);
         }

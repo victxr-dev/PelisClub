@@ -147,7 +147,11 @@ public class ClienteControlador implements IController {
             throw new ValidacionDatosException("El ID del cliente no puede estar vacío.");
         }
         if (!HelperInt.tryParseInt(id)) {
-            throw new ValidacionDatosException("El numero maximo para ID es de: " + Integer.MAX_VALUE);
+            throw new ValidacionDatosException("El Id el cliente debe ser un número entre 1 y " + Integer.MAX_VALUE);
+        }
+
+        if (Integer.parseInt(id) <= 0) {
+            throw new ValidacionDatosException("El Id el cliente debe ser un número entre 1 y " + Integer.MAX_VALUE);
         }
 
         // 3.validar datos nombre

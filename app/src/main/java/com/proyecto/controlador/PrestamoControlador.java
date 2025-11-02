@@ -138,16 +138,19 @@ public class PrestamoControlador implements IController {
             throw new ValidacionDatosException("El ID Prestamo no puede estar vacío.");
         }
         if (!HelperInt.tryParseInt(idPrestamoRaw)) {
-            throw new ValidacionDatosException("El numero maximo para ID Prestamo es de: " + Integer.MAX_VALUE);
+            throw new ValidacionDatosException("El ID Prestamo debe ser un número entre 1 y " + Integer.MAX_VALUE);
+
         }
         idPrestamo = Integer.parseInt(idPrestamoRaw);
+
+        if (idPrestamo <= 0) {
+            throw new ValidacionDatosException("El ID Prestamo debe ser un número entre 1 y " + Integer.MAX_VALUE);
+
+        }
 
         // 3.Validar ID cliente
         if (idClienteRaw == null || idClienteRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El ID Cliente no puede estar vacío.");
-        }
-        if (!HelperInt.tryParseInt(idPrestamoRaw)) {
-            throw new ValidacionDatosException("El numero maximo para ID Prestamo es de: " + Integer.MAX_VALUE);
         }
         idCliente = Integer.parseInt(idClienteRaw);
 

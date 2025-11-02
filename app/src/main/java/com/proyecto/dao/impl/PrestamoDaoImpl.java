@@ -254,7 +254,7 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
                 prestamos.add(mapResultSetToPrestamo(rs));
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Error al obtener la lista de prestamos de la base de datos", e);
+            throw new DataAccessException("Error al obtener la lista de préstamos de la base de datos", e);
         } finally {
             ConexionDB.close(conn);
         }
@@ -343,7 +343,7 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
             }
         } catch (SQLException e) {
             e.printStackTrace();
-            throw new DataAccessException("Error al obtener la lista de prestamos de la base de datos", e);
+            throw new DataAccessException("Error al obtener la lista de préstamos de la base de datos", e);
         } finally {
             ConexionDB.close(conn);
         }

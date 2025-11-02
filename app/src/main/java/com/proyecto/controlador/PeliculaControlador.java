@@ -79,9 +79,14 @@ public class PeliculaControlador implements IController {
             throw new ValidacionDatosException("El Codigo Pelicula no puede estar vacío.");
         }
         if (!HelperInt.tryParseInt(codigoPeliculaRaw)) {
-            throw new ValidacionDatosException("El numero maximo para Codigo Pelicula es de: " + Integer.MAX_VALUE);
+            throw new ValidacionDatosException("El Codigo Pelicula debe ser un número entre 1 y " + Integer.MAX_VALUE);
         }
         codigoPelicula = Integer.parseInt(codigoPeliculaRaw);
+
+        if (codigoPelicula <= 0) {
+            throw new ValidacionDatosException("El Codigo Pelicula debe ser un número entre 1 y " + Integer.MAX_VALUE);
+
+        }
 
         // 3.Validar titulo de pelicula
 
@@ -166,7 +171,7 @@ public class PeliculaControlador implements IController {
         try {
             Pelicula nuevaEntidad = obtenerYValidarDatosDeLaVista(false);
             peliculaDAO.crear(nuevaEntidad);
-            view.mostrarExito("Pelicula agregado exitosamente.");
+            view.mostrarExito("Película agregada exitosamente.");
             view.limpiarFormulario();
             cargarEntidades(); // Recargar la tabla
         } catch (ValidacionDatosException | EntidadDuplicadaException | DataAccessException e) {

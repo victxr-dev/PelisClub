@@ -4,6 +4,7 @@ import com.proyecto.dao.IPeliculaDAO;
 import com.proyecto.excepciones.DataAccessException;
 import com.proyecto.excepciones.EntidadDuplicadaException;
 import com.proyecto.excepciones.EntidadNoEncontradaException;
+import com.proyecto.excepciones.IntegridadDatosException;
 import com.proyecto.excepciones.ValidacionDatosException;
 import com.proyecto.modelo.Pelicula;
 import com.proyecto.util.ConexionDB;
@@ -50,7 +51,7 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
                 }
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Error al buscar el titulo " + titulo + " de la pelicula ", e);
+            throw new DataAccessException("Error al buscar el título " + titulo + " de la pelicula ", e);
         } finally {
             ConexionDB.close(conn, pstmt);
         }
@@ -159,7 +160,8 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
     }
 
     @Override
-    public void eliminar(Integer codigoPelicula) throws EntidadNoEncontradaException, DataAccessException {
+    public void eliminar(Integer codigoPelicula)
+            throws EntidadNoEncontradaException, DataAccessException, IntegridadDatosException {
         String sql = SQL_DELETE;
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -174,7 +176,8 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
             pstmt.setInt(1, codigoPelicula);
             pstmt.executeUpdate();
         } catch (SQLIntegrityConstraintViolationException se) {
-            throw new DataAccessException("No puede eliminar.Hasta entregar pelicula faltante.", se);
+            throw new IntegridadDatosException(
+                    "No puede eliminar la pélicula " + codigoPelicula + " tiene registro de préstamos", se);
         } catch (SQLException e) {
             throw new DataAccessException("Error al eliminar la pelicula con ID " + codigoPelicula, e);
         }
@@ -216,7 +219,7 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
                 return rs.next();
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Error al verificar la existencia de la pelicula con ID " + codigoPelicula);
+            throw new DataAccessException("Error al verificar la existencia de la película con ID " + codigoPelicula);
         } finally {
             ConexionDB.close(conn, pstmt);
         }
@@ -235,7 +238,7 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
                 return rs.next();
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Error al verificar la existencia de la Pelicula", e);
+            throw new DataAccessException("Error al verificar la existencia de la película", e);
         } finally {
             ConexionDB.close(conn, pstmt);
         }
@@ -263,7 +266,7 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
                 }
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Error al buscar el titulo " + busqueda + " de la pelicula ", e);
+            throw new DataAccessException("Error al buscar el título " + busqueda + " de la pelicula ", e);
         } finally {
             ConexionDB.close(conn, pstmt);
         }
