@@ -61,6 +61,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
+    // <editor-fold defaultstate="collapsed" desc="Generated
     // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
@@ -137,6 +138,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         cmbPelicula.setEditable(true);
         cmbPelicula.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         cmbPelicula.setModel(new javax.swing.DefaultComboBoxModel<Pelicula>());
+        cmbPelicula.setMaximumSize(new java.awt.Dimension(100, 28));
         cmbPelicula.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbPeliculaActionPerformed(evt);
@@ -383,21 +385,38 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     private int idPrestamo;
     private String idPrestamoCadena;
     private String estadPrestamoValidacion;
+    private static final int LIMITE_DISPLAY_TEXT = 50;
 
     private void configurarCombodEditableCliente() {
         cmbCliente.setEditable(true);
         cmbCliente.setRenderer(new DefaultListCellRenderer() {
+            private static final int LIMITE_DISPLAY_TEXT = 50;
+
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected,
                     boolean cellHasFocus) {
-                JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected,
+                super.getListCellRendererComponent(list, value, index, isSelected,
                         cellHasFocus);
+
+                String textoCompleto;
+                String textoMostrado;
+
                 if (value instanceof Cliente cliente) {
-                    label.setText(cliente.getNombre());
+                    textoCompleto = cliente.getNombre();
+
+                    if (textoCompleto.length() > LIMITE_DISPLAY_TEXT) {
+                        textoMostrado = textoCompleto.substring(0, LIMITE_DISPLAY_TEXT) + "...";
+                    } else {
+                        textoMostrado = textoCompleto;
+                    }
+
+                    setText(textoMostrado);
+                    setToolTipText(textoCompleto);
+
                 } else if (value == null) {
-                    label.setText("");
+                    setText("");
                 }
-                return label;
+                return this;
             }
         });
 
@@ -416,17 +435,33 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     private void configurarCombodEditablePelicula() {
         cmbPelicula.setEditable(true);
         cmbPelicula.setRenderer(new DefaultListCellRenderer() {
+            private static final int LIMITE_DISPLAY_TEXT = 50;
+
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected,
                     boolean cellHasFocus) {
-                JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected,
+                super.getListCellRendererComponent(list, value, index, isSelected,
                         cellHasFocus);
+
+                String textoCompleto;
+                String textoMostrado;
+
                 if (value instanceof Pelicula pelicula) {
-                    label.setText(pelicula.getTitulo());
+                    textoCompleto = pelicula.getTitulo();
+
+                    if (textoCompleto.length() > LIMITE_DISPLAY_TEXT) {
+                        textoMostrado = textoCompleto.substring(0, LIMITE_DISPLAY_TEXT) + "...";
+                    } else {
+                        textoMostrado = textoCompleto;
+                    }
+
+                    setText(textoMostrado);
+                    setToolTipText(textoCompleto);
+
                 } else if (value == null) {
-                    label.setText("");
+                    setText("");
                 }
-                return label;
+                return this;
             }
         });
 
@@ -452,7 +487,16 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     @Override
     public void habiligarDevolucion(String prestamoInfo) {
         btnRegistrarDevolucion.setVisible(true);
-        this.lblPrestamoActivo.setText(prestamoInfo);
+        String textoCompleto = prestamoInfo;
+        String textoMostrado;
+
+        if (textoCompleto.length() > LIMITE_DISPLAY_TEXT) {
+            textoMostrado = textoCompleto.substring(0, LIMITE_DISPLAY_TEXT) + "...";
+        } else {
+            textoMostrado = textoCompleto;
+        }
+        this.lblPrestamoActivo.setText(textoMostrado);
+        this.lblPrestamoActivo.setToolTipText(textoCompleto);
     }
 
     public void initListeners() {
@@ -656,6 +700,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     private void comfiguracionesAdicionales() {
         VistaUtils.limitarCaracteres(jTextField1, 10);
         VistaUtils.limitarCaracteres(txtBuscarPrestamo, 250);
+
     }
 
 }
