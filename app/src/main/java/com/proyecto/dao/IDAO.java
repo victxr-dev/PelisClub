@@ -1,5 +1,6 @@
 package com.proyecto.dao;
 
+import com.proyecto.excepciones.DataAccessException;
 import com.proyecto.excepciones.EntidadDuplicadaException;
 import com.proyecto.excepciones.EntidadNoEncontradaException;
 
@@ -48,5 +49,5 @@ public interface IDAO<T, K> {
      * Devuelve una lista con todas las entidades de la tabla.
      * @return Una lista de entidades (puede estar vacía).
      */
-    List<T> obtenerTodos();
+    List<T> obtenerTodos() throws DataAccessException;
 }

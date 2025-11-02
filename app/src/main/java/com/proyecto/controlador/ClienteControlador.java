@@ -26,7 +26,6 @@ public class ClienteControlador implements IController {
     private final IClienteView vista;
     private final String REGEX = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$";
 
-
     /**
      * Constructor para Inyección de Dependencias.
      *
@@ -53,8 +52,10 @@ public class ClienteControlador implements IController {
             List<Cliente> clientes = dao.obtenerTodos();
             vista.mostrarClientes(clientes);
         } catch (DataAccessException e) {
+            System.out.println(e.getMessage());
             vista.mostrarError("Error de base de datos al cargar clientes: " + e.getMessage());
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             vista.mostrarError("Error inesperado al cargar clientes: " + e.getMessage());
         }
     }
@@ -146,55 +147,54 @@ public class ClienteControlador implements IController {
             throw new ValidacionDatosException("El numero maximo para ID es de: " + Integer.MAX_VALUE);
         }
 
-        //3.validar datos nombre
+        // 3.validar datos nombre
 
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new ValidacionDatosException("El nombre no puede estar vacío.");
         }
 
-        if(nombre.length() > HelpeLength.CLIENT_NAME_LENGTH){
+        if (nombre.length() > HelpeLength.CLIENT_NAME_LENGTH) {
             throw new ValidacionDatosException("El nombre excede del tamaño permitido");
         }
 
-        //4.Validar direcion
-        if(direccion == null || direccion.trim().isEmpty()){
+        // 4.Validar direcion
+        if (direccion == null || direccion.trim().isEmpty()) {
             throw new ValidacionDatosException("La direccion no puede estar vacia");
         }
-        if(direccion.length() > HelpeLength.CLIENT_DIRECTION_LENGTH){
+        if (direccion.length() > HelpeLength.CLIENT_DIRECTION_LENGTH) {
             throw new ValidacionDatosException("La direccion excede el tamaño permitido");
         }
 
-
-        //5.Validacion de Telefono
-        if(telefono == null || telefono.trim().isEmpty()){
+        // 5.Validacion de Telefono
+        if (telefono == null || telefono.trim().isEmpty()) {
             throw new ValidacionDatosException("El telefono no puede ser vacio");
         }
 
-        if(telefono.length() > HelpeLength.CLIENT_TELEPHONE_LENGTH){
+        if (telefono.length() > HelpeLength.CLIENT_TELEPHONE_LENGTH) {
             throw new ValidacionDatosException("El telefono excede del tamaño permitido");
         }
 
-        //6.Validación de Email simple (puedes mejorarla con regex)
+        // 6.Validación de Email simple (puedes mejorarla con regex)
         if (email == null && email.trim().isEmpty()) {
             throw new ValidacionDatosException("El email no puede quedar vacio");
         }
 
-        if(!email.matches(REGEX)){
+        if (!email.matches(REGEX)) {
             throw new ValidacionDatosException("El formato del email no es valido");
         }
 
-        if(email.length() > HelpeLength.CLIENT_EMAIL_LENGTH){
+        if (email.length() > HelpeLength.CLIENT_EMAIL_LENGTH) {
             throw new ValidacionDatosException("El email excede del tamaño permitido");
         }
 
-        //7.validar estado
-        //Convertir datos
+        // 7.validar estado
+        // Convertir datos
         String estadoBD = "";
-        if(estadoTexto == null || estadoTexto.trim().isEmpty()){
+        if (estadoTexto == null || estadoTexto.trim().isEmpty()) {
             estadoBD = estadoTexto.equals("Activo") ? "A" : "I";
         }
 
-        //8. Crear el objeto modelo
+        // 8. Crear el objeto modelo
         Cliente c = new Cliente(Integer.parseInt(id), nombre, direccion, telefono, email, estadoBD);
         if (esActualizacion) {
             c.setIdCliente(vista.obtenerIdClienteSeleccionado());
@@ -242,12 +242,12 @@ public class ClienteControlador implements IController {
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {
             vista.mostrarError(e.getMessage());
         } catch (DataAccessException e) {
+            System.out.println(e.getMessage());
             vista.mostrarError("Error de base de datos al cargar cliente: " + e.getMessage());
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             vista.mostrarError("Error inesperado al cargar cliente: " + e.getMessage());
         }
     }
-
-
 
 }

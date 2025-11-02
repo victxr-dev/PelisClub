@@ -1,6 +1,9 @@
 package com.proyecto.dao;
 
 import com.proyecto.modelo.Prestamo;
+import com.proyecto.modelo.PrestamoClientePelicula;
+
+import java.util.List;
 
 /**
  * Contrato específico para el acceso a datos de Prestamos.
@@ -12,4 +15,6 @@ import com.proyecto.modelo.Prestamo;
 public interface IPrestamoDAO extends IDAO<Prestamo, Integer> {
     // Por ahora no necesitamos métodos adicionales a los del CRUD genérico.
     void devolucionEjemplar(int codigoPrestamo);
+    List<PrestamoClientePelicula> obtenerPrestamoClientePelicula();
+    List<PrestamoClientePelicula> buscarPorCliente(String nombre);
 }

@@ -4,6 +4,7 @@ import com.proyecto.controlador.PrestamoControlador;
 import com.proyecto.modelo.Cliente;
 import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
+import com.proyecto.modelo.PrestamoClientePelicula;
 
 import javax.swing.*;
 import java.time.LocalDateTime;
@@ -35,7 +36,7 @@ public interface IPrestamoView{
          *
          * @param Prestamos La lista de Prestamos a mostrar.
          */
-        void mostrarPrestamos(List<Prestamo> Prestamos);
+        void mostrarPrestamos(List<PrestamoClientePelicula> pcp);
 
         void mostrarDatosDBPersonalFormulario(Prestamo pelicula);
 

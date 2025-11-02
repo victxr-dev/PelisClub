@@ -4,25 +4,22 @@
  */
 package com.proyecto.vista;
 
-import com.proyecto.controlador.ClienteControlador;
-import com.proyecto.controlador.PeliculaControlador;
 import com.proyecto.controlador.PrestamoControlador;
 import com.proyecto.modelo.Cliente;
 import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
+import com.proyecto.modelo.PrestamoClientePelicula;
 import com.proyecto.util.DocumentListenerAdapter;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.plaf.basic.BasicComboBoxEditor;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.text.JTextComponent;
+
 import java.awt.*;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+
 import java.util.List;
+import javax.swing.DefaultComboBoxModel;
 
 /**
  *
@@ -40,11 +37,13 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         initListeners();
     }
 
-    private void addTableModel(){
-        String[] columnas = {  "ID", "CLIENTE", "CODIGO PELICULA", "FECHA DE PRESTAMO", "FECHA DE DEVOLUCIÓN", "ESTADO" };
-        tablaPrestamos.setModel(new DefaultTableModel(columnas,0){
+    private void addTableModel() {
+        String[] columnas = {"ID", "CLIENTE", "CODIGO PELICULA", "FECHA DE PRESTAMO", "FECHA DE DEVOLUCIÓN", "ESTADO"};
+        tablaPrestamos.setModel(new DefaultTableModel(columnas, 0) {
             @Override
-            public boolean isCellEditable(int row, int col){ return false; }
+            public boolean isCellEditable(int row, int col) {
+                return col != 1 && col !=4;
+            }
         });
     }
 
@@ -65,11 +64,14 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         cmbPelicula = new javax.swing.JComboBox<>();
         lblEjemplares = new javax.swing.JLabel();
         txtEjemplares = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        panelBotonesSelccion = new javax.swing.JPanel();
         btnRegistrarPrestamo = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
+        btnRegistrarDevolucion = new javax.swing.JButton();
         panelTabla = new javax.swing.JPanel();
         panelBusquedaPrestamo = new javax.swing.JPanel();
-        btnRegistrarDevolucion = new javax.swing.JButton();
         txtBuscarPrestamo = new javax.swing.JTextField();
         btnBuscarPrestamo = new javax.swing.JButton();
         penelLsPrestamos = new javax.swing.JPanel();
@@ -78,12 +80,13 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
 
         setLayout(new java.awt.BorderLayout());
 
-        panelSeleccion.setBorder(javax.swing.BorderFactory.createTitledBorder("REGISTRAR PRESTAMOS Y DEVOLUCIONES"));
+        panelSeleccion.setBorder(javax.swing.BorderFactory.createTitledBorder("Registrar prestamos y devoluciones"));
         panelSeleccion.setLayout(new java.awt.GridBagLayout());
 
         lblSeleccionCliente.setBackground(new java.awt.Color(255, 0, 102));
-        lblSeleccionCliente.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblSeleccionCliente.setText("Selecciona un Cliente:");
+        lblSeleccionCliente.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblSeleccionCliente.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblSeleccionCliente.setText("Selección Cliente:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -91,7 +94,14 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(lblSeleccionCliente, gridBagConstraints);
 
+        cmbCliente.setEditable(true);
+        cmbCliente.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         cmbCliente.setModel(new javax.swing.DefaultComboBoxModel<Cliente>());
+        cmbCliente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbClienteActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -101,8 +111,13 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         panelSeleccion.add(cmbCliente, gridBagConstraints);
 
         lblSeleccionPelicula.setBackground(new java.awt.Color(255, 0, 102));
-        lblSeleccionPelicula.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblSeleccionPelicula.setText("Selecciona una Película:");
+        lblSeleccionPelicula.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblSeleccionPelicula.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblSeleccionPelicula.setText("Selección Película:");
+        lblSeleccionPelicula.setMaximumSize(new java.awt.Dimension(186, 25));
+        lblSeleccionPelicula.setMinimumSize(new java.awt.Dimension(186, 25));
+        lblSeleccionPelicula.setPreferredSize(new java.awt.Dimension(186, 25));
+        lblSeleccionPelicula.setRequestFocusEnabled(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -110,6 +125,8 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(lblSeleccionPelicula, gridBagConstraints);
 
+        cmbPelicula.setEditable(true);
+        cmbPelicula.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         cmbPelicula.setModel(new javax.swing.DefaultComboBoxModel<Pelicula>());
         cmbPelicula.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -125,10 +142,11 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         panelSeleccion.add(cmbPelicula, gridBagConstraints);
 
         lblEjemplares.setBackground(new java.awt.Color(255, 0, 102));
-        lblEjemplares.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblEjemplares.setText("EJEMPLARES DISPONIBLES:");
+        lblEjemplares.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblEjemplares.setText("Ejemplares Disponibles:");
+        lblEjemplares.setToolTipText("");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(lblEjemplares, gridBagConstraints);
@@ -136,24 +154,41 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         txtEjemplares.setBackground(new java.awt.Color(255, 0, 102));
         txtEjemplares.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         txtEjemplares.setForeground(new java.awt.Color(0, 153, 255));
-        txtEjemplares.setText("7");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelSeleccion.add(txtEjemplares, gridBagConstraints);
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel1.setText("ID Prestamo:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        panelSeleccion.add(jLabel1, gridBagConstraints);
+
+        jTextField1.setMargin(new java.awt.Insets(10, 14, 10, 14));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        panelSeleccion.add(jTextField1, gridBagConstraints);
+
+        panelBotonesSelccion.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
         btnRegistrarPrestamo.setBackground(new java.awt.Color(51, 153, 255));
         btnRegistrarPrestamo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnRegistrarPrestamo.setForeground(new java.awt.Color(255, 255, 255));
         btnRegistrarPrestamo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/update_20x20.png"))); // NOI18N
-        btnRegistrarPrestamo.setText("REGISTRAR PRESTAMO");
+        btnRegistrarPrestamo.setText("PRESTAR");
         btnRegistrarPrestamo.setToolTipText("");
         btnRegistrarPrestamo.setBorder(null);
         btnRegistrarPrestamo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnRegistrarPrestamo.setMargin(new java.awt.Insets(10, 14, 10, 14));
-        btnRegistrarPrestamo.setMaximumSize(null);
         btnRegistrarPrestamo.setMinimumSize(new java.awt.Dimension(162, 38));
         btnRegistrarPrestamo.setPreferredSize(new java.awt.Dimension(200, 38));
         btnRegistrarPrestamo.addActionListener(new java.awt.event.ActionListener() {
@@ -161,17 +196,12 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
                 btnRegistrarPrestamoActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
-        panelSeleccion.add(btnRegistrarPrestamo, gridBagConstraints);
+        panelBotonesSelccion.add(btnRegistrarPrestamo);
 
         btnLimpiar.setBackground(new java.awt.Color(255, 51, 51));
         btnLimpiar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/clean_15x15.png"))); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
         btnLimpiar.setToolTipText("");
         btnLimpiar.setBorder(null);
@@ -179,31 +209,19 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnLimpiar.setMargin(new java.awt.Insets(10, 14, 10, 14));
         btnLimpiar.setMaximumSize(new java.awt.Dimension(162, 38));
         btnLimpiar.setMinimumSize(new java.awt.Dimension(162, 38));
-        btnLimpiar.setPreferredSize(new java.awt.Dimension(162, 38));
+        btnLimpiar.setPreferredSize(new java.awt.Dimension(200, 38));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 3;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
-        panelSeleccion.add(btnLimpiar, gridBagConstraints);
-
-        add(panelSeleccion, java.awt.BorderLayout.NORTH);
-
-        panelTabla.setLayout(new java.awt.BorderLayout());
-
-        panelBusquedaPrestamo.setBorder(javax.swing.BorderFactory.createTitledBorder("PRESTAMOS Y DEVOLUCIONES"));
-        panelBusquedaPrestamo.setLayout(new java.awt.GridBagLayout());
+        panelBotonesSelccion.add(btnLimpiar);
 
         btnRegistrarDevolucion.setBackground(new java.awt.Color(0, 204, 0));
-        btnRegistrarDevolucion.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnRegistrarDevolucion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnRegistrarDevolucion.setForeground(new java.awt.Color(255, 255, 255));
         btnRegistrarDevolucion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/update_20x20.png"))); // NOI18N
-        btnRegistrarDevolucion.setText("REGISTRAR ");
+        btnRegistrarDevolucion.setText("DEVOLVER");
         btnRegistrarDevolucion.setToolTipText("");
         btnRegistrarDevolucion.setBorder(null);
         btnRegistrarDevolucion.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -215,12 +233,23 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
                 btnRegistrarDevolucionActionPerformed(evt);
             }
         });
+        panelBotonesSelccion.add(btnRegistrarDevolucion);
+
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        panelBusquedaPrestamo.add(btnRegistrarDevolucion, gridBagConstraints);
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.weightx = 1.0;
+        panelSeleccion.add(panelBotonesSelccion, gridBagConstraints);
+
+        add(panelSeleccion, java.awt.BorderLayout.NORTH);
+
+        panelTabla.setLayout(new java.awt.BorderLayout());
+
+        panelBusquedaPrestamo.setBorder(javax.swing.BorderFactory.createTitledBorder("Prestamos y devoluciones"));
+        panelBusquedaPrestamo.setLayout(new java.awt.GridBagLayout());
 
         txtBuscarPrestamo.setMargin(new java.awt.Insets(10, 14, 10, 14));
         txtBuscarPrestamo.addActionListener(new java.awt.event.ActionListener() {
@@ -237,9 +266,9 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         panelBusquedaPrestamo.add(txtBuscarPrestamo, gridBagConstraints);
 
         btnBuscarPrestamo.setBackground(new java.awt.Color(0, 153, 255));
-        btnBuscarPrestamo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBuscarPrestamo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBuscarPrestamo.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscarPrestamo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_15x15.png"))); // NOI18N
+        btnBuscarPrestamo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscarPrestamo.setText("BUSCAR PRESTAMO");
         btnBuscarPrestamo.setMargin(new java.awt.Insets(10, 14, 10, 14));
         btnBuscarPrestamo.addActionListener(new java.awt.event.ActionListener() {
@@ -250,7 +279,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 0.1;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panelBusquedaPrestamo.add(btnBuscarPrestamo, gridBagConstraints);
 
@@ -259,17 +288,15 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         penelLsPrestamos.setBorder(javax.swing.BorderFactory.createTitledBorder("Selecciona columna para registrar devoloucion"));
         penelLsPrestamos.setLayout(new java.awt.BorderLayout());
 
-        tablaPrestamos.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
-            },
-            new String [] {
-                "ID", "CLIENTE", "CODIGO PELICULA", "FECHA DE PRESTAMO", "FECHA DE DEVOLUCIÓN", "ESTADO"
+        tablaPrestamos.setModel(new DefaultTableModel(
+            new String[] { "Id", "Cliente", "Código película", "Título Película","Fecha Prestamo", "Fecha Devolución", "Estado" },
+            0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false; // Hace la tabla no editable
             }
-        ));
+        });
         jScrollPane2.setViewportView(tablaPrestamos);
 
         penelLsPrestamos.add(jScrollPane2, java.awt.BorderLayout.CENTER);
@@ -310,18 +337,18 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscarPrestamo;
-    private javax.swing.JTextField txtIdPrestamo;
-    private javax.swing.JLabel lblIdPrestamo;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnRegistrarDevolucion;
     private javax.swing.JButton btnRegistrarPrestamo;
     private javax.swing.JComboBox<Cliente> cmbCliente;
     private javax.swing.JComboBox<Pelicula> cmbPelicula;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTextField jTextField1;
     private javax.swing.JLabel lblEjemplares;
     private javax.swing.JLabel lblSeleccionCliente;
     private javax.swing.JLabel lblSeleccionPelicula;
+    private javax.swing.JPanel panelBotonesSelccion;
     private javax.swing.JPanel panelBusquedaPrestamo;
     private javax.swing.JPanel panelSeleccion;
     private javax.swing.JPanel panelTabla;
@@ -329,108 +356,205 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     private javax.swing.JTable tablaPrestamos;
     private javax.swing.JTextField txtBuscarPrestamo;
     private javax.swing.JLabel txtEjemplares;
-    private int idCliente;
-    private int codigoPelicula;
-    private int idPrestamo;
+    // End of variables declaration//GEN-END:variables
 
-    private void configurarCombodEditableCliente(){
+    private String idClienteCadena;
+    private String codigoPeliculaCadena;
+    private int idPrestamo;
+    private String idPrestamoCadena;
+    private boolean bandClienteSelecccionado;
+    private boolean bandPeliculaSeleccionado;
+    private String estadPrestamoValidacion;
+
+    private void configurarCombodEditableCliente() {
         cmbCliente.setEditable(true);
-        cmbCliente.setRenderer(new DefaultListCellRenderer(){
+        cmbCliente.setRenderer(new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
-                JLabel label = (JLabel) super.getListCellRendererComponent(list,value,index,isSelected,cellHasFocus);
-                if(value instanceof Cliente cliente){
+                JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof Cliente cliente) {
                     label.setText(cliente.getNombre());
-                }
-                else if(value == null){
+                } else if (value == null) {
                     label.setText("");
                 }
                 return label;
             }
         });
 
-        cmbCliente.setEditor(new BasicComboBoxEditor(){
+        cmbCliente.setEditor(new BasicComboBoxEditor() {
             @Override
             public void setItem(Object anObject) {
-                if (anObject instanceof  Cliente cliente){
+                if (anObject instanceof Cliente cliente) {
                     super.setItem(cliente.getNombre());
-                }
-                else{
+                } else {
                     super.setItem(anObject != null ? anObject.toString() : "");
                 }
             }
         });
     }
-    private void configurarCombodEditablePelicula(){
+
+    private void configurarCombodEditablePelicula() {
         cmbPelicula.setEditable(true);
-        cmbPelicula.setRenderer(new DefaultListCellRenderer(){
+        cmbPelicula.setRenderer(new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                if(value instanceof Pelicula pelicula){
+                if (value instanceof Pelicula pelicula) {
                     label.setText(pelicula.getTitulo());
-                }
-                else if(value == null){
+                } else if (value == null) {
                     label.setText("");
                 }
                 return label;
             }
         });
 
-        cmbPelicula.setEditor(new BasicComboBoxEditor(){
+        cmbPelicula.setEditor(new BasicComboBoxEditor() {
             @Override
             public void setItem(Object anObject) {
-                if(anObject instanceof  Pelicula pelicula){
+                if (anObject instanceof Pelicula pelicula) {
                     super.setItem(pelicula.getTitulo());
-                }
-                else {
-                    super.setItem(anObject != null? anObject.toString(): "");
+                } else {
+                    super.setItem(anObject != null ? anObject.toString() : "");
                 }
             }
         });
 
     }
 
-
-    public void initListeners(){
+    public void initListeners() {
         configurarCombodEditableCliente();
         configurarCombodEditablePelicula();
         cmbCliente.addActionListener(e -> {
             Object seleccionado = cmbCliente.getSelectedItem();
-            if(seleccionado instanceof Cliente cliente){
-                System.out.println("Cliente seleccionado " + cliente.getNombre() +  "---" + cliente.getEmail());
+            if (seleccionado instanceof Cliente cliente) {
+                System.out.println("Cliente seleccionado " + cliente.getNombre() + "---" + cliente.getEmail());
             }
         });
         cmbPelicula.addActionListener(e -> {
             Object seleccionado = cmbPelicula.getSelectedItem();
-            if(seleccionado instanceof Pelicula pelicula){
+            if (seleccionado instanceof Pelicula pelicula) {
                 String ejemplares = String.valueOf(pelicula.getEjemplares());
                 txtEjemplares.setText(ejemplares);
             }
         });
-        cmbCliente.addActionListener( e  ->  {
+        cmbCliente.addActionListener(e -> {
+            bandClienteSelecccionado = true;
+            Object seleccionado = cmbCliente.getSelectedItem();
+            if(seleccionado instanceof Cliente cliente){
+                idClienteCadena = String.valueOf(cliente.getIdCliente());
+            }
+            if(bandClienteSelecccionado && bandPeliculaSeleccionado){
+                String result = this.idClienteCadena + this.codigoPeliculaCadena;
+                jTextField1.setText(result);
+                if(result != null){
+                    idPrestamo = Integer.parseInt(result);
+                    idPrestamoCadena = result;
+                }
+            }
+        });
+        cmbPelicula.addActionListener(e -> {
+            bandPeliculaSeleccionado  = true;
+            Object seleccionado = cmbPelicula.getSelectedItem();
+            if(seleccionado instanceof Pelicula pelicula){
+                codigoPeliculaCadena = String.valueOf(pelicula.getCodigoPelicula());
+            }
+            if(bandClienteSelecccionado && bandPeliculaSeleccionado){
+                String result = this.idClienteCadena + this.codigoPeliculaCadena;
+                jTextField1.setText(result);
+                if(result != null){
+                    idPrestamo = Integer.parseInt(result);
+                    idPrestamoCadena = result;
+                }
+            }
+        });
 
-        } );
+        btnRegistrarPrestamo.addActionListener(e -> prestamoControlador.agregarEntidad());
+        btnLimpiar.addActionListener(e -> prestamoControlador.limpiarFormulario());
+        txtBuscarPrestamo.getDocument().addDocumentListener(new DocumentListenerAdapter() {
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                super.removeUpdate(e);
+                prestamoControlador.cargarEntidades();
+            }
+        });
+        btnBuscarPrestamo.addActionListener(e -> prestamoControlador.buscarEtidad(txtBuscarPrestamo.getText()));
+        DefaultTableModel model = (DefaultTableModel) tablaPrestamos.getModel();
+        tablaPrestamos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tablaPrestamos.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                int filaSeleccionada = tablaPrestamos.getSelectedRow();
+                if (filaSeleccionada != -1) {
+                    Object valor = model.getValueAt(filaSeleccionada, 0);
+                    Object estado = model.getValueAt(filaSeleccionada,6);
+                    estadPrestamoValidacion = estado.toString();
+                    idPrestamo = Integer.parseInt(valor.toString());
+                }
+            }
+        });
+        btnRegistrarDevolucion.addActionListener(e -> {
+            if(!estadPrestamoValidacion.equals("Inactivo")){
+                int respuesta = JOptionPane.showConfirmDialog(
+                        this,
+                        "¿Está seguro hacer la devolucion ?",
+                        "Confirmar devolucion",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.WARNING_MESSAGE);
+
+                if (respuesta == JOptionPane.YES_OPTION) {
+                    prestamoControlador.actualizarEntidad();
+                }
+            }
+            else{
+                JOptionPane.showMessageDialog(null,"El prestamo ha sido devuelto!");
+            }
+        });
     }
 
     @Override
     public void mostrarError(String mensaje) {
-
+        SwingUtilities.invokeLater(() -> {
+            JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
+        });
     }
 
     @Override
     public void mostrarExito(String mensaje) {
-
+        SwingUtilities.invokeLater(() -> {
+            JOptionPane.showMessageDialog(this, mensaje, "Información", JOptionPane.INFORMATION_MESSAGE);
+        });
     }
 
     @Override
     public void limpiarFormulario() {
-
+        SwingUtilities.invokeLater(() -> {
+            cmbCliente.setModel(new DefaultComboBoxModel<>());
+            cmbCliente.getEditor().setItem("");
+            cmbPelicula.setModel(new DefaultComboBoxModel<>());
+            cmbPelicula.getEditor().setItem("");
+            jTextField1.setText("");
+        });
     }
 
     @Override
-    public void mostrarPrestamos(List<Prestamo> Prestamos) {
+    public void mostrarPrestamos(List<PrestamoClientePelicula> pcps) {
+        SwingUtilities.invokeLater(() -> {
+            DefaultTableModel tableModel = (DefaultTableModel) tablaPrestamos.getModel();
+            // Limpiar tabla actual
+            tableModel.setRowCount(0);
 
+            // Llenar tabla con nuevos datos
+            for (PrestamoClientePelicula prestamo : pcps) {
+                tableModel.addRow(new Object[] {
+                        prestamo.getIdPrestamo(),
+                        prestamo.getCliente(),
+                        prestamo.getCodigoPelicula(),
+                        prestamo.getTitulo(),
+                        prestamo.getFechaPrestamo().toLocalDate(),
+                        prestamo.getFechaDevolucion() == null? "" : prestamo.getFechaDevolucion().toLocalDate(),
+                        prestamo.getEstadoPrestamo().equals("A") ? "Activo" : "Inactivo"
+                });
+            }
+        });
     }
 
     @Override
@@ -443,7 +567,6 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
 
     }
 
-
     @Override
     public void setControlador(PrestamoControlador prestamoControlador) {
         this.prestamoControlador = prestamoControlador;
@@ -451,6 +574,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         // Cargamos los clientes iniciales al asignar el controlador
         this.prestamoControlador.iniciar();
     }
+
 
     @Override
     public JComboBox<Cliente> getComboboxCliente() {
@@ -462,7 +586,6 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         return this.cmbPelicula;
     }
 
-
     @Override
     public int obtenerIdPrestamoSeleccionado() {
         return this.idPrestamo;
@@ -470,17 +593,17 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
 
     @Override
     public String getIdPrestamo() {
-        return "";
+        return this.idPrestamoCadena;
     }
 
     @Override
     public String getIdCliente() {
-        return "";
+        return this.idClienteCadena;
     }
 
     @Override
     public String getCodigoPelicula() {
-        return "";
+        return this.codigoPeliculaCadena;
     }
 
     @Override
@@ -497,5 +620,5 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     public String getEstadoPrestamo() {
         return "";
     }
-    // End of variables declaration//GEN-END:variables
+
 }

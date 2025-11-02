@@ -25,6 +25,7 @@ import com.proyecto.modelo.Prestamo;
 import com.proyecto.util.ConexionDB;
 import com.proyecto.util.GlobalExceptionHandler;
 import com.proyecto.vista.FramePrincipal;
+import com.proyecto.vista.VistaGestionClientes;
 import com.proyecto.vista.GestionPelicula;
 import com.proyecto.vista.RegistrarPrestamo;
 import com.proyecto.vista.VistaGestionClientes;
