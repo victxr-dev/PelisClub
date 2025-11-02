@@ -25,7 +25,7 @@ public class FramePrincipal extends JFrame {
      */
     public FramePrincipal() {
         setTitle("Gestor de Videoclub (CineGest)");
-        setSize(900, 700); // Tamaño inicial
+        setSize(1200, 800); // Tamaño inicial
         setMinimumSize(new java.awt.Dimension(700, 500)); // Tamaño mínimo
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null); // Centrar en pantalla
