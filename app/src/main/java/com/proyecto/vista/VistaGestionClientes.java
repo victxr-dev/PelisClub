@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  *
- * @author dracornino
+ * @author Mauricio Tiguila
  */
 public class VistaGestionClientes extends javax.swing.JPanel implements IClienteView,ITabPanel {
 

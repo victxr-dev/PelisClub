@@ -22,7 +22,7 @@ import java.util.List;
 
 /**
  *
- * @author dracornino
+ * @author Anthony Bellozo
  */
 public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoView, ITabPanel {
 

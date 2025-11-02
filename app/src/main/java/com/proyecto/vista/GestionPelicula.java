@@ -18,7 +18,7 @@ import java.util.List;
 
 /**
  *
- * @author dracornino
+ * @author Anthony Bellozo
  */
 public class GestionPelicula extends JPanel implements IPeliculaView, ITabPanel {
 
