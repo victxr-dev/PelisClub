@@ -27,6 +27,8 @@ public class PrestamoControlador implements IController {
     private final ClienteDaoImpl clienteDao;
     private final PeliculaDaoImpl peliculaDao;
 
+    private static final String ESTADO_ACTIVO = "A";
+
     /**
      * Constructor para Inyección de Dependencias.
      */
@@ -158,6 +160,11 @@ public class PrestamoControlador implements IController {
         }
         codigoPelicula = Integer.parseInt(codigoPeliculaRaw);
 
+        var cliente = this.clienteDao.obtenerPorId(idCliente);
+        if (!cliente.getEstado().contains(ESTADO_ACTIVO)) {
+            throw new ValidacionDatosException("El cliente debe estar activo");
+        }
+
         // 5.Validar fecha de Prestamo
 
         fechaPestamo = LocalDateTime.now();
@@ -190,14 +197,10 @@ public class PrestamoControlador implements IController {
             // 1. Obtener ID seleccionado
             int idPrestamo = view.obtenerIdPrestamoSeleccionado();
             int codigoPelicula = Integer.parseInt(view.getCodigoPelicula());
-            System.out.println("PROBANDO LA DEVOLUCION");
-            System.out.println(view.getCodigoPelicula());
             if (idPrestamo == -1) {
                 view.mostrarError("Por favor, seleccione una Prestamo de la tabla para devolver.");
             }
             // 2. Enviar al DAO
-            System.out.println("PROBANDO en controlador");
-            System.out.println(codigoPelicula);
             prestamoDAO.devolucionEjemplar(idPrestamo, codigoPelicula);
 
             // 4. Mostrar éxito y refrescar

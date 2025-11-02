@@ -468,8 +468,6 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
                     Object estado = model.getValueAt(filaSeleccionada,6);
                     Object codigPeliculaRaw = model.getValueAt(filaSeleccionada,2);
                     codigoPeliculaCadena = codigPeliculaRaw.toString();
-                    System.out.println("PROBANDO");
-                    System.out.println(codigPeliculaRaw.toString());
                     estadPrestamoValidacion = estado.toString();
                     idPrestamo = Integer.parseInt(valor.toString());
                 }
