@@ -386,7 +386,6 @@ public class GestionPelicula extends JPanel implements IPeliculaView, ITabPanel 
 
         panelCentro.add(panelBusquedaPeliculas, java.awt.BorderLayout.NORTH);
 
-        tablaPeliculas4.setAutoCreateRowSorter(true);
         tablaPeliculas4.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null},

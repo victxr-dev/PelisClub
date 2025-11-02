@@ -298,7 +298,6 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
 
         panelTabla.add(panelBusqueda, java.awt.BorderLayout.NORTH);
 
-        tablaClientes.setAutoCreateRowSorter(true);
         tablaClientes.setModel( new DefaultTableModel(
             new String[] { "ID Cliente", "Nombre", "Dirección", "Teléfono", "Email", "Estado" },
             0

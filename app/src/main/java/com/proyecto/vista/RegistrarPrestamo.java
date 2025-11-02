@@ -298,7 +298,6 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         penelLsPrestamos.setBorder(javax.swing.BorderFactory.createTitledBorder("Selecciona columna para registrar devoloucion"));
         penelLsPrestamos.setLayout(new java.awt.BorderLayout());
 
-        tablaPrestamos.setAutoCreateRowSorter(true);
         tablaPrestamos.setModel(new DefaultTableModel(
             new String[] { "Id", "Cliente", "Código película", "Título Película","Fecha Prestamo", "Fecha Devolución", "Estado" },
             0
