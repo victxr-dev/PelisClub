@@ -39,6 +39,8 @@ public class FramePrincipal extends JFrame {
         // Añadir el contenedor de pestañas al centro del JFrame
         add(tabbedPane, BorderLayout.CENTER);
 
+        tabbedPane.setFont(new java.awt.Font("Segoe UI", 1, 14));
+
         tabbedPane.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(ChangeEvent e) {
