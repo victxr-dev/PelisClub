@@ -5,9 +5,11 @@
 package com.proyecto.vista;
 
 import javax.swing.table.DefaultTableModel;
+import javax.swing.text.PlainDocument;
 
 import com.proyecto.controlador.ClienteControlador;
 import com.proyecto.modelo.Cliente;
+import com.proyecto.util.LimitadorDeCaracteres;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,13 +19,14 @@ import java.util.List;
  *
  * @author Mauricio Tiguila
  */
-public class VistaGestionClientes extends javax.swing.JPanel implements IClienteView,ITabPanel {
+public class VistaGestionClientes extends javax.swing.JPanel implements IClienteView, ITabPanel {
 
     /**
      * Creates new form GestionClientes
      */
     public VistaGestionClientes() {
         initComponents();
+        comfiguracionesAdicionales();
         initListeners();
 
     }
@@ -36,7 +39,8 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
@@ -194,7 +198,8 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         btnGuardar.setBackground(new java.awt.Color(51, 153, 255));
         btnGuardar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/save_20X20.png"))); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/save_20X20.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setBorder(null);
         btnGuardar.setMargin(new java.awt.Insets(10, 14, 10, 14));
@@ -211,7 +216,8 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         btnEliminar.setBackground(new java.awt.Color(255, 51, 51));
         btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
-        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/delete_20x20.png"))); // NOI18N
+        btnEliminar.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/delete_20x20.png"))); // NOI18N
         btnEliminar.setText("ELIMINAR");
         btnEliminar.setBorder(null);
         btnEliminar.setMaximumSize(new java.awt.Dimension(83, 20));
@@ -222,7 +228,8 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         btnLimpiar.setBackground(new java.awt.Color(255, 51, 255));
         btnLimpiar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
         btnLimpiar.setBorder(null);
         btnLimpiar.setMaximumSize(new java.awt.Dimension(83, 20));
@@ -276,14 +283,16 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         btnBuscar.setBackground(new java.awt.Color(0, 153, 255));
         btnBuscar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
+        btnBuscar.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscar.setText("Buscar");
         btnBuscar.setPreferredSize(new java.awt.Dimension(105, 38));
         panelBotonesBusqueda.add(btnBuscar);
 
         btnListarTodos.setBackground(new java.awt.Color(0, 204, 0));
         btnListarTodos.setForeground(new java.awt.Color(255, 255, 255));
-        btnListarTodos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/list_20x20.png"))); // NOI18N
+        btnListarTodos.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/list_20x20.png"))); // NOI18N
         btnListarTodos.setText("Listar Todos");
         btnListarTodos.setPreferredSize(new java.awt.Dimension(118, 38));
         panelBotonesBusqueda.add(btnListarTodos);
@@ -298,10 +307,9 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
 
         panelTabla.add(panelBusqueda, java.awt.BorderLayout.NORTH);
 
-        tablaClientes.setModel( new DefaultTableModel(
-            new String[] { "ID Cliente", "Nombre", "Dirección", "Teléfono", "Email", "Estado" },
-            0
-        ) {
+        tablaClientes.setModel(new DefaultTableModel(
+                new String[] { "ID Cliente", "Nombre", "Dirección", "Teléfono", "Email", "Estado" },
+                0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false; // Hace la tabla no editable
@@ -322,9 +330,9 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         add(panelTabla, gridBagConstraints);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnGuardarActionPerformed
+    }// GEN-LAST:event_btnGuardarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Email;
@@ -520,10 +528,22 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         return (String) comboEstado.getSelectedItem();
     }
 
-
     @Override
     public void onTabSelected() {
         this.controlador.iniciar();
+    }
+
+    private void comfiguracionesAdicionales() {
+        this.limitarCararteres(txtNombre, 250);
+        this.limitarCararteres(txtDireccion, 250);
+        this.limitarCararteres(txtTelefono, 45);
+        this.limitarCararteres(txtEmail, 100);
+        this.limitarCararteres(txtIdCliente, 10);
+    }
+
+    private void limitarCararteres(JTextField txtTelefono, Integer limite) {
+        ((PlainDocument) txtTelefono.getDocument()).setDocumentFilter(new LimitadorDeCaracteres(limite));
+
     }
 
 }
