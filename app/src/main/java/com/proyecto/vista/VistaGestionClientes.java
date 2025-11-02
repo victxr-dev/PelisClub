@@ -55,8 +55,8 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         comboEstado = new javax.swing.JComboBox<>();
         panelBotonesForm = new javax.swing.JPanel();
         btnGuardar = new javax.swing.JButton();
-        btnLimpiar = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
         panelTabla = new javax.swing.JPanel();
         panelBusqueda = new javax.swing.JPanel();
         buscarPorIdONombre = new javax.swing.JLabel();
@@ -208,17 +208,6 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         });
         panelBotonesForm.add(btnGuardar);
 
-        btnLimpiar.setBackground(new java.awt.Color(255, 51, 255));
-        btnLimpiar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
-        btnLimpiar.setText("LIMPIAR");
-        btnLimpiar.setBorder(null);
-        btnLimpiar.setMaximumSize(new java.awt.Dimension(83, 20));
-        btnLimpiar.setMinimumSize(new java.awt.Dimension(83, 20));
-        btnLimpiar.setPreferredSize(new java.awt.Dimension(200, 38));
-        panelBotonesForm.add(btnLimpiar);
-
         btnEliminar.setBackground(new java.awt.Color(255, 51, 51));
         btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
@@ -229,6 +218,17 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         btnEliminar.setMinimumSize(new java.awt.Dimension(83, 20));
         btnEliminar.setPreferredSize(new java.awt.Dimension(200, 38));
         panelBotonesForm.add(btnEliminar);
+
+        btnLimpiar.setBackground(new java.awt.Color(255, 51, 255));
+        btnLimpiar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
+        btnLimpiar.setText("LIMPIAR");
+        btnLimpiar.setBorder(null);
+        btnLimpiar.setMaximumSize(new java.awt.Dimension(83, 20));
+        btnLimpiar.setMinimumSize(new java.awt.Dimension(83, 20));
+        btnLimpiar.setPreferredSize(new java.awt.Dimension(200, 38));
+        panelBotonesForm.add(btnLimpiar);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
