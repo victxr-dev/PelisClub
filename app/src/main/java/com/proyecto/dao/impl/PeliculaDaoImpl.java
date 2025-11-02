@@ -82,6 +82,11 @@ public class PeliculaDaoImpl implements IPeliculaDAO {
                         "La Pelicula " + pelicula.getTitulo() + " ha sido registrada anteriormente");
             }
 
+            if (existePorCodigoPelicula(pelicula.getCodigoPelicula())) {
+                throw new EntidadDuplicadaException(
+                        "Ya existe una película con registrada con este código de película");
+            }
+
             conn = getConexion();
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, pelicula.getCodigoPelicula());

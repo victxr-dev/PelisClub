@@ -81,8 +81,8 @@ public class ClienteDaoImpl implements IClienteDAO {
 
         try {
 
-            if (existsPorIdClienteOTelefono(cliente.getIdCliente(), cliente.getTelefono())) {
-                throw new EntidadDuplicadaException(cliente.getNombre() + " ha sido registrado anteriormente");
+            if (existsPorIdCliente(cliente.getIdCliente())) {
+                throw new EntidadDuplicadaException("Ya existe un cliente con codigo " + cliente.getIdCliente());
             }
             conn = getConexion();
             pstmt = conn.prepareStatement(sql);
@@ -176,15 +176,14 @@ public class ClienteDaoImpl implements IClienteDAO {
 
     }
 
-    private boolean existsPorIdClienteOTelefono(int idCliente, String telefono) throws DataAccessException {
-        String sql = SQL_SELECT_BY_NAME_TELEPHONE;
+    private boolean existsPorIdCliente(int idCliente) throws DataAccessException {
+        String sql = SQL_SELECT_BY_ID;
         Connection conn = null;
         PreparedStatement pstmt = null;
         try {
             conn = getConexion();
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, idCliente);
-            pstmt.setString(2, telefono);
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 return rs.next();
