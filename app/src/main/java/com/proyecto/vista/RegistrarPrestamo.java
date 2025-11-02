@@ -56,7 +56,8 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
@@ -193,7 +194,8 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnRegistrarDevolucion.setBackground(new java.awt.Color(0, 204, 0));
         btnRegistrarDevolucion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnRegistrarDevolucion.setForeground(new java.awt.Color(255, 255, 255));
-        btnRegistrarDevolucion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/update_20x20.png"))); // NOI18N
+        btnRegistrarDevolucion.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/update_20x20.png"))); // NOI18N
         btnRegistrarDevolucion.setText("DEVOLVER");
         btnRegistrarDevolucion.setToolTipText("");
         btnRegistrarDevolucion.setBorder(null);
@@ -211,7 +213,8 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnRegistrarPrestamo.setBackground(new java.awt.Color(51, 153, 255));
         btnRegistrarPrestamo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnRegistrarPrestamo.setForeground(new java.awt.Color(255, 255, 255));
-        btnRegistrarPrestamo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/update_20x20.png"))); // NOI18N
+        btnRegistrarPrestamo.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/update_20x20.png"))); // NOI18N
         btnRegistrarPrestamo.setText("PRESTAR");
         btnRegistrarPrestamo.setToolTipText("");
         btnRegistrarPrestamo.setBorder(null);
@@ -229,7 +232,8 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnLimpiar.setBackground(new java.awt.Color(255, 51, 51));
         btnLimpiar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
         btnLimpiar.setToolTipText("");
         btnLimpiar.setBorder(null);
@@ -278,7 +282,8 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         btnBuscarPrestamo.setBackground(new java.awt.Color(0, 153, 255));
         btnBuscarPrestamo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBuscarPrestamo.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscarPrestamo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
+        btnBuscarPrestamo.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscarPrestamo.setText("BUSCAR PRESTAMO");
         btnBuscarPrestamo.setMargin(new java.awt.Insets(10, 14, 10, 14));
         btnBuscarPrestamo.addActionListener(new java.awt.event.ActionListener() {
@@ -295,13 +300,14 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
 
         panelTabla.add(panelBusquedaPrestamo, java.awt.BorderLayout.NORTH);
 
-        penelLsPrestamos.setBorder(javax.swing.BorderFactory.createTitledBorder("Selecciona columna para registrar devoloucion"));
+        penelLsPrestamos.setBorder(
+                javax.swing.BorderFactory.createTitledBorder("Selecciona columna para registrar devoloucion"));
         penelLsPrestamos.setLayout(new java.awt.BorderLayout());
 
         tablaPrestamos.setModel(new DefaultTableModel(
-            new String[] { "Id", "Cliente", "Código película", "Título Película","Fecha Prestamo", "Fecha Devolución", "Estado" },
-            0
-        ) {
+                new String[] { "Id", "Cliente", "Código película", "Título Película", "Fecha Prestamo",
+                        "Fecha Devolución", "Estado" },
+                0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false; // Hace la tabla no editable
@@ -486,7 +492,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
                     estadPrestamoValidacion = estado.toString();
                     idPrestamo = Integer.parseInt(valor.toString());
                     String prestamoInfo = valor.toString() + "-" + model.getValueAt(filaSeleccionada, 1).toString()
-                            + "-" + model.getValueAt(filaSeleccionada, 3);
+                            + " [" + model.getValueAt(filaSeleccionada, 3) + "]";
                     if (estadPrestamoValidacion == "Activo") {
 
                         btnRegistrarDevolucion.setVisible(true);
