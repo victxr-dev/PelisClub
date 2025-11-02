@@ -188,7 +188,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
 
         lblDuración.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblDuración.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblDuración.setText("Duración:");
+        lblDuración.setText("Duración (Min):");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;

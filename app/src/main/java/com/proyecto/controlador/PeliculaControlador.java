@@ -137,6 +137,10 @@ public class PeliculaControlador implements IController {
         if (ejemplaresRaw == null || ejemplaresRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("Los ejemplares excede del tamaño permitido");
         }
+        if (!HelperInt.tryParseInt(ejemplaresRaw)) {
+            throw new ValidacionDatosException(
+                    "La cantidad de ejemplares no debe superear el valor de: " + Integer.MAX_VALUE);
+        }
         ejemplares = Integer.parseInt(ejemplaresRaw);
 
         // 7. Crear el objeto modelo

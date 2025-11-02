@@ -1,5 +1,6 @@
 package com.proyecto.controlador;
 
+import com.google.protobuf.Internal.IntList;
 import com.proyecto.dao.IClienteDAO;
 import com.proyecto.excepciones.DataAccessException;
 import com.proyecto.excepciones.EntidadDuplicadaException;
@@ -219,9 +220,8 @@ public class ClienteControlador implements IController {
             if (idCliente == null || idCliente.trim().isEmpty()) {
                 throw new ValidacionDatosException("El campo de búsqueda de ID no puede estar vacío.");
             }
-            int id = Integer.parseInt(idCliente.trim());
-            Cliente cliente = dao.obtenerPorId(id);
-            vista.mostrarClientes(Collections.singletonList(cliente));
+            List<Cliente> clientes = dao.buscarSugerenciaPorNombre(idCliente);
+            vista.mostrarClientes(clientes);
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {
             vista.mostrarError(e.getMessage());
         } catch (DataAccessException e) {
