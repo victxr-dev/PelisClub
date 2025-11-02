@@ -11,6 +11,7 @@ import com.proyecto.modelo.Prestamo;
 import com.proyecto.modelo.PrestamoClientePelicula;
 import com.proyecto.util.DocumentListenerAdapter;
 import com.proyecto.util.LimitadorDeCaracteres;
+import com.proyecto.util.VistaUtils;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -642,14 +643,19 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         this.prestamoControlador.iniciar();
     }
 
+    /**
+     * Aplica configuraciones adicionales y validaciones a nivel de Vista
+     * a los componentes del formulario.
+     *
+     * Este método es llamado desde el constructor, justo después de
+     * `initComponents()`,
+     * para asignar filtros de entrada (DocumentFilter) a los campos de texto.
+     * Los límites (ej. 45, 100) están definidos para coincidir con la
+     * longitud de las columnas en la base de datos (ej. VARCHAR(45)).
+     */
     private void comfiguracionesAdicionales() {
-        this.limitarCararteres(jTextField1, 10);
-        this.limitarCararteres(txtBuscarPrestamo, 250);
-    }
-
-    private void limitarCararteres(JTextField txtTelefono, Integer limite) {
-        ((PlainDocument) txtTelefono.getDocument()).setDocumentFilter(new LimitadorDeCaracteres(limite));
-
+        VistaUtils.limitarCaracteres(jTextField1, 10);
+        VistaUtils.limitarCaracteres(txtBuscarPrestamo, 250);
     }
 
 }

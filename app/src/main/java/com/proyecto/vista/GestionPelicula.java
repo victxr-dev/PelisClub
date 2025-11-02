@@ -9,6 +9,7 @@ import com.proyecto.controlador.PeliculaControlador;
 import com.proyecto.modelo.Pelicula;
 import com.proyecto.util.DocumentListenerAdapter;
 import com.proyecto.util.LimitadorDeCaracteres;
+import com.proyecto.util.VistaUtils;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -605,20 +606,26 @@ public class GestionPelicula extends JPanel implements IPeliculaView, ITabPanel 
         this.peliculaControlador.iniciar();
     }
 
+    /**
+     * Aplica configuraciones adicionales y validaciones a nivel de Vista
+     * a los componentes del formulario.
+     *
+     * Este método es llamado desde el constructor, justo después de
+     * `initComponents()`,
+     * para asignar filtros de entrada (DocumentFilter) a los campos de texto.
+     * Los límites (ej. 45, 100) están definidos para coincidir con la
+     * longitud de las columnas en la base de datos (ej. VARCHAR(45)).
+     */
     private void comfiguracionesAdicionales() {
-        this.limitarCararteres(txtTituloPelicula, 300);
-        this.limitarCararteres(txtAñoPelicula, 4);
-        this.limitarCararteres(txtDuracionPelicula, 10);
-        this.limitarCararteres(txtClasificacionPelicula, 100);
-        this.limitarCararteres(txtActoresPelicula, 500);
-        this.limitarCararteres(txtDirectorPelicula, 300);
-        this.limitarCararteres(txtEjemplaresPelicula, 10);
-        this.limitarCararteres(txtBuscar4, 197);
-        this.limitarCararteres(txtCodigoPelicula, 10);
+        VistaUtils.limitarCaracteres(txtTituloPelicula, 300);
+        VistaUtils.limitarCaracteres(txtAñoPelicula, 4);
+        VistaUtils.limitarCaracteres(txtDuracionPelicula, 10);
+        VistaUtils.limitarCaracteres(txtClasificacionPelicula, 100);
+        VistaUtils.limitarCaracteres(txtActoresPelicula, 500);
+        VistaUtils.limitarCaracteres(txtDirectorPelicula, 300);
+        VistaUtils.limitarCaracteres(txtEjemplaresPelicula, 10);
+        VistaUtils.limitarCaracteres(txtBuscar4, 197);
+        VistaUtils.limitarCaracteres(txtCodigoPelicula, 10);
     }
 
-    private void limitarCararteres(JTextField txtTelefono, Integer limite) {
-        ((PlainDocument) txtTelefono.getDocument()).setDocumentFilter(new LimitadorDeCaracteres(limite));
-
-    }
 }

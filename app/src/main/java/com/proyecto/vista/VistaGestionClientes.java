@@ -10,6 +10,7 @@ import javax.swing.text.PlainDocument;
 import com.proyecto.controlador.ClienteControlador;
 import com.proyecto.modelo.Cliente;
 import com.proyecto.util.LimitadorDeCaracteres;
+import com.proyecto.util.VistaUtils;
 
 import javax.swing.*;
 import java.awt.*;
@@ -533,17 +534,22 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         this.controlador.iniciar();
     }
 
+    /**
+     * Aplica configuraciones adicionales y validaciones a nivel de Vista
+     * a los componentes del formulario.
+     *
+     * Este método es llamado desde el constructor, justo después de
+     * `initComponents()`,
+     * para asignar filtros de entrada (DocumentFilter) a los campos de texto.
+     * Los límites (ej. 45, 100) están definidos para coincidir con la
+     * longitud de las columnas en la base de datos (ej. VARCHAR(45)).
+     */
     private void comfiguracionesAdicionales() {
-        this.limitarCararteres(txtNombre, 250);
-        this.limitarCararteres(txtDireccion, 250);
-        this.limitarCararteres(txtTelefono, 45);
-        this.limitarCararteres(txtEmail, 100);
-        this.limitarCararteres(txtIdCliente, 10);
-    }
-
-    private void limitarCararteres(JTextField txtTelefono, Integer limite) {
-        ((PlainDocument) txtTelefono.getDocument()).setDocumentFilter(new LimitadorDeCaracteres(limite));
-
+        VistaUtils.limitarCaracteres(txtNombre, 250);
+        VistaUtils.limitarCaracteres(txtDireccion, 250);
+        VistaUtils.limitarCaracteres(txtTelefono, 45);
+        VistaUtils.limitarCaracteres(txtEmail, 100);
+        VistaUtils.limitarCaracteres(txtIdCliente, 10);
     }
 
 }
