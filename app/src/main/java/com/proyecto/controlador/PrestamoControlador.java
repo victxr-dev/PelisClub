@@ -10,6 +10,7 @@ import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
 
 import com.proyecto.modelo.PrestamoClientePelicula;
+import com.proyecto.util.HelperInt;
 import com.proyecto.vista.IPrestamoView;
 
 import javax.swing.*;
@@ -129,7 +130,7 @@ public class PrestamoControlador implements IController{
         if (idPrestamoRaw == null || idPrestamoRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El ID Prestamo no puede estar vacío.");
         }
-        if (Integer.MAX_VALUE < Long.parseLong(idPrestamoRaw)) {
+        if (!HelperInt.tryParseInt(idPrestamoRaw)) {
             throw new ValidacionDatosException("El numero maximo para ID Prestamo es de: " + Integer.MAX_VALUE);
         }
         idPrestamo = Integer.parseInt(idPrestamoRaw);
@@ -138,7 +139,7 @@ public class PrestamoControlador implements IController{
         if (idClienteRaw == null || idClienteRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El ID Cliente no puede estar vacío.");
         }
-        if (Integer.MAX_VALUE < Long.parseLong(idPrestamoRaw)) {
+        if (!HelperInt.tryParseInt(idPrestamoRaw)) {
             throw new ValidacionDatosException("El numero maximo para ID Prestamo es de: " + Integer.MAX_VALUE);
         }
         idCliente = Integer.parseInt(idClienteRaw);
@@ -147,7 +148,7 @@ public class PrestamoControlador implements IController{
         if (codigoPeliculaRaw == null || codigoPeliculaRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El Codigo Pelicula no puede estar vacío.");
         }
-        if (Integer.MAX_VALUE < Long.parseLong(codigoPeliculaRaw)) {
+        if (!HelperInt.tryParseInt(codigoPeliculaRaw)) {
             throw new ValidacionDatosException("El numero maximo para Codigo Pelicula es de: " + Integer.MAX_VALUE);
         }
         codigoPelicula = Integer.parseInt(codigoPeliculaRaw);

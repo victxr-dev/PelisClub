@@ -7,6 +7,7 @@ import com.proyecto.excepciones.EntidadNoEncontradaException;
 import com.proyecto.excepciones.ValidacionDatosException;
 import com.proyecto.modelo.Cliente;
 import com.proyecto.util.HelpeLength;
+import com.proyecto.util.HelperInt;
 import com.proyecto.vista.IClienteView;
 
 import java.awt.Component;
@@ -143,7 +144,7 @@ public class ClienteControlador implements IController {
         if (id == null || id.trim().isEmpty()) {
             throw new ValidacionDatosException("El ID del cliente no puede estar vacío.");
         }
-        if (Integer.MAX_VALUE < Long.parseLong(id)) {
+        if (!HelperInt.tryParseInt(id)) {
             throw new ValidacionDatosException("El numero maximo para ID es de: " + Integer.MAX_VALUE);
         }
 

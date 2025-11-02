@@ -7,6 +7,7 @@ import com.proyecto.excepciones.*;
 import com.proyecto.modelo.Pelicula;
 
 import com.proyecto.util.HelpeLength;
+import com.proyecto.util.HelperInt;
 import com.proyecto.vista.IPeliculaView;
 
 import java.util.List;
@@ -77,7 +78,7 @@ public class PeliculaControlador implements IController {
         if (codigoPeliculaRaw == null || codigoPeliculaRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El Codigo Pelicula no puede estar vacío.");
         }
-        if (Integer.MAX_VALUE < Long.parseLong(codigoPeliculaRaw)) {
+        if (!HelperInt.tryParseInt(codigoPeliculaRaw)) {
             throw new ValidacionDatosException("El numero maximo para Codigo Pelicula es de: " + Integer.MAX_VALUE);
         }
         codigoPelicula = Integer.parseInt(codigoPeliculaRaw);
