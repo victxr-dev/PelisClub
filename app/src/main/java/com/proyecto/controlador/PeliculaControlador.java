@@ -143,6 +143,11 @@ public class PeliculaControlador implements IController {
         }
         ejemplares = Integer.parseInt(ejemplaresRaw);
 
+        if (ejemplares < 0) {
+            throw new ValidacionDatosException(
+                    "La cantidad de ejemplares no debe ser menor a cero");
+        }
+
         // 7. Crear el objeto modelo
         Pelicula p = new Pelicula(codigoPelicula, titulo, anio, duracion, clasificacion, actores, director, ejemplares);
         if (esActualizacion) {

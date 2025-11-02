@@ -439,6 +439,18 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
 
     }
 
+    @Override
+    public void deshabiligarDevolucion() {
+        this.lblPrestamoActivo.setText("");
+        btnRegistrarDevolucion.setVisible(false);
+    }
+
+    @Override
+    public void habiligarDevolucion(String prestamoInfo) {
+        btnRegistrarDevolucion.setVisible(true);
+        this.lblPrestamoActivo.setText(prestamoInfo);
+    }
+
     public void initListeners() {
         configurarCombodEditableCliente();
         configurarCombodEditablePelicula();
@@ -494,13 +506,9 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
                     String prestamoInfo = valor.toString() + "-" + model.getValueAt(filaSeleccionada, 1).toString()
                             + " [" + model.getValueAt(filaSeleccionada, 3) + "]";
                     if (estadPrestamoValidacion == "Activo") {
-
-                        btnRegistrarDevolucion.setVisible(true);
-
-                        this.lblPrestamoActivo.setText(prestamoInfo);
+                        this.habiligarDevolucion(prestamoInfo);
                     } else {
-                        this.lblPrestamoActivo.setText("");
-                        btnRegistrarDevolucion.setVisible(false);
+                        this.deshabiligarDevolucion();
 
                     }
                 }

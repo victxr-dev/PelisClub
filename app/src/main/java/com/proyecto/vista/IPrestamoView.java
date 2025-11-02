@@ -96,4 +96,8 @@ public interface IPrestamoView{
          * @return El estado del préstamo (por ejemplo, "A" para activo).
          */
         String getEstadoPrestamo();
+
+        void deshabiligarDevolucion();
+
+        void habiligarDevolucion(String prestamoInfo);
     }

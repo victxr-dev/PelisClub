@@ -165,6 +165,11 @@ public class PrestamoControlador implements IController {
             throw new ValidacionDatosException("El cliente debe estar activo");
         }
 
+        var pelicula = this.peliculaDao.obtenerPorId(codigoPelicula);
+        if (pelicula.getEjemplares() <= 0) {
+            throw new StockInsuficienteException("No hay suficientes ejemplares para realizar el préstamo");
+        }
+
         // 5.Validar fecha de Prestamo
 
         fechaPestamo = LocalDateTime.now();
@@ -207,6 +212,7 @@ public class PrestamoControlador implements IController {
             view.mostrarExito("¡Prestamo devuelto exitosamente!");
             view.limpiarFormulario();
             cargarEntidades();
+            view.deshabiligarDevolucion();
         } catch (DataAccessException e) {
             e.printStackTrace();
             view.mostrarError("Error al devolver Prestamo: " + e.getMessage());
