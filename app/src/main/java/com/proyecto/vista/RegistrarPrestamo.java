@@ -516,6 +516,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
             cmbPelicula.setModel(new DefaultComboBoxModel<>());
             cmbPelicula.getEditor().setItem("");
             jTextField1.setText("");
+            txtEjemplares.setText("");
         });
     }
 
