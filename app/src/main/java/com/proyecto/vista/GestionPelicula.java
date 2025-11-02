@@ -489,6 +489,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
             txtEjemplaresPelicula.setText("");
             txtBuscarColeccion4.setText("");
             txtCodigoPelicula.setEnabled(true);// Habilitar Código de Pelicula por si estaba deshabilitado (modo edición)
+            txtBuscar4.setText("");
         });
     }
 

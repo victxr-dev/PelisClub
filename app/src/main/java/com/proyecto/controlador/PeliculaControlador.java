@@ -107,12 +107,16 @@ public class PeliculaControlador implements IController {
         }
         duracion = Integer.parseInt(duracionRaw);
 
+        if (duracion <= 0) {
+            throw new ValidacionDatosException("La dureacion debe ser mayor a cero");
+        }
+
         // 6.Validar clasificacion
         if (clasificacion == null || clasificacion.trim().isEmpty()) {
             throw new ValidacionDatosException("La clasificacion no puede estar vacia");
         }
         if (clasificacion.length() > HelpeLength.MOVIE_CLASIFICATION) {
-            throw new ValidacionDatosException("La duracion excede del tamaño permitido");
+            throw new ValidacionDatosException("La clasificación excede del tamaño permitido");
         }
 
         if (actores == null || actores.trim().isEmpty()) {

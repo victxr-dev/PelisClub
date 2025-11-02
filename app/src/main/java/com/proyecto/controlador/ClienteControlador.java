@@ -67,7 +67,7 @@ public class ClienteControlador implements IController {
         try {
             Cliente nuevaEntidad = obtenerYValidarDatosDeLaVista(false);
             dao.crear(nuevaEntidad);
-            vista.mostrarExito("Contacto agregado exitosamente.");
+            vista.mostrarExito("Cliente agregado exitosamente.");
             vista.limpiarFormulario();
             cargarEntidades(); // Recargar la tabla
         } catch (ValidacionDatosException | EntidadDuplicadaException | DataAccessException e) {
@@ -81,7 +81,7 @@ public class ClienteControlador implements IController {
             // 1. Obtener ID seleccionado
             int id = vista.obtenerIdClienteSeleccionado();
             if (id == -1) {
-                vista.mostrarError("Por favor, seleccione un contacto de la tabla para actualizar.");
+                vista.mostrarError("Por favor, seleccione un cliente de la tabla para actualizar.");
                 return;
             }
 
@@ -92,7 +92,7 @@ public class ClienteControlador implements IController {
             dao.actualizar(clienteEditado);
 
             // 5. Mostrar éxito y refrescar
-            vista.mostrarExito("¡Contacto actualizado exitosamente!");
+            vista.mostrarExito("¡Cliente actualizado exitosamente!");
             vista.limpiarFormulario();
             cargarEntidades();
 
@@ -107,7 +107,7 @@ public class ClienteControlador implements IController {
             // 1. Obtener ID seleccionado
             int id = vista.obtenerIdClienteSeleccionado();
             if (id == -1) {
-                vista.mostrarError("Por favor, seleccione un contacto de la tabla para eliminar.");
+                vista.mostrarError("Por favor, seleccione un cliente de la tabla para eliminar.");
                 return;
             }
 
@@ -115,12 +115,12 @@ public class ClienteControlador implements IController {
             dao.eliminar(id);
 
             // 4. Mostrar éxito y refrescar
-            vista.mostrarExito("¡Contacto eliminado!");
+            vista.mostrarExito("!Cliente eliminado!");
             vista.limpiarFormulario();
             cargarEntidades();
 
         } catch (DataAccessException e) {
-            vista.mostrarError("Error al eliminar el contacto: " + e.getMessage());
+            vista.mostrarError("Error al eliminar el cliente: " + e.getMessage());
         }
     }
 
