@@ -14,7 +14,7 @@ import java.util.List;
  */
 public interface IPrestamoDAO extends IDAO<Prestamo, Integer> {
     // Por ahora no necesitamos métodos adicionales a los del CRUD genérico.
-    void devolucionEjemplar(int codigoPrestamo);
+    void devolucionEjemplar(int codigoPrestamo, int codigoPelicula);
     List<PrestamoClientePelicula> obtenerPrestamoClientePelicula();
     List<PrestamoClientePelicula> buscarPorCliente(String nombre);
 }

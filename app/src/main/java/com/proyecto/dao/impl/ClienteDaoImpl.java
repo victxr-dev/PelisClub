@@ -273,7 +273,7 @@ public class ClienteDaoImpl implements IClienteDAO {
             conn = getConexion();
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1,"%" + nombre + "%");
-            try(ResultSet rs = pstmt.executeQuery();){
+            try(ResultSet rs = pstmt.executeQuery()){
                 while(rs.next()){
                     clientes.add(mapResultSetToCliente(rs));
                 }

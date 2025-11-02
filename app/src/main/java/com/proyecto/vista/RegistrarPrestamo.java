@@ -362,8 +362,6 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     private String codigoPeliculaCadena;
     private int idPrestamo;
     private String idPrestamoCadena;
-    private boolean bandClienteSelecccionado;
-    private boolean bandPeliculaSeleccionado;
     private String estadPrestamoValidacion;
 
     private void configurarCombodEditableCliente() {
@@ -438,33 +436,15 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
             }
         });
         cmbCliente.addActionListener(e -> {
-            bandClienteSelecccionado = true;
             Object seleccionado = cmbCliente.getSelectedItem();
             if(seleccionado instanceof Cliente cliente){
                 idClienteCadena = String.valueOf(cliente.getIdCliente());
             }
-            if(bandClienteSelecccionado && bandPeliculaSeleccionado){
-                String result = this.idClienteCadena + this.codigoPeliculaCadena;
-                jTextField1.setText(result);
-                if(result != null){
-                    idPrestamo = Integer.parseInt(result);
-                    idPrestamoCadena = result;
-                }
-            }
         });
         cmbPelicula.addActionListener(e -> {
-            bandPeliculaSeleccionado  = true;
             Object seleccionado = cmbPelicula.getSelectedItem();
             if(seleccionado instanceof Pelicula pelicula){
                 codigoPeliculaCadena = String.valueOf(pelicula.getCodigoPelicula());
-            }
-            if(bandClienteSelecccionado && bandPeliculaSeleccionado){
-                String result = this.idClienteCadena + this.codigoPeliculaCadena;
-                jTextField1.setText(result);
-                if(result != null){
-                    idPrestamo = Integer.parseInt(result);
-                    idPrestamoCadena = result;
-                }
             }
         });
 
@@ -486,6 +466,10 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
                 if (filaSeleccionada != -1) {
                     Object valor = model.getValueAt(filaSeleccionada, 0);
                     Object estado = model.getValueAt(filaSeleccionada,6);
+                    Object codigPeliculaRaw = model.getValueAt(filaSeleccionada,2);
+                    codigoPeliculaCadena = codigPeliculaRaw.toString();
+                    System.out.println("PROBANDO");
+                    System.out.println(codigPeliculaRaw.toString());
                     estadPrestamoValidacion = estado.toString();
                     idPrestamo = Integer.parseInt(valor.toString());
                 }
@@ -593,7 +577,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
 
     @Override
     public String getIdPrestamo() {
-        return this.idPrestamoCadena;
+        return jTextField1.getText();
     }
 
     @Override

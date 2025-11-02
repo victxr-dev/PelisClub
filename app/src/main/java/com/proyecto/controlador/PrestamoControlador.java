@@ -13,15 +13,10 @@ import com.proyecto.modelo.PrestamoClientePelicula;
 import com.proyecto.vista.IPrestamoView;
 
 import javax.swing.*;
-import javax.swing.plaf.basic.BasicComboBoxEditor;
 import javax.swing.text.JTextComponent;
-import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.lang.ref.Cleaner;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class PrestamoControlador implements IController{
@@ -189,13 +184,16 @@ public class PrestamoControlador implements IController{
         try {
             // 1. Obtener ID seleccionado
             int idPrestamo = view.obtenerIdPrestamoSeleccionado();
+            int codigoPelicula = Integer.parseInt(view.getCodigoPelicula());
             System.out.println("PROBANDO LA DEVOLUCION");
-            System.out.println(String.valueOf(idPrestamo));
+            System.out.println(view.getCodigoPelicula());
             if (idPrestamo == -1) {
                 view.mostrarError("Por favor, seleccione una Prestamo de la tabla para devolver.");
             }
             // 2. Enviar al DAO
-            prestamoDAO.devolucionEjemplar(idPrestamo);
+            System.out.println("PROBANDO en controlador");
+            System.out.println(codigoPelicula);
+            prestamoDAO.devolucionEjemplar(idPrestamo, codigoPelicula);
 
             // 4. Mostrar éxito y refrescar
             view.mostrarExito("¡Prestamo devuelto exitosamente!");
@@ -213,12 +211,13 @@ public class PrestamoControlador implements IController{
         try {
             // 1. Obtener ID seleccionado
             int idPrestamo = view.obtenerIdPrestamoSeleccionado();
+            int codigoPelicula = Integer.parseInt(view.getCodigoPelicula());
             System.out.println("CODIGO Prestamo PARA ELIMINAR " + idPrestamo);
             if (idPrestamo == -1) {
                 view.mostrarError("Por favor, seleccione una Prestamo de la tabla para eliminar.");
             }
             // 2. Enviar al DAO
-            prestamoDAO.devolucionEjemplar(idPrestamo);
+            prestamoDAO.devolucionEjemplar(idPrestamo,codigoPelicula);
 
             // 4. Mostrar éxito y refrescar
             view.mostrarExito("¡Prestamo eliminada!");

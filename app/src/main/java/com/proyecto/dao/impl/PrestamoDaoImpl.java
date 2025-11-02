@@ -30,12 +30,23 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
             "END AS estadoAgotado " +
             "FROM Peliculas peli LEFT JOIN Prestamos prest ON prest.codigoPelicula = peli.codigoPelicula AND prest.estadoPrestamo = 'A' WHERE peli.codigoPelicula = ?";
 
-    private static final String SQL_UPDATE_DEVOLUCION = "UPDATE Prestamos SET fechaDevolucion = ?,estadoPrestamo = ? WHERE idPrestamo = ?";
+    //private static final String SQL_UPDATE_DEVOLUCION = "UPDATE Prestamos SET fechaDevolucion = ?,estadoPrestamo = ? WHERE idPrestamo = ?";
+    private static final String SQL_UPDATE_DEVOLUCION = "UPDATE Prestamos p " +
+            "JOIN Peliculas pel ON p.codigoPelicula = pel.codigoPelicula " +
+            "SET p.fechaDevolucion = ?, " +
+            "    p.estadoPrestamo = ?, " +
+            "    pel.ejemplares = pel.ejemplares + 1 " +
+            "WHERE p.idPrestamo = ? " +
+            "AND pel.codigoPelicula = ?";
     private static final String SQL_CHECK_EXISTS_CLIENTE_PELICULA_PRESTAMO = "SELECT 1 FROM Prestamos WHERE idCliente = ? AND codigoPelicula = ?  AND fechaDevolucion IS NULL";
     private static final String SQL_SELECT_CLIENT_MOVIE_LOANS_JOIN = "SELECT p.idPrestamo,c.nombre as cliente,m.codigoPelicula,m.titulo as titulo,p.fechaPrestamo,p.fechaDevolucion,p.estadoPrestamo FROM Prestamos p" +
             " INNER JOIN Clientes c ON p.idCliente = c.idCliente INNER JOIN Peliculas m ON p.codigoPelicula = m.codigoPelicula";
     private static final String SQL_SELECT_BY_CLIENT_JOIN = "SELECT p.idPrestamo,c.nombre as cliente,m.codigoPelicula,m.titulo as titulo,p.fechaPrestamo,p.fechaDevolucion,p.estadoPrestamo FROM Prestamos p" +
             " INNER JOIN Clientes c ON p.idCliente = c.idCliente INNER JOIN Peliculas m ON p.codigoPelicula = m.codigoPelicula WHERE c.nombre LIKE ?";
+
+    private static final String SQL_DISCOUNT_EJEMPLARES = "UPDATE Peliculas SET ejemplares = ejemplares-1  WHERE codigoPelicula = ?";
+
+
 
     private Prestamo mapResultSetToPrestamo(ResultSet rs) throws SQLException {
         int idPrestamo = rs.getInt("idPrestamo");
@@ -77,6 +88,24 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
 
     }
 
+    public boolean descontarEjemplares(int codigoPelicula) throws DataAccessException {
+        String sql = SQL_DISCOUNT_EJEMPLARES;
+        boolean actualizado = false;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        try {
+                conn = getConexion();
+                PreparedStatement ps = conn.prepareStatement(sql);
+
+                ps.setInt(1, codigoPelicula);
+                int filasAfectadas = ps.executeUpdate();
+                return actualizado = filasAfectadas > 0;
+
+        } catch (SQLException e) {
+           throw new DataAccessException("Error al descontar ejemplar en base de datos");
+        }
+    }
+
     @Override
     public void crear(Prestamo prestamo) throws EntidadDuplicadaException, StockInsuficienteException, DataAccessException, ValidacionDatosException {
         String sql = SQL_INSERT;
@@ -104,7 +133,7 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
             if(prestamo.getFechaDevolucion() != null) pstmt.setTimestamp(5,Timestamp.valueOf(prestamo.getFechaDevolucion()));
             else pstmt.setNull(5,java.sql.Types.TIMESTAMP);
             pstmt.setString(6,prestamo.getEstadoPrestamo());
-            pstmt.executeUpdate();
+            if (descontarEjemplares(prestamo.getCodigoPelicula())) pstmt.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
             throw new DataAccessException("Error al crear un prestamo");
@@ -116,17 +145,24 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
 
 
 
+
+
     @Override
     public Prestamo obtenerPorId(Integer id) throws EntidadNoEncontradaException,DataAccessException {
         String sql = SQL_SELECT_BY_ID;
+        Connection conn = null;
+        PreparedStatement pstmt = null;
         try{
-            Connection conn = getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+            conn = getConexion();
+            pstmt = conn.prepareStatement(sql);
             try(ResultSet rs = pstmt.executeQuery()){
                 return mapResultSetToPrestamo(rs);
             }
         } catch (SQLException e) {
             throw new DataAccessException("Error al buscar prestamo por ID",e);
+        }
+        finally {
+            ConexionDB.close(conn,pstmt);
         }
     }
 
@@ -266,30 +302,38 @@ public class PrestamoDaoImpl implements IPrestamoDAO {
     }
 
     @Override
-    public void devolucionEjemplar(int idPrestamo) throws DataAccessException{
-        Connection conn = null;
-        PreparedStatement pstmt = null;
+    public void devolucionEjemplar(int idPrestamo, int codigoPelicula) throws DataAccessException {
+        System.out.println("PRESTAMO IMPLEMENTACION");
+        System.out.println("Código película: " + codigoPelicula);
 
-        if(!existePrestamoPorId(idPrestamo)){
-            throw new DataAccessException("No existe el prestamo con ID "  + idPrestamo);
+        if (!existePrestamoPorId(idPrestamo)) {
+            throw new DataAccessException("No existe el préstamo con ID " + idPrestamo);
         }
+
         String sql = SQL_UPDATE_DEVOLUCION;
-        try{
-            conn = getConexion();
-            pstmt = conn.prepareStatement(sql);
+
+        try (Connection conn = getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
             LocalDateTime fechaActual = LocalDateTime.now();
-            pstmt.setTimestamp(1,Timestamp.valueOf(fechaActual));
             char estadoPrestamo = 'I';
-            pstmt.setString(2,String.valueOf(estadoPrestamo));
-            pstmt.setInt(3,idPrestamo);
-            pstmt.executeUpdate();
+
+            pstmt.setTimestamp(1, Timestamp.valueOf(fechaActual));
+            pstmt.setString(2, String.valueOf(estadoPrestamo));
+            pstmt.setInt(3, idPrestamo);
+            pstmt.setInt(4, codigoPelicula);
+
+            int filasAfectadas = pstmt.executeUpdate();
+
+            if (filasAfectadas == 0) {
+                throw new DataAccessException("No se actualizó ningún registro. Verifica los IDs.");
+            }
+
         } catch (SQLException e) {
-            throw new DataAccessException("Error al devolver un ejemplar",e);
-        }
-        finally {
-            ConexionDB.close(conn,pstmt);
+            throw new DataAccessException("Error al devolver un ejemplar", e);
         }
     }
+
 
     @Override
     public List<PrestamoClientePelicula> obtenerPrestamoClientePelicula() {

@@ -215,7 +215,6 @@ public class ClienteControlador implements IController {
             }
             int id = Integer.parseInt(idCliente.trim());
             Cliente cliente = dao.obtenerPorId(id);
-            // Muestra solo ese cliente en la tabla
             vista.mostrarClientes(Collections.singletonList(cliente));
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {
             vista.mostrarError(e.getMessage());
