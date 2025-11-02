@@ -25,7 +25,8 @@ public class ClienteControlador implements IController {
 
     private final IClienteDAO dao;
     private final IClienteView vista;
-    private final String REGEX = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$";
+    private final String REGEX_EMAIL = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$";
+    private final String REGEX_PHONE = "^\\+?[0-9]{1,3}?[-.\\s]?\\(?[0-9]{1,4}?\\)?[-.\\s]?[0-9]{1,4}[-.\\s]?[0-9]{1,9}$";
 
     /**
      * Constructor para Inyección de Dependencias.
@@ -180,7 +181,7 @@ public class ClienteControlador implements IController {
             throw new ValidacionDatosException("El email no puede quedar vacio");
         }
 
-        if (!email.matches(REGEX)) {
+        if (!email.matches(REGEX_EMAIL)) {
             throw new ValidacionDatosException("El formato del email no es valido");
         }
 
@@ -188,10 +189,14 @@ public class ClienteControlador implements IController {
             throw new ValidacionDatosException("El email excede del tamaño permitido");
         }
 
+        if (!telefono.matches(REGEX_PHONE)) {
+            throw new ValidacionDatosException("El formato del teléfono no es válido");
+        }
+
         // 7.validar estado
         // Convertir datos
         String estadoBD = "";
-        if (estadoTexto == null || estadoTexto.trim().isEmpty()) {
+        if (estadoTexto != null && !estadoTexto.trim().isEmpty()) {
             estadoBD = estadoTexto.equals("Activo") ? "A" : "I";
         }
 
