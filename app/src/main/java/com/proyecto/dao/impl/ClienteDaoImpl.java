@@ -27,7 +27,7 @@ import java.util.List;
 public class ClienteDaoImpl implements IClienteDAO {
 
     // Consultas SQL predefinidas para evitar SQL Injection
-    private static final String SQL_SELECT = "SELECT idCliente, nombre, direccion, telefono, email, estado FROM Clientes";
+    private static final String SQL_SELECT = "SELECT idCliente, nombre, direccion, telefono, email, estado FROM Clientes order by idCliente desc";
     private static final String SQL_SELECT_BY_ID = SQL_SELECT + " WHERE idCliente = ?";
     private static final String SQL_INSERT = "INSERT INTO Clientes (idCliente,nombre, direccion, telefono, email, estado) VALUES (?, ?, ?, ?, ?, ?)";
     private static final String SQL_UPDATE = "UPDATE Clientes SET nombre = ?, direccion = ?, telefono = ?, email = ?, estado = ? WHERE idCliente = ?";

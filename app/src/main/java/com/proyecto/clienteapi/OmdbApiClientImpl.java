@@ -91,6 +91,7 @@ public class OmdbApiClientImpl implements IOmdbApiClient {
         if (!json.getBoolean("Response")) {
             // OMDb devuelve {"Response":"False","Error":"Movie not found!"}
             String error = json.optString("Error", "Error desconocido de OMDb.");
+            error = error.replace("Movie not found!", "Película no encontrada!");
             throw new ValidacionDatosException(error);
         }
 

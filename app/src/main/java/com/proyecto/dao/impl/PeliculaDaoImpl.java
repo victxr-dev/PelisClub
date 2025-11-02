@@ -15,7 +15,7 @@ import java.util.List;
 
 public class PeliculaDaoImpl implements IPeliculaDAO {
 
-    private static final String SQL_SELECT = "SELECT codigoPelicula, titulo, anio, duracion, clasificacion,actores,director,ejemplares FROM Peliculas";
+    private static final String SQL_SELECT = "SELECT codigoPelicula, titulo, anio, duracion, clasificacion,actores,director,ejemplares FROM Peliculas order by codigoPelicula desc";
     private static final String SQL_SELECT_BY_CODE_PELICULA = SQL_SELECT + " WHERE codigoPelicula = ?";
     private static final String SQL_INSERT = "INSERT INTO Peliculas (codigoPelicula,titulo,anio, duracion, clasificacion,actores,director,ejemplares) VALUES (?,?, ?, ?, ?, ?,?,?)";
     private static final String SQL_UPDATE = "UPDATE Peliculas SET titulo = ?, anio = ?, duracion = ?, clasificacion = ?, actores = ?,director = ?,ejemplares = ? WHERE codigoPelicula = ?";
