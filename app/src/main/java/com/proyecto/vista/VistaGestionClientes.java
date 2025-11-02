@@ -61,6 +61,7 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         panelBusqueda = new javax.swing.JPanel();
         buscarPorIdONombre = new javax.swing.JLabel();
         txtBuscar = new javax.swing.JTextField();
+        panelBotonesBusqueda = new javax.swing.JPanel();
         btnBuscar = new javax.swing.JButton();
         btnListarTodos = new javax.swing.JButton();
         scrollPane = new javax.swing.JScrollPane();
@@ -188,7 +189,7 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
 
         panelBotonesForm.setMinimumSize(new java.awt.Dimension(500, 100));
         panelBotonesForm.setPreferredSize(new java.awt.Dimension(722, 43));
-        panelBotonesForm.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 15));
+        panelBotonesForm.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
         btnGuardar.setBackground(new java.awt.Color(51, 153, 255));
         btnGuardar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -196,9 +197,10 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/save_20X20.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setBorder(null);
-        btnGuardar.setMaximumSize(new java.awt.Dimension(72, 20));
-        btnGuardar.setMinimumSize(new java.awt.Dimension(72, 20));
-        btnGuardar.setPreferredSize(new java.awt.Dimension(136, 30));
+        btnGuardar.setMargin(new java.awt.Insets(10, 14, 10, 14));
+        btnGuardar.setMaximumSize(new java.awt.Dimension(94, 19));
+        btnGuardar.setMinimumSize(new java.awt.Dimension(162, 38));
+        btnGuardar.setPreferredSize(new java.awt.Dimension(200, 38));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
@@ -214,7 +216,7 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         btnLimpiar.setBorder(null);
         btnLimpiar.setMaximumSize(new java.awt.Dimension(83, 20));
         btnLimpiar.setMinimumSize(new java.awt.Dimension(83, 20));
-        btnLimpiar.setPreferredSize(new java.awt.Dimension(136, 30));
+        btnLimpiar.setPreferredSize(new java.awt.Dimension(200, 38));
         panelBotonesForm.add(btnLimpiar);
 
         btnEliminar.setBackground(new java.awt.Color(255, 51, 51));
@@ -225,7 +227,7 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         btnEliminar.setBorder(null);
         btnEliminar.setMaximumSize(new java.awt.Dimension(83, 20));
         btnEliminar.setMinimumSize(new java.awt.Dimension(83, 20));
-        btnEliminar.setPreferredSize(new java.awt.Dimension(136, 30));
+        btnEliminar.setPreferredSize(new java.awt.Dimension(200, 38));
         panelBotonesForm.add(btnEliminar);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -248,31 +250,51 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         panelTabla.setBorder(javax.swing.BorderFactory.createTitledBorder("Clientes Registrados"));
         panelTabla.setLayout(new java.awt.BorderLayout(5, 5));
 
-        panelBusqueda.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        panelBusqueda.setLayout(new java.awt.GridBagLayout());
 
-        buscarPorIdONombre.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        buscarPorIdONombre.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         buscarPorIdONombre.setText("Buscar por ID o Nombre:");
         buscarPorIdONombre.setPreferredSize(new java.awt.Dimension(210, 38));
-        panelBusqueda.add(buscarPorIdONombre);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        panelBusqueda.add(buscarPorIdONombre, gridBagConstraints);
 
         txtBuscar.setColumns(25);
+        txtBuscar.setMaximumSize(new java.awt.Dimension(150, 23));
         txtBuscar.setPreferredSize(new java.awt.Dimension(31, 38));
-        panelBusqueda.add(txtBuscar);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        panelBusqueda.add(txtBuscar, gridBagConstraints);
+
+        panelBotonesBusqueda.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         btnBuscar.setBackground(new java.awt.Color(0, 153, 255));
-        btnBuscar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnBuscar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscar.setText("Buscar");
         btnBuscar.setPreferredSize(new java.awt.Dimension(105, 38));
-        panelBusqueda.add(btnBuscar);
+        panelBotonesBusqueda.add(btnBuscar);
 
         btnListarTodos.setBackground(new java.awt.Color(0, 204, 0));
         btnListarTodos.setForeground(new java.awt.Color(255, 255, 255));
         btnListarTodos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/list_20x20.png"))); // NOI18N
         btnListarTodos.setText("Listar Todos");
         btnListarTodos.setPreferredSize(new java.awt.Dimension(118, 38));
-        panelBusqueda.add(btnListarTodos);
+        panelBotonesBusqueda.add(btnListarTodos);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        panelBusqueda.add(panelBotonesBusqueda, gridBagConstraints);
 
         panelTabla.add(panelBusqueda, java.awt.BorderLayout.NORTH);
 
@@ -317,6 +339,7 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
     private javax.swing.JLabel dirección;
     private javax.swing.JLabel idCliente;
     private javax.swing.JLabel nombreCompleto;
+    private javax.swing.JPanel panelBotonesBusqueda;
     private javax.swing.JPanel panelBotonesForm;
     private javax.swing.JPanel panelBusqueda;
     private javax.swing.JPanel panelFormulario;
