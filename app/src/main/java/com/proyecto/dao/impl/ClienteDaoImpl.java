@@ -27,7 +27,8 @@ import java.util.List;
 public class ClienteDaoImpl implements IClienteDAO {
 
     // Consultas SQL predefinidas para evitar SQL Injection
-    private static final String SQL_SELECT = "SELECT idCliente, nombre, direccion, telefono, email, estado FROM Clientes order by idCliente desc";
+    private static final String SQL_SELECT = "SELECT idCliente, nombre, direccion, telefono, email, estado FROM Clientes ";
+    private static final String SQL_SELECT_ORDERED = SQL_SELECT + " order by idCliente desc";
     private static final String SQL_SELECT_BY_ID = SQL_SELECT + " WHERE idCliente = ?";
     private static final String SQL_INSERT = "INSERT INTO Clientes (idCliente,nombre, direccion, telefono, email, estado) VALUES (?, ?, ?, ?, ?, ?)";
     private static final String SQL_UPDATE = "UPDATE Clientes SET nombre = ?, direccion = ?, telefono = ?, email = ?, estado = ? WHERE idCliente = ?";
@@ -198,7 +199,7 @@ public class ClienteDaoImpl implements IClienteDAO {
     @Override
     public List<Cliente> obtenerTodos() throws DataAccessException {
         List<Cliente> clientes = new ArrayList<>();
-        String sql = SQL_SELECT;
+        String sql = SQL_SELECT_ORDERED;
         Connection conn = getConexion();
         try (
                 Statement stmt = conn.createStatement();
