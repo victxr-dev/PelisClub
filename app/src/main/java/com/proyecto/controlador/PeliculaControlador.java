@@ -97,9 +97,14 @@ public class PeliculaControlador implements IController {
             throw new ValidacionDatosException("El anio no puede estar vacio");
         }
         if (anioRaw.length() != 4) {
-            throw new ValidacionDatosException("El anio debe ser completo");
+            throw new ValidacionDatosException("El año debe ser completo");
         }
         anio = Integer.parseInt(anioRaw);
+
+        if (anio < 1888) {
+            throw new ValidacionDatosException(
+                    "Ingrese un año válido, La escena del jardín de Roundhay (Roundhay Garden Scene), es la pimera pelicula registrada y data de 1888 ");
+        }
 
         // 5.Validar duracion
         if (duracionRaw == null || duracionRaw.trim().isEmpty()) {
@@ -135,7 +140,7 @@ public class PeliculaControlador implements IController {
         // 8.Validar ejemplares
 
         if (ejemplaresRaw == null || ejemplaresRaw.trim().isEmpty()) {
-            throw new ValidacionDatosException("Los ejemplares excede del tamaño permitido");
+            throw new ValidacionDatosException("Debe ingresar la antidad de ejemplares");
         }
         if (!HelperInt.tryParseInt(ejemplaresRaw)) {
             throw new ValidacionDatosException(
