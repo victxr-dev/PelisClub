@@ -20,7 +20,7 @@ import java.util.List;
  *
  * @author dracornino
  */
-public class GestionPelicula extends JPanel implements IPeliculaView {
+public class GestionPelicula extends JPanel implements IPeliculaView, ITabPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar4;
@@ -87,7 +87,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
      */
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
@@ -285,7 +286,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         btnGuardar4.setBackground(new java.awt.Color(51, 153, 255));
         btnGuardar4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnGuardar4.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/save_20X20.png"))); // NOI18N
+        btnGuardar4.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/save_20X20.png"))); // NOI18N
         btnGuardar4.setText("GUARDAR");
         btnGuardar4.setBorder(null);
         btnGuardar4.setMargin(new java.awt.Insets(2, 6, 2, 6));
@@ -295,7 +297,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         btnEliminar4.setBackground(new java.awt.Color(255, 51, 51));
         btnEliminar4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEliminar4.setForeground(new java.awt.Color(255, 255, 255));
-        btnEliminar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/delete_20x20.png"))); // NOI18N
+        btnEliminar4.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/delete_20x20.png"))); // NOI18N
         btnEliminar4.setText("ELIMINAR");
         btnEliminar4.setBorder(null);
         btnEliminar4.setPreferredSize(new java.awt.Dimension(200, 38));
@@ -304,7 +307,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         btnLimpiar4.setBackground(new java.awt.Color(255, 51, 255));
         btnLimpiar4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnLimpiar4.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
+        btnLimpiar4.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/clean_20X20.png"))); // NOI18N
         btnLimpiar4.setText("LIMPIAR");
         btnLimpiar4.setBorder(null);
         btnLimpiar4.setMargin(new java.awt.Insets(2, 6, 2, 6));
@@ -336,7 +340,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         btnBuscar4.setBackground(new java.awt.Color(0, 153, 255));
         btnBuscar4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBuscar4.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
+        btnBuscar4.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscar4.setText("BUSCAR");
         btnBuscar4.setMargin(new java.awt.Insets(10, 14, 10, 14));
         btnBuscar4.setPreferredSize(new java.awt.Dimension(259, 47));
@@ -373,7 +378,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         btnBuscarColeccion4.setBackground(new java.awt.Color(0, 153, 255));
         btnBuscarColeccion4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBuscarColeccion4.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscarColeccion4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
+        btnBuscarColeccion4.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/com/proyecto/vista/resources/icons/search_20x20.png"))); // NOI18N
         btnBuscarColeccion4.setText("BUSCAR EN COLECCIÓN");
         btnBuscarColeccion4.setMargin(new java.awt.Insets(10, 14, 10, 14));
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -386,16 +392,15 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         panelCentro.add(panelBusquedaPeliculas, java.awt.BorderLayout.NORTH);
 
         tablaPeliculas4.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
-            },
-            new String [] {
-                "Codigo Pelicula", "Titulo", "Anio", "Duracion", "Clasificación", "Actores", "Ejemplares"
-            }
-        ));
+                new Object[][] {
+                        { null, null, null, null, null, null, null },
+                        { null, null, null, null, null, null, null },
+                        { null, null, null, null, null, null, null },
+                        { null, null, null, null, null, null, null }
+                },
+                new String[] {
+                        "Codigo Pelicula", "Titulo", "Anio", "Duracion", "Clasificación", "Actores", "Ejemplares"
+                }));
         jScrollPane11.setViewportView(tablaPeliculas4);
 
         panelCentro.add(jScrollPane11, java.awt.BorderLayout.CENTER);
@@ -459,7 +464,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
         this.peliculaControlador = controlador;
 
         // Cargamos los clientes iniciales al asignar el controlador
-        this.peliculaControlador.iniciar();
+        // this.peliculaControlador.iniciar();
     }
 
     @Override
@@ -488,7 +493,8 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
             txtDirectorPelicula.setText("");
             txtEjemplaresPelicula.setText("");
             txtBuscarColeccion4.setText("");
-            txtCodigoPelicula.setEnabled(true);// Habilitar Código de Pelicula por si estaba deshabilitado (modo edición)
+            txtCodigoPelicula.setEnabled(true);// Habilitar Código de Pelicula por si estaba deshabilitado (modo
+                                               // edición)
             txtBuscar4.setText("");
         });
     }
@@ -590,5 +596,10 @@ public class GestionPelicula extends JPanel implements IPeliculaView {
     @Override
     public String getEjemplares() {
         return txtEjemplaresPelicula.getText();
+    }
+
+    @Override
+    public void onTabSelected() {
+        this.peliculaControlador.iniciar();
     }
 }

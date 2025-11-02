@@ -17,7 +17,7 @@ import java.util.List;
  *
  * @author dracornino
  */
-public class VistaGestionClientes extends javax.swing.JPanel implements IClienteView {
+public class VistaGestionClientes extends javax.swing.JPanel implements IClienteView,ITabPanel {
 
     /**
      * Creates new form GestionClientes
@@ -476,7 +476,7 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
         this.controlador = controlador;
 
         // Cargamos los clientes iniciales al asignar el controlador
-        this.controlador.iniciar();
+        // this.controlador.iniciar();
     }
 
     @Override
@@ -521,6 +521,12 @@ public class VistaGestionClientes extends javax.swing.JPanel implements ICliente
     @Override
     public String getEstado() {
         return (String) comboEstado.getSelectedItem();
+    }
+
+
+    @Override
+    public void onTabSelected() {
+        this.controlador.iniciar();
     }
 
 }

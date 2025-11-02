@@ -19,13 +19,12 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 import java.util.List;
-import javax.swing.DefaultComboBoxModel;
 
 /**
  *
  * @author dracornino
  */
-public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoView {
+public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoView, ITabPanel {
 
     private PrestamoControlador prestamoControlador;
 
@@ -595,7 +594,7 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
         this.prestamoControlador = prestamoControlador;
 
         // Cargamos los clientes iniciales al asignar el controlador
-        this.prestamoControlador.iniciar();
+        // this.prestamoControlador.iniciar();
     }
 
     @Override
@@ -641,6 +640,11 @@ public class RegistrarPrestamo extends javax.swing.JPanel implements IPrestamoVi
     @Override
     public String getEstadoPrestamo() {
         return "";
+    }
+
+    @Override
+    public  void onTabSelected(){
+        this.prestamoControlador.iniciar();
     }
 
 }
