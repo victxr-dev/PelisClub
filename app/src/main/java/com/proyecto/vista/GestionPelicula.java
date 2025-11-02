@@ -427,21 +427,16 @@ public class GestionPelicula extends JPanel implements IPeliculaView, ITabPanel 
                 peliculaControlador.actualizarEntidad();
             }
         });
-        tablaPeliculas4.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                super.mouseClicked(e);
-                int fila = tablaPeliculas4.rowAtPoint(e.getPoint());
 
-                if (fila >= 0) {
-                    Object valor = tablaPeliculas4.getValueAt(fila, 0);
-                    String celda = valor != null ? valor.toString() : "";
-                    codigoPelicula = Integer.parseInt(celda);
-                    txtCodigoPelicula.setEnabled(false);
-                    peliculaControlador.cargarEntidadParaEdicion(celda);
-                }
+        tablaPeliculas4.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting() && tablaPeliculas4.getSelectedRow() != -1) {
+                int fila = tablaPeliculas4.getSelectedRow();
+                DefaultTableModel tableModel = (DefaultTableModel) this.tablaPeliculas4.getModel();
+                Integer idPelicula = (Integer) tableModel.getValueAt(fila, 0);
+                peliculaControlador.cargarEntidadParaEdicion(idPelicula.toString());
             }
         });
+
         txtBuscarColeccion4.getDocument().addDocumentListener(new DocumentListenerAdapter() {
             @Override
             public void removeUpdate(DocumentEvent e) {
