@@ -181,7 +181,7 @@ public class ClienteControlador implements IController {
             throw new ValidacionDatosException("El telefono excede del tamaño permitido");
         }
 
-        // 6.Validación de Email simple (puedes mejorarla con regex)
+        // 6.Validación de Email simple
         if (email == null && email.trim().isEmpty()) {
             throw new ValidacionDatosException("El email no puede quedar vacio");
         }

@@ -65,11 +65,21 @@ El manejo de excepciones o de errores es importante para todo Sistema Informáti
 2. Validar que un cliente sea ingresado solo una vez.
 3. Validar que una película sea ingresada una sola vez.
 
-## Esquema de Base de Datos (SQL)
+# CONFIGURACIÓN Y PUESTA EN MARCHA
 
-A continuación, encontrara el SQL de la base de datos.
+## Prerrequisitos
+ Usted necesita para ejecutar la aplicación es tener **Java** instalado, y un servicio de mysql instaldo con la estructura de base de datos antes mencionada.
 
-### Clientes
+-  Usted necesita el "Entorno de Ejecución de Java" (JRE) o el "Kit de Desarrollo de Java" (JDK 21).
+-  La versión de Java en la máquina debe ser **igual**  **Java 21**.
+-  Un servidor de base de datos **MySQL** en ejecución
+
+
+## 1. Base de Datos
+Si aun no cuenta con la base de datos y tabla necesaria, cree una base de datos en su servidor MySQL (ej. `PeliClub`). Luego, ejecute los siguiente scripts SQL para crear las tabla `Clientes`, `Peliculas` y `Prestamos`
+
+
+## Clientes
 
 ```
 -- Creación de la tabla Clientes
@@ -84,7 +94,7 @@ CREATE TABLE Clientes (
 ) ENGINE=InnoDB;
 ```
 
-### Peliculas
+## Peliculas
 
 ```
 -- Creación de la tabla Peliculas
@@ -97,18 +107,18 @@ CREATE TABLE Peliculas (
     clasificacion VARCHAR(100),
     actores VARCHAR(500),
     director VARCHAR(250),
-    ejemplares INT NOT NULL DEFAULT 1 -- Columna clave requerida por la lógica de préstamos
+    ejemplares INT NOT NULL DEFAULT 1 
 ) ENGINE=InnoDB;
 
 ```
 
-### Prestamos
+## Prestamos
 
 ```
 -- Creación de la tabla Prestamos
 -- Registra los préstamos de películas a clientes.
 CREATE TABLE Prestamos (
-    idPrestamo INT PRIMARY KEY AUTO_INCREMENT, -- Usar AUTO_INCREMENT es común para IDs de transacción
+    idPrestamo INT PRIMARY KEY ,
     idCliente INT NOT NULL,
     codigoPelicula INT NOT NULL,
     fechaPrestamo DATETIME NOT NULL,
@@ -126,3 +136,102 @@ CREATE TABLE Prestamos (
 ) ENGINE=InnoDB;
 
 ```
+## 2. ¿Dónde obtener Java?
+
+Si usted no tiene Java, le recomendamos descargarlo desde [Adoptium (Eclipse Temurin)](https://adoptium.net/temurin/releases/). Es una instalación gratuita, segura y compatible con todas las plataformas. Asegúrese de descargar la versión correcta (**Java 21** o superior).
+
+#### Cómo Verificar si usted tiene Java (y la versión)
+
+Antes de intentar ejecutar el archivo, abra su terminal y escriba el siguiente comando:
+
+```
+java -version
+```
+
+Este comando le dirá si Java está instalado y qué versión tiene.
+
+- **Si usted ve una respuesta** como `openjdk version "21.0.1"...` (o similar), ¡usted está listo! Pase al Paso 2.
+- **Si usted ve un error** como `command not found`, `'java' no se reconoce...` o similar, significa que usted no tiene Java instalado. Debe ir al enlace de Adoptium de arriba e instalarlo primero.
+
+### Cómo abrir la terminal en su sistema:
+
+- **En Windows:**
+  1. Presione la tecla `Windows` + `R`.
+  2. Escriba `cmd` y presione Enter. (O busque `Símbolo del sistema` en el menú de inicio).
+  3. Escriba `java -version` en la ventana negra que aparece.
+- **En macOS:**
+  1. Presione `Cmd` + `Espacio` (para abrir Spotlight).
+  2. Escriba `Terminal` y presione Enter.
+  3. Escriba `java -version` en la terminal.
+- **En Linux:**
+  1. Presione `Ctrl` + `Alt` + `T` (en la mayoría de las distribuciones como Ubuntu).
+  2. O busque "Terminal" en su menú de aplicaciones.
+  3. Escriba `java -version` en la terminal.
+
+## 2: Configure su archivo de Conexión
+CineGuest Necesita tener configurado sus datos de conexion hacia la base de datos para poder funcionar adecuadamente, por lo cual se incluye un archivo `config.properties` donde debe modificar las siguientes variables `db.url`,  `db.user` y `db.password` con los datos necesarios de su servidor de *MySql*, asegurese de reemplazar los valoes de *SU_BASE_DE_DATOS*, *SU_USUARIO* y *SU_CLAVE*    
+
+   - *Ejemplo de archivo `config.properties`:* 
+   ```
+ # ==================================
+# CONFIGURACION DE LA BASE DE DATOS
+# ==================================
+#
+# Driver JDBC de MySQL
+db.driver=com.mysql.cj.jdbc.Driver
+
+# URL de conexi\u00c3\u00b3n JDBC
+db.url=jdbc:mysql://localhost:3306/SU_BASE_DE_DATOS?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+
+# Credenciales de la Base de Datos
+db.user=SU_USUARIO
+db.password=SU_CLAVE
+
+
+   ```
+## 4: Cómo Ejecutar el Archivo JAR
+
+Una vez  que usted ha confirmado que tiene Java instalado, siga estos pasos:
+
+1. **Abra su terminal** (usando las instrucciones del Paso 1).
+
+2. **Navegue a la carpeta** donde descargó o guardó el archivo `.jar` y el archivo `config.properties`. Usará el comando `cd` (change directory).
+
+   - *Ejemplo para Windows (si está en Descargas):*
+
+     ```
+     cd C:\Users\SuUsuario\Downloads
+     ```
+
+   - *Ejemplo para macOS/Linux (si está en Descargas):*
+
+     ```
+     cd ~/Downloads
+     ```
+
+3. **Ejecute el comando** `java -jar` con el nombre del archivo.
+
+   *El nombre del archivo es `CineGest.jar`.*
+
+   ```
+   java -jar CineGest.jar
+   ```
+
+¡Eso es todo! La aplicación tiene una interfaz gráfica, se abrirá. 
+
+## Solución de Problemas Comunes
+
+**Problema:** `java: command not found` o `'java' no se reconoce...`
+
+- **Causa:** Java no está instalado o no está configurado en el PATH del sistema.
+- **Solución:** Instale Java usando el enlace de Adoptium de la sección de requisitos. Reinicie su terminal después de instalar.
+
+**Problema:** `Error: A JNI error has occurred, please check your installation...` seguido de `java.lang.UnsupportedClassVersionError`
+
+- **Causa:** Usted está intentando ejecutar la aplicación con una versión de Java **demasiado antigua**. Por ejemplo, la app se hizo con Java 21 pero usted intenta usar Java 17 o Java 11.
+- **Solución:** Desinstale la versión antigua de Java y/o instale la versión correcta (**Java 21** o superior) desde Adoptium.
+
+**Problema:** Al hacer doble clic en el archivo `.jar` en Windows no pasa nada.
+
+- **Causa:** La asociación de archivos `.jar` en Windows puede estar rota o no configurada para ejecutarse.
+- **Solución:** **No use el doble clic.** Siga siempre las instrucciones del **Paso 2** y ejecute la aplicación desde la terminal (`cmd` o `PowerShell`). Es la única forma fiable de ver qué está pasando y cualquier posible error.
