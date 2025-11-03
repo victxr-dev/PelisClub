@@ -10,26 +10,24 @@ import com.proyecto.modelo.Pelicula;
 import com.proyecto.modelo.Prestamo;
 
 import com.proyecto.modelo.PrestamoClientePelicula;
+import com.proyecto.util.HelperInt;
 import com.proyecto.vista.IPrestamoView;
 
 import javax.swing.*;
-import javax.swing.plaf.basic.BasicComboBoxEditor;
 import javax.swing.text.JTextComponent;
-import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.lang.ref.Cleaner;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-public class PrestamoControlador implements IController{
+public class PrestamoControlador implements IController {
 
-    private final  IPrestamoDAO prestamoDAO;
+    private final IPrestamoDAO prestamoDAO;
     private final IPrestamoView view;
     private final ClienteDaoImpl clienteDao;
     private final PeliculaDaoImpl peliculaDao;
+
+    private static final String ESTADO_ACTIVO = "A";
 
     /**
      * Constructor para Inyección de Dependencias.
@@ -46,22 +44,24 @@ public class PrestamoControlador implements IController{
 
     }
 
-    private void configurarEventosComboboxCliente(){
+    private void configurarEventosComboboxCliente() {
         JComboBox<Cliente> combo = view.getComboboxCliente();
         JTextComponent editor = (JTextComponent) combo.getEditor().getEditorComponent();
         editor.addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
                 String texto = editor.getText();
-                actualizarSugerenciasClientes(combo,texto);
+                actualizarSugerenciasClientes(combo, texto);
             }
         });
     }
-    private void actualizarSugerenciasClientes(JComboBox<Cliente> combo,String texto){
+
+    private void actualizarSugerenciasClientes(JComboBox<Cliente> combo, String texto) {
         DefaultComboBoxModel<Cliente> model = new DefaultComboBoxModel<>();
-        if(texto.length() >= 1){
+        if (texto.length() >= 1) {
             List<Cliente> clientesSugerencia = clienteDao.buscarSugerenciaPorNombre(texto);
-            for (Cliente c: clientesSugerencia){
+            for (Cliente c : clientesSugerencia) {
+                c.setNombre(c.getIdCliente() + "-" + c.getNombre());
                 model.addElement(c);
             }
         }
@@ -71,22 +71,24 @@ public class PrestamoControlador implements IController{
         SwingUtilities.invokeLater(combo::showPopup);
     }
 
-    private void configurarEventosComboboxPelicula(){
+    private void configurarEventosComboboxPelicula() {
         JComboBox<Pelicula> combo = view.getComboboxPelicula();
         JTextComponent editor = (JTextComponent) combo.getEditor().getEditorComponent();
         editor.addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
                 String texto = editor.getText();
-                actualizarSugerenciasPeliculas(combo,texto);
+                actualizarSugerenciasPeliculas(combo, texto);
             }
         });
     }
-    private void actualizarSugerenciasPeliculas(JComboBox<Pelicula> combo,String texto){
+
+    private void actualizarSugerenciasPeliculas(JComboBox<Pelicula> combo, String texto) {
         DefaultComboBoxModel<Pelicula> model = new DefaultComboBoxModel<>();
-        if(texto.length() >= 1){
+        if (texto.length() >= 1) {
             List<Pelicula> peliculasSugerencia = peliculaDao.buscarSugerenciaPorTitulo(texto);
-            for (Pelicula c: peliculasSugerencia){
+            for (Pelicula c : peliculasSugerencia) {
+                c.setTitulo(c.getCodigoPelicula() + "-" + c.getTitulo());
                 model.addElement(c);
             }
         }
@@ -96,6 +98,7 @@ public class PrestamoControlador implements IController{
         SwingUtilities.invokeLater(combo::showPopup);
 
     }
+
     /**
      * Método de inicialización.
      * Carga la lista inicial de películas en la tabla de la vista.
@@ -134,17 +137,20 @@ public class PrestamoControlador implements IController{
         if (idPrestamoRaw == null || idPrestamoRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El ID Prestamo no puede estar vacío.");
         }
-        if (Integer.MAX_VALUE < Long.parseLong(idPrestamoRaw)) {
-            throw new ValidacionDatosException("El numero maximo para ID Prestamo es de: " + Integer.MAX_VALUE);
+        if (!HelperInt.tryParseInt(idPrestamoRaw)) {
+            throw new ValidacionDatosException("El ID Prestamo debe ser un número entre 1 y " + Integer.MAX_VALUE);
+
         }
         idPrestamo = Integer.parseInt(idPrestamoRaw);
+
+        if (idPrestamo <= 0) {
+            throw new ValidacionDatosException("El ID Prestamo debe ser un número entre 1 y " + Integer.MAX_VALUE);
+
+        }
 
         // 3.Validar ID cliente
         if (idClienteRaw == null || idClienteRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El ID Cliente no puede estar vacío.");
-        }
-        if (Integer.MAX_VALUE < Long.parseLong(idPrestamoRaw)) {
-            throw new ValidacionDatosException("El numero maximo para ID Prestamo es de: " + Integer.MAX_VALUE);
         }
         idCliente = Integer.parseInt(idClienteRaw);
 
@@ -152,24 +158,33 @@ public class PrestamoControlador implements IController{
         if (codigoPeliculaRaw == null || codigoPeliculaRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El Codigo Pelicula no puede estar vacío.");
         }
-        if (Integer.MAX_VALUE < Long.parseLong(codigoPeliculaRaw)) {
+        if (!HelperInt.tryParseInt(codigoPeliculaRaw)) {
             throw new ValidacionDatosException("El numero maximo para Codigo Pelicula es de: " + Integer.MAX_VALUE);
         }
         codigoPelicula = Integer.parseInt(codigoPeliculaRaw);
 
-        //5.Validar fecha de Prestamo
+        var cliente = this.clienteDao.obtenerPorId(idCliente);
+        if (!cliente.getEstado().contains(ESTADO_ACTIVO)) {
+            throw new ValidacionDatosException("El cliente debe estar activo");
+        }
+
+        var pelicula = this.peliculaDao.obtenerPorId(codigoPelicula);
+        if (pelicula.getEjemplares() <= 0) {
+            throw new StockInsuficienteException("No hay suficientes ejemplares para realizar el préstamo");
+        }
+
+        // 5.Validar fecha de Prestamo
 
         fechaPestamo = LocalDateTime.now();
         estadoPrestamo = "A";
 
-        //7. Crear el objeto modelo
-        Prestamo p = new Prestamo(idPrestamo,idCliente,codigoPelicula,fechaPestamo,null,estadoPrestamo);
+        // 7. Crear el objeto modelo
+        Prestamo p = new Prestamo(idPrestamo, idCliente, codigoPelicula, fechaPestamo, null, estadoPrestamo);
         if (esActualizacion) {
             p.setIdPrestamo(view.obtenerIdPrestamoSeleccionado());
         }
         return p;
     }
-
 
     @Override
     public void agregarEntidad() {
@@ -189,20 +204,19 @@ public class PrestamoControlador implements IController{
         try {
             // 1. Obtener ID seleccionado
             int idPrestamo = view.obtenerIdPrestamoSeleccionado();
-            System.out.println("PROBANDO LA DEVOLUCION");
-            System.out.println(String.valueOf(idPrestamo));
+            int codigoPelicula = Integer.parseInt(view.getCodigoPelicula());
             if (idPrestamo == -1) {
                 view.mostrarError("Por favor, seleccione una Prestamo de la tabla para devolver.");
             }
             // 2. Enviar al DAO
-            prestamoDAO.devolucionEjemplar(idPrestamo);
+            prestamoDAO.devolucionEjemplar(idPrestamo, codigoPelicula);
 
             // 4. Mostrar éxito y refrescar
             view.mostrarExito("¡Prestamo devuelto exitosamente!");
             view.limpiarFormulario();
             cargarEntidades();
-        }
-        catch (DataAccessException e) {
+            view.deshabiligarDevolucion();
+        } catch (DataAccessException e) {
             e.printStackTrace();
             view.mostrarError("Error al devolver Prestamo: " + e.getMessage());
         }
@@ -213,19 +227,18 @@ public class PrestamoControlador implements IController{
         try {
             // 1. Obtener ID seleccionado
             int idPrestamo = view.obtenerIdPrestamoSeleccionado();
-            System.out.println("CODIGO Prestamo PARA ELIMINAR " + idPrestamo);
+            int codigoPelicula = Integer.parseInt(view.getCodigoPelicula());
             if (idPrestamo == -1) {
                 view.mostrarError("Por favor, seleccione una Prestamo de la tabla para eliminar.");
             }
             // 2. Enviar al DAO
-            prestamoDAO.devolucionEjemplar(idPrestamo);
+            prestamoDAO.devolucionEjemplar(idPrestamo, codigoPelicula);
 
             // 4. Mostrar éxito y refrescar
             view.mostrarExito("¡Prestamo eliminada!");
             view.limpiarFormulario();
             cargarEntidades();
-        }
-        catch (DataAccessException e) {
+        } catch (DataAccessException e) {
             e.printStackTrace();
             view.mostrarError("Error al eliminar la Prestamo: " + e.getMessage());
         }
@@ -234,12 +247,11 @@ public class PrestamoControlador implements IController{
     @Override
     public void buscarEtidad(String nombre) {
 
-        System.out.println("SI FUNCIONA");
         try {
             if (nombre == null || nombre.trim().isEmpty()) {
                 throw new ValidacionDatosException("El campo de búsqueda de Campo no puede estar vacío.");
             }
-            List<PrestamoClientePelicula> pcp = prestamoDAO.buscarPorCliente(nombre);
+            List<PrestamoClientePelicula> pcp = prestamoDAO.buscarPorClienteOporId(nombre);
             // Muestra solo ese cliente en la tabla
             view.mostrarPrestamos(pcp);
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {
@@ -286,8 +298,7 @@ public class PrestamoControlador implements IController{
         }
     }
 
-
-    public void limpiarFormulario(){
+    public void limpiarFormulario() {
         this.view.limpiarFormulario();
     }
 }

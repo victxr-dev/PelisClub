@@ -7,6 +7,7 @@ import com.proyecto.excepciones.*;
 import com.proyecto.modelo.Pelicula;
 
 import com.proyecto.util.HelpeLength;
+import com.proyecto.util.HelperInt;
 import com.proyecto.vista.IPeliculaView;
 
 import java.util.List;
@@ -77,10 +78,15 @@ public class PeliculaControlador implements IController {
         if (codigoPeliculaRaw == null || codigoPeliculaRaw.trim().isEmpty()) {
             throw new ValidacionDatosException("El Codigo Pelicula no puede estar vacío.");
         }
-        if (Integer.MAX_VALUE < Long.parseLong(codigoPeliculaRaw)) {
-            throw new ValidacionDatosException("El numero maximo para Codigo Pelicula es de: " + Integer.MAX_VALUE);
+        if (!HelperInt.tryParseInt(codigoPeliculaRaw)) {
+            throw new ValidacionDatosException("El Codigo Pelicula debe ser un número entre 1 y " + Integer.MAX_VALUE);
         }
         codigoPelicula = Integer.parseInt(codigoPeliculaRaw);
+
+        if (codigoPelicula <= 0) {
+            throw new ValidacionDatosException("El Codigo Pelicula debe ser un número entre 1 y " + Integer.MAX_VALUE);
+
+        }
 
         // 3.Validar titulo de pelicula
 
@@ -96,9 +102,14 @@ public class PeliculaControlador implements IController {
             throw new ValidacionDatosException("El anio no puede estar vacio");
         }
         if (anioRaw.length() != 4) {
-            throw new ValidacionDatosException("El anio debe ser completo");
+            throw new ValidacionDatosException("El año debe ser completo");
         }
         anio = Integer.parseInt(anioRaw);
+
+        if (anio < 1888) {
+            throw new ValidacionDatosException(
+                    "Ingrese un año válido, La escena del jardín de Roundhay (Roundhay Garden Scene), es la pimera pelicula registrada y data de 1888 ");
+        }
 
         // 5.Validar duracion
         if (duracionRaw == null || duracionRaw.trim().isEmpty()) {
@@ -106,12 +117,16 @@ public class PeliculaControlador implements IController {
         }
         duracion = Integer.parseInt(duracionRaw);
 
+        if (duracion <= 0) {
+            throw new ValidacionDatosException("La dureacion debe ser mayor a cero");
+        }
+
         // 6.Validar clasificacion
         if (clasificacion == null || clasificacion.trim().isEmpty()) {
             throw new ValidacionDatosException("La clasificacion no puede estar vacia");
         }
         if (clasificacion.length() > HelpeLength.MOVIE_CLASIFICATION) {
-            throw new ValidacionDatosException("La duracion excede del tamaño permitido");
+            throw new ValidacionDatosException("La clasificación excede del tamaño permitido");
         }
 
         if (actores == null || actores.trim().isEmpty()) {
@@ -130,9 +145,18 @@ public class PeliculaControlador implements IController {
         // 8.Validar ejemplares
 
         if (ejemplaresRaw == null || ejemplaresRaw.trim().isEmpty()) {
-            throw new ValidacionDatosException("Los ejemplares excede del tamaño permitido");
+            throw new ValidacionDatosException("Debe ingresar la antidad de ejemplares");
+        }
+        if (!HelperInt.tryParseInt(ejemplaresRaw)) {
+            throw new ValidacionDatosException(
+                    "La cantidad de ejemplares no debe superear el valor de: " + Integer.MAX_VALUE);
         }
         ejemplares = Integer.parseInt(ejemplaresRaw);
+
+        if (ejemplares < 0) {
+            throw new ValidacionDatosException(
+                    "La cantidad de ejemplares no debe ser menor a cero");
+        }
 
         // 7. Crear el objeto modelo
         Pelicula p = new Pelicula(codigoPelicula, titulo, anio, duracion, clasificacion, actores, director, ejemplares);
@@ -147,7 +171,7 @@ public class PeliculaControlador implements IController {
         try {
             Pelicula nuevaEntidad = obtenerYValidarDatosDeLaVista(false);
             peliculaDAO.crear(nuevaEntidad);
-            view.mostrarExito("Pelicula agregado exitosamente.");
+            view.mostrarExito("Película agregada exitosamente.");
             view.limpiarFormulario();
             cargarEntidades(); // Recargar la tabla
         } catch (ValidacionDatosException | EntidadDuplicadaException | DataAccessException e) {
@@ -160,8 +184,6 @@ public class PeliculaControlador implements IController {
         try {
             // 1. Obtener Codigo seleccionado
             int codigPelicula = view.obtenerCodigoPeliculaSeleccionado();
-            System.out.println("CODIGO PELICULA");
-            System.out.println(codigPelicula);
             if (codigPelicula == -1) {
                 view.mostrarError("Por favor, seleccione una pelicula de la tabla para actualizar.");
                 return;
@@ -169,8 +191,6 @@ public class PeliculaControlador implements IController {
 
             // 2. Obtener y validar datos de la vista
             Pelicula peliculaEditado = obtenerYValidarDatosDeLaVista(true);
-            System.out.println("ACTUALIZAR CONTROLADOR PELICULA");
-            System.out.println(peliculaEditado.getTitulo());
             // 3. Enviar al DAO
             peliculaDAO.actualizar(peliculaEditado);
 
@@ -189,7 +209,6 @@ public class PeliculaControlador implements IController {
         try {
             // 1. Obtener ID seleccionado
             int codigoPelicula = view.obtenerCodigoPeliculaSeleccionado();
-            System.out.println("CODIGO PELICULA PARA ELIMINAR " + codigoPelicula);
             if (codigoPelicula == -1) {
                 view.mostrarError("Por favor, seleccione una pelicula de la tabla para eliminar.");
             }
@@ -208,16 +227,11 @@ public class PeliculaControlador implements IController {
 
     @Override
     public void buscarEtidad(String titulo) {
-        System.out.println("SI FUNCIONA");
         try {
             if (titulo == null || titulo.trim().isEmpty()) {
                 throw new ValidacionDatosException("El campo de búsqueda de Campo no puede estar vacío.");
             }
             List<Pelicula> peliculas = peliculaDAO.buscarPorTitulo(titulo);
-            System.out.println("PELICULAS LIST");
-            for (Pelicula p : peliculas) {
-                System.out.println(p.getTitulo() + " " + p.getDirector());
-            }
             // Muestra solo ese cliente en la tabla
             view.mostrarDatosDBPersonal(peliculas);
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {

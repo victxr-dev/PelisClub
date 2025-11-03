@@ -2,6 +2,8 @@ package com.proyecto.util;
 
 import com.proyecto.excepciones.DataAccessException;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
@@ -23,25 +25,38 @@ public class ConexionDB {
 
     // Carga las propiedades UNA SOLA VEZ al iniciar la clase
     static {
-        try (InputStream input = ConexionDB.class.getClassLoader().getResourceAsStream(PROPERTIES_FILE)) {
-            if (input == null) {
-                // Si el archivo no se encuentra, es un error fatal.
-                throw new DataAccessException(
-                        "No se pudo encontrar el archivo " + PROPERTIES_FILE + " en el classpath.");
+        InputStream input = null;
+        try {
+            // 1. Intentar cargar desde el sistema de archivos externo
+            File externalFile = new File(PROPERTIES_FILE);
+            if (externalFile.exists()) {
+                input = new FileInputStream(externalFile);
+                System.out.println("Cargando configuración desde archivo externo: " + externalFile.getAbsolutePath());
+            } else {
+                // 2. Fallback: cargar desde el classpath (empaquetado en el JAR)
+                input = ConexionDB.class.getClassLoader().getResourceAsStream(PROPERTIES_FILE);
+                if (input == null) {
+                    throw new DataAccessException("No se pudo encontrar el archivo " + PROPERTIES_FILE +
+                            " ni en el sistema de archivos ni en el classpath.");
+                }
+                System.out.println("Cargando configuración desde el classpath.");
             }
-            // Cargar el archivo de propiedades
+
             properties.load(input);
+
         } catch (IOException | DataAccessException e) {
-            // Si hay un error de I/O, es un error fatal.
             ExceptionInInitializerError eie = new ExceptionInInitializerError(
                     "Error fatal al cargar la configuración de la BD: " + e.getMessage());
-            // Adjuntamos la causa (la excepción original 'e') manualmente
             eie.initCause(e);
             throw eie;
-
+        } finally {
+            try {
+                if (input != null)
+                    input.close();
+            } catch (IOException ignored) {
+            }
         }
     }
-
     // --- Implementación del Singleton ---
 
     // Instancia única (volatile para thread-safety)

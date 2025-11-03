@@ -1,5 +1,6 @@
 package com.proyecto.controlador;
 
+import com.google.protobuf.Internal.IntList;
 import com.proyecto.dao.IClienteDAO;
 import com.proyecto.excepciones.DataAccessException;
 import com.proyecto.excepciones.EntidadDuplicadaException;
@@ -7,6 +8,7 @@ import com.proyecto.excepciones.EntidadNoEncontradaException;
 import com.proyecto.excepciones.ValidacionDatosException;
 import com.proyecto.modelo.Cliente;
 import com.proyecto.util.HelpeLength;
+import com.proyecto.util.HelperInt;
 import com.proyecto.vista.IClienteView;
 
 import java.awt.Component;
@@ -24,7 +26,8 @@ public class ClienteControlador implements IController {
 
     private final IClienteDAO dao;
     private final IClienteView vista;
-    private final String REGEX = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$";
+    private final String REGEX_EMAIL = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$";
+    private final String REGEX_PHONE = "^\\+?[0-9]{1,3}?[-.\\s]?\\(?[0-9]{1,4}?\\)?[-.\\s]?[0-9]{1,4}[-.\\s]?[0-9]{1,9}$";
 
     /**
      * Constructor para Inyección de Dependencias.
@@ -65,7 +68,7 @@ public class ClienteControlador implements IController {
         try {
             Cliente nuevaEntidad = obtenerYValidarDatosDeLaVista(false);
             dao.crear(nuevaEntidad);
-            vista.mostrarExito("Contacto agregado exitosamente.");
+            vista.mostrarExito("Cliente agregado exitosamente.");
             vista.limpiarFormulario();
             cargarEntidades(); // Recargar la tabla
         } catch (ValidacionDatosException | EntidadDuplicadaException | DataAccessException e) {
@@ -79,7 +82,7 @@ public class ClienteControlador implements IController {
             // 1. Obtener ID seleccionado
             int id = vista.obtenerIdClienteSeleccionado();
             if (id == -1) {
-                vista.mostrarError("Por favor, seleccione un contacto de la tabla para actualizar.");
+                vista.mostrarError("Por favor, seleccione un cliente de la tabla para actualizar.");
                 return;
             }
 
@@ -90,7 +93,7 @@ public class ClienteControlador implements IController {
             dao.actualizar(clienteEditado);
 
             // 5. Mostrar éxito y refrescar
-            vista.mostrarExito("¡Contacto actualizado exitosamente!");
+            vista.mostrarExito("¡Cliente actualizado exitosamente!");
             vista.limpiarFormulario();
             cargarEntidades();
 
@@ -105,7 +108,7 @@ public class ClienteControlador implements IController {
             // 1. Obtener ID seleccionado
             int id = vista.obtenerIdClienteSeleccionado();
             if (id == -1) {
-                vista.mostrarError("Por favor, seleccione un contacto de la tabla para eliminar.");
+                vista.mostrarError("Por favor, seleccione un cliente de la tabla para eliminar.");
                 return;
             }
 
@@ -113,12 +116,12 @@ public class ClienteControlador implements IController {
             dao.eliminar(id);
 
             // 4. Mostrar éxito y refrescar
-            vista.mostrarExito("¡Contacto eliminado!");
+            vista.mostrarExito("!Cliente eliminado!");
             vista.limpiarFormulario();
             cargarEntidades();
 
         } catch (DataAccessException e) {
-            vista.mostrarError("Error al eliminar el contacto: " + e.getMessage());
+            vista.mostrarError("Error al eliminar el cliente: " + e.getMessage());
         }
     }
 
@@ -143,8 +146,12 @@ public class ClienteControlador implements IController {
         if (id == null || id.trim().isEmpty()) {
             throw new ValidacionDatosException("El ID del cliente no puede estar vacío.");
         }
-        if (Integer.MAX_VALUE < Long.parseLong(id)) {
-            throw new ValidacionDatosException("El numero maximo para ID es de: " + Integer.MAX_VALUE);
+        if (!HelperInt.tryParseInt(id)) {
+            throw new ValidacionDatosException("El Id el cliente debe ser un número entre 1 y " + Integer.MAX_VALUE);
+        }
+
+        if (Integer.parseInt(id) <= 0) {
+            throw new ValidacionDatosException("El Id el cliente debe ser un número entre 1 y " + Integer.MAX_VALUE);
         }
 
         // 3.validar datos nombre
@@ -174,12 +181,12 @@ public class ClienteControlador implements IController {
             throw new ValidacionDatosException("El telefono excede del tamaño permitido");
         }
 
-        // 6.Validación de Email simple (puedes mejorarla con regex)
+        // 6.Validación de Email simple
         if (email == null && email.trim().isEmpty()) {
             throw new ValidacionDatosException("El email no puede quedar vacio");
         }
 
-        if (!email.matches(REGEX)) {
+        if (!email.matches(REGEX_EMAIL)) {
             throw new ValidacionDatosException("El formato del email no es valido");
         }
 
@@ -187,10 +194,14 @@ public class ClienteControlador implements IController {
             throw new ValidacionDatosException("El email excede del tamaño permitido");
         }
 
+        if (!telefono.matches(REGEX_PHONE)) {
+            throw new ValidacionDatosException("El formato del teléfono no es válido");
+        }
+
         // 7.validar estado
         // Convertir datos
         String estadoBD = "";
-        if (estadoTexto == null || estadoTexto.trim().isEmpty()) {
+        if (estadoTexto != null && !estadoTexto.trim().isEmpty()) {
             estadoBD = estadoTexto.equals("Activo") ? "A" : "I";
         }
 
@@ -213,10 +224,8 @@ public class ClienteControlador implements IController {
             if (idCliente == null || idCliente.trim().isEmpty()) {
                 throw new ValidacionDatosException("El campo de búsqueda de ID no puede estar vacío.");
             }
-            int id = Integer.parseInt(idCliente.trim());
-            Cliente cliente = dao.obtenerPorId(id);
-            // Muestra solo ese cliente en la tabla
-            vista.mostrarClientes(Collections.singletonList(cliente));
+            List<Cliente> clientes = dao.buscarSugerenciaPorNombre(idCliente);
+            vista.mostrarClientes(clientes);
         } catch (ValidacionDatosException | EntidadNoEncontradaException e) {
             vista.mostrarError(e.getMessage());
         } catch (DataAccessException e) {
