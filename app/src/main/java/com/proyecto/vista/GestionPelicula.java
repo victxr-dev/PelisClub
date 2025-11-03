@@ -433,6 +433,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView, ITabPanel 
                 int fila = tablaPeliculas4.getSelectedRow();
                 DefaultTableModel tableModel = (DefaultTableModel) this.tablaPeliculas4.getModel();
                 Integer idPelicula = (Integer) tableModel.getValueAt(fila, 0);
+                this.codigoPelicula = idPelicula;
                 peliculaControlador.cargarEntidadParaEdicion(idPelicula.toString());
             }
         });
@@ -548,6 +549,7 @@ public class GestionPelicula extends JPanel implements IPeliculaView, ITabPanel 
             txtActoresPelicula.setText(pelicula.getActores());
             txtDirectorPelicula.setText(pelicula.getDirector());
             txtEjemplaresPelicula.setText(String.valueOf(pelicula.getEjemplares()));
+            txtCodigoPelicula.setEnabled(false);
         });
     }
 
