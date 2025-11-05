@@ -195,6 +195,7 @@ public class PrestamoControlador implements IController {
             view.limpiarFormulario();
             cargarEntidades(); // Recargar la tabla
         } catch (ValidacionDatosException | EntidadDuplicadaException | DataAccessException e) {
+            System.out.println(e.getMessage());
             view.mostrarError(e.getMessage());
         }
     }
